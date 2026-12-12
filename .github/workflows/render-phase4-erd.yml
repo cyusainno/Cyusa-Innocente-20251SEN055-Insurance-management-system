@@ -23,7 +23,7 @@ jobs:
         run: dot -Tpng -Gdpi=180 docs/design/erd.dot -o docs/design/erd.png
       - name: Commit rendered ERD
         run: |
-          if git diff --quiet -- docs/design/erd.png; then
+          if [ -z "$(git status --porcelain -- docs/design/erd.png)" ]; then
             echo "Physical ERD PNG is already up to date."
             exit 0
           fi
