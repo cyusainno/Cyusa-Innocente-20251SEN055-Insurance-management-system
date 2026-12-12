@@ -1,7 +1,7 @@
 -- ================================================================
 -- Student: Cyusa Innocente
 -- Student ID: 20251SEN055
--- Group: entered at runtime using the exact assigned GroupName
+-- Group: B
 -- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
 -- Course: INSY 8311 - Database Development with PL/SQL
 -- Phase III - Task 3: Create and configure project tablespaces
@@ -20,12 +20,10 @@ SET SERVEROUTPUT ON
 SET VERIFY OFF
 WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
 
-ACCEPT group_name CHAR PROMPT 'Enter the same assigned GroupName used in Task 1: '
-ACCEPT first_name CHAR PROMPT 'Enter the same first name used in Task 1: '
 
 DECLARE
-    v_group_name VARCHAR2(20) := LOWER(TRIM('&&group_name'));
-    v_first_name VARCHAR2(10) := LOWER(TRIM('&&first_name'));
+    v_group_name VARCHAR2(20) := 'b';
+    v_first_name VARCHAR2(10) := 'cyusa';
     v_pdb_name   VARCHAR2(30);
 BEGIN
     IF NOT REGEXP_LIKE(v_group_name, '^[a-z][a-z0-9_]*$') THEN
@@ -42,8 +40,8 @@ END;
 /
 COLUMN generated_pdb_name NEW_VALUE pdb_name NOPRINT
 COLUMN generated_admin_user NEW_VALUE admin_user NOPRINT
-SELECT LOWER('&&group_name' || '_20251sen055_' || '&&first_name' || '_ms_db') AS generated_pdb_name,
-       LOWER('&&first_name' || '_admin') AS generated_admin_user
+SELECT 'b_20251sen055_cyusa_ms_db' AS generated_pdb_name,
+       'cyusa_admin' AS generated_admin_user
   FROM dual;
 
 ALTER SESSION SET CONTAINER = &&pdb_name;
@@ -51,7 +49,7 @@ ALTER SESSION SET CONTAINER = &&pdb_name;
 DECLARE
     v_omf_dest   VARCHAR2(4000);
     v_count      PLS_INTEGER;
-    v_admin_user VARCHAR2(30) := DBMS_ASSERT.SIMPLE_SQL_NAME(LOWER('&&first_name' || '_admin'));
+    v_admin_user VARCHAR2(30) := DBMS_ASSERT.SIMPLE_SQL_NAME('cyusa_admin');
 BEGIN
     IF SYS_CONTEXT('USERENV', 'CON_NAME') = 'CDB$ROOT' THEN
         RAISE_APPLICATION_ERROR(-20010, 'This script must run inside the target PDB.');
@@ -133,7 +131,3 @@ SELECT tablespace_name, contents, status
  WHERE tablespace_name IN ('MS_DATA', 'MS_IDX', 'MS_TEMP')
  ORDER BY tablespace_name;
 
-UNDEFINE group_name
-UNDEFINE first_name
-UNDEFINE pdb_name
-UNDEFINE admin_user
