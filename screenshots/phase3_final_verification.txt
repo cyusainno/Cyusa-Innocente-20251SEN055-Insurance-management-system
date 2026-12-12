@@ -1,0 +1,296 @@
+SQL> @C:\Users\CYUSA\Pictures\Cyusa-Innocente-20251SEN055-Insurance-management-system\database\setup\05_verify.sql
+SQL> -- ================================================================
+SQL> -- Student: Cyusa Innocente
+SQL> -- Student ID: 20251SEN055
+SQL> -- Group: B
+SQL> -- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
+SQL> -- Course: INSY 8311 - Database Development with PL/SQL
+SQL> -- Phase III - Task 5: Configure EM Express HTTPS port
+SQL> -- Phase III - Task 6: Verify PDB, user, tablespaces and ARCHIVELOG
+SQL> --
+SQL> -- Run as SYS AS SYSDBA from CDB$ROOT after Tasks 1-4.
+SQL> -- PDB: B_20251SEN055_CYUSA_MS_DB
+SQL> -- Admin user: CYUSA_ADMIN
+SQL> -- HTTPS port: 5555 (last two student-ID digits are 55).
+SQL> -- Oracle Database 21c marks EM Express as deprecated, but retains it
+SQL> -- for backward compatibility. If unavailable, use SQL Developer's
+SQL> -- DBA panel as expressly permitted by the Phase III assignment.
+SQL> -- ================================================================
+SQL> 
+SQL> SET ECHO ON
+SQL> SET FEEDBACK ON
+SQL> SET SERVEROUTPUT ON
+SQL> SET VERIFY OFF
+SQL> SET LINESIZE 220
+SQL> SET PAGESIZE 100
+SQL> WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
+SQL> 
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT IDENTITY AND CONNECTION
+IDENTITY AND CONNECTION
+SQL> PROMPT ================================================================
+================================================================
+SQL> SHOW USER
+USER is "SYS"
+SQL> SHOW CON_NAME
+
+CON_NAME                                                                                                                                                                                                                    
+------------------------------                                                                                                                                                                                              
+CDB$ROOT                                                                                                                                                                                                                    
+SQL> 
+SQL> PROMPT Task 6: Verify PDB exists and is open.
+Task 6: Verify PDB exists and is open.
+SQL> SELECT name, open_mode
+  2    FROM v$pdbs
+  3   WHERE name = 'B_20251SEN055_CYUSA_MS_DB';
+
+NAME                                                                                                                             OPEN_MODE                                                                                  
+-------------------------------------------------------------------------------------------------------------------------------- ----------                                                                                 
+B_20251SEN055_CYUSA_MS_DB                                                                                                        READ WRITE                                                                                 
+
+1 row selected.
+
+SQL> 
+SQL> PROMPT Task 5: Switch into the project PDB and configure HTTPS port 5555.
+Task 5: Switch into the project PDB and configure HTTPS port 5555.
+SQL> ALTER SESSION SET CONTAINER = B_20251SEN055_CYUSA_MS_DB;
+
+Session altered.
+
+SQL> 
+SQL> BEGIN
+  2  	 DBMS_XDB_CONFIG.SETHTTPSPORT(5555);
+  3  	 DBMS_OUTPUT.PUT_LINE('HTTPS port 5555 configured for this PDB.');
+  4  EXCEPTION
+  5  	 WHEN OTHERS THEN
+  6  	     DBMS_OUTPUT.PUT_LINE('EM Express HTTPS port could not be configured on this installation.');
+  7  	     DBMS_OUTPUT.PUT_LINE('Use the SQL Developer DBA panel as allowed by the assignment.');
+  8  	     DBMS_OUTPUT.PUT_LINE('Oracle error: ' || SQLERRM);
+  9  END;
+ 10  /
+
+PL/SQL procedure successfully completed.
+
+SQL> 
+SQL> PROMPT Verify the configured HTTPS port (5555 is expected if EM Express is available).
+Verify the configured HTTPS port (5555 is expected if EM Express is available).
+SQL> DECLARE
+  2  	 v_port NUMBER;
+  3  BEGIN
+  4  	 v_port := DBMS_XDB_CONFIG.GETHTTPSPORT();
+  5  	 DBMS_OUTPUT.PUT_LINE('Current PDB HTTPS port: ' || NVL(TO_CHAR(v_port), '0'));
+  6  	 IF v_port = 5555 THEN
+  7  	     DBMS_OUTPUT.PUT_LINE('EM Express URL: https://localhost:5555/em');
+  8  	 ELSE
+  9  	     DBMS_OUTPUT.PUT_LINE('Port is not 5555. Use SQL Developer DBA panel if EM Express is unavailable.');
+ 10  	 END IF;
+ 11  EXCEPTION
+ 12  	 WHEN OTHERS THEN
+ 13  	     DBMS_OUTPUT.PUT_LINE('HTTPS port lookup failed: ' || SQLERRM);
+ 14  	     DBMS_OUTPUT.PUT_LINE('Use SQL Developer DBA panel as allowed by the assignment.');
+ 15  END;
+ 16  /
+
+PL/SQL procedure successfully completed.
+
+SQL> 
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 6: VERIFY ADMIN USER, DBA ROLE AND TABLESPACE DEFAULTS
+TASK 6: VERIFY ADMIN USER, DBA ROLE AND TABLESPACE DEFAULTS
+SQL> PROMPT ================================================================
+================================================================
+SQL> SELECT username,
+  2  	    account_status,
+  3  	    default_tablespace,
+  4  	    temporary_tablespace
+  5    FROM dba_users
+  6   WHERE username = 'CYUSA_ADMIN';
+
+USERNAME                                                                                                                         ACCOUNT_STATUS                   DEFAULT_TABLESPACE                                        
+-------------------------------------------------------------------------------------------------------------------------------- -------------------------------- ------------------------------                            
+TEMPORARY_TABLESPACE                                                                                                                                                                                                        
+------------------------------                                                                                                                                                                                              
+CYUSA_ADMIN                                                                                                                      OPEN                             MS_DATA                                                   
+MS_TEMP                                                                                                                                                                                                                     
+                                                                                                                                                                                                                            
+
+1 row selected.
+
+SQL> 
+SQL> SELECT grantee, granted_role, admin_option
+  2    FROM dba_role_privs
+  3   WHERE grantee = 'CYUSA_ADMIN'
+  4  	AND granted_role = 'DBA';
+
+GRANTEE                                                                                                                          GRA ADM                                                                                    
+-------------------------------------------------------------------------------------------------------------------------------- --- ---                                                                                    
+CYUSA_ADMIN                                                                                                                      DBA NO                                                                                     
+
+1 row selected.
+
+SQL> 
+SQL> PROMPT Verify unlimited quotas on MS_DATA and MS_IDX (MAX_BYTES = -1 means unlimited).
+Verify unlimited quotas on MS_DATA and MS_IDX (MAX_BYTES = -1 means unlimited).
+SQL> SELECT username, tablespace_name, max_bytes
+  2    FROM dba_ts_quotas
+  3   WHERE username = 'CYUSA_ADMIN'
+  4  	AND tablespace_name IN ('MS_DATA', 'MS_IDX')
+  5   ORDER BY tablespace_name;
+
+USERNAME    TABLESPACE_NAME                 MAX_BYTES                                                                                                                                                                       
+----------- ------------------------------ ----------                                                                                                                                                                       
+CYUSA_ADMIN MS_DATA                                -1                                                                                                                                                                       
+CYUSA_ADMIN MS_IDX                                 -1                                                                                                                                                                       
+
+2 rows selected.
+
+SQL> 
+SQL> PROMPT Verify permanent tablespace files, sizes, autoextend and maximum sizes.
+Verify permanent tablespace files, sizes, autoextend and maximum sizes.
+SQL> SELECT df.tablespace_name,
+  2  	    ROUND(df.bytes / 1024 / 1024, 2) AS size_mb,
+  3  	    df.autoextensible,
+  4  	    ROUND(df.increment_by * ts.block_size / 1024 / 1024, 2) AS next_mb,
+  5  	    ROUND(df.maxbytes / 1024 / 1024, 2) AS max_mb,
+  6  	    df.file_name
+  7    FROM dba_data_files df
+  8    JOIN dba_tablespaces ts
+  9  	 ON ts.tablespace_name = df.tablespace_name
+ 10   WHERE df.tablespace_name IN ('MS_DATA', 'MS_IDX')
+ 11   ORDER BY df.tablespace_name;
+
+TABLESPACE_NAME                   SIZE_MB AUT    NEXT_MB     MAX_MB                                                                                                                                                         
+------------------------------ ---------- --- ---------- ----------                                                                                                                                                         
+FILE_NAME                                                                                                                                                                                                                   
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+MS_DATA                               100 YES         10       1024                                                                                                                                                         
+C:\APP\CYUSA\PRODUCT\21C\ORADATA\XE\XE\473A3BEE63B741C8A5C64D9C1C0E4786\DATAFILE\O1_MF_MS_DATA_OKV0FZK4_.DBF                                                                                                                
+                                                                                                                                                                                                                            
+MS_IDX                                 50 YES         10        500                                                                                                                                                         
+C:\APP\CYUSA\PRODUCT\21C\ORADATA\XE\XE\473A3BEE63B741C8A5C64D9C1C0E4786\DATAFILE\O1_MF_MS_IDX_OKV0FZXY_.DBF                                                                                                                 
+                                                                                                                                                                                                                            
+
+2 rows selected.
+
+SQL> 
+SQL> PROMPT Verify temporary tablespace file, size, autoextend and maximum size.
+Verify temporary tablespace file, size, autoextend and maximum size.
+SQL> SELECT tf.tablespace_name,
+  2  	    ROUND(tf.bytes / 1024 / 1024, 2) AS size_mb,
+  3  	    tf.autoextensible,
+  4  	    ROUND(tf.increment_by * ts.block_size / 1024 / 1024, 2) AS next_mb,
+  5  	    ROUND(tf.maxbytes / 1024 / 1024, 2) AS max_mb,
+  6  	    tf.file_name
+  7    FROM dba_temp_files tf
+  8    JOIN dba_tablespaces ts
+  9  	 ON ts.tablespace_name = tf.tablespace_name
+ 10   WHERE tf.tablespace_name = 'MS_TEMP';
+
+TABLESPACE_NAME                   SIZE_MB AUT    NEXT_MB     MAX_MB                                                                                                                                                         
+------------------------------ ---------- --- ---------- ----------                                                                                                                                                         
+FILE_NAME                                                                                                                                                                                                                   
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+MS_TEMP                                50 YES         10        500                                                                                                                                                         
+C:\APP\CYUSA\PRODUCT\21C\ORADATA\XE\XE\473A3BEE63B741C8A5C64D9C1C0E4786\DATAFILE\O1_MF_MS_TEMP_OKV0G05F_.TMP                                                                                                                
+                                                                                                                                                                                                                            
+
+1 row selected.
+
+SQL> 
+SQL> PROMPT Verify tablespace contents and status.
+Verify tablespace contents and status.
+SQL> SELECT tablespace_name, contents, status
+  2    FROM dba_tablespaces
+  3   WHERE tablespace_name IN ('MS_DATA', 'MS_IDX', 'MS_TEMP')
+  4   ORDER BY tablespace_name;
+
+TABLESPACE_NAME                CONTENTS              STATUS                                                                                                                                                                 
+------------------------------ --------------------- ---------                                                                                                                                                              
+MS_DATA                        PERMANENT             ONLINE                                                                                                                                                                 
+MS_IDX                         PERMANENT             ONLINE                                                                                                                                                                 
+MS_TEMP                        TEMPORARY             ONLINE                                                                                                                                                                 
+
+3 rows selected.
+
+SQL> 
+SQL> ALTER SESSION SET CONTAINER = CDB$ROOT;
+
+Session altered.
+
+SQL> 
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 6: VERIFY CDB ARCHIVELOG MODE AND PDB SAVED STATE
+TASK 6: VERIFY CDB ARCHIVELOG MODE AND PDB SAVED STATE
+SQL> PROMPT ================================================================
+================================================================
+SQL> SELECT name AS database_name, log_mode
+  2    FROM v$database;
+
+DATABASE_ LOG_MODE                                                                                                                                                                                                          
+--------- ------------                                                                                                                                                                                                      
+XE        ARCHIVELOG                                                                                                                                                                                                        
+
+1 row selected.
+
+SQL> 
+SQL> SELECT con_name, state
+  2    FROM dba_pdb_saved_states
+  3   WHERE con_name = 'B_20251SEN055_CYUSA_MS_DB';
+
+CON_NAME                                                                                                                         STATE                                                                                      
+-------------------------------------------------------------------------------------------------------------------------------- --------------                                                                             
+B_20251SEN055_CYUSA_MS_DB                                                                                                        OPEN                                                                                       
+
+1 row selected.
+
+SQL> 
+SQL> PROMPT Verify Fast Recovery Area and archive destination.
+Verify Fast Recovery Area and archive destination.
+SQL> SELECT name,
+  2  	    ROUND(space_limit / 1024 / 1024) AS limit_mb,
+  3  	    ROUND(space_used / 1024 / 1024) AS used_mb
+  4    FROM v$recovery_file_dest;
+
+NAME                                                                                                                                                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  LIMIT_MB    USED_MB                                                                                                                                                                                                       
+---------- ----------                                                                                                                                                                                                       
+C:\APP\CYUSA\PRODUCT\21C\ORADATA\XE\FRA                                                                                                                                                                                     
+      2048         18                                                                                                                                                                                                       
+                                                                                                                                                                                                                            
+
+1 row selected.
+
+SQL> 
+SQL> SELECT dest_id, status, destination, error
+  2    FROM v$archive_dest
+  3   WHERE dest_id = 1;
+
+   DEST_ID STATUS                                                                                                                                                                                                           
+---------- ---------                                                                                                                                                                                                        
+DESTINATION                                                                                                                                                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ERROR                                                                                                                                                                                                                       
+-----------------------------------------------------------------                                                                                                                                                           
+         1 VALID                                                                                                                                                                                                            
+USE_DB_RECOVERY_FILE_DEST                                                                                                                                                                                                   
+                                                                                                                                                                                                                            
+                                                                                                                                                                                                                            
+
+1 row selected.
+
+SQL> 
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT EXPECTED EM EXPRESS URL (if supported): https://localhost:5555/em
+EXPECTED EM EXPRESS URL (if supported): https://localhost:5555/em
+SQL> PROMPT Capture screenshots showing the PDB name, CYUSA_ADMIN and tablespaces.
+Capture screenshots showing the PDB name, CYUSA_ADMIN and tablespaces.
+SQL> PROMPT If EM Express is unavailable, use SQL Developer DBA panel.
+If EM Express is unavailable, use SQL Developer DBA panel.
+SQL> PROMPT ================================================================
+================================================================
+SQL> SPOOL OFF
