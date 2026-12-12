@@ -7,7 +7,7 @@ The business-process diagrams are available in [Docs/Business_process/business_p
 This package also contains:
 - `data/raw/mutuelle_raw_synthetic.csv`: raw wide synthetic file (500 generated member rows plus 1 deliberately duplicated row).
 - `data/normalized/`: 11 related normalized CSV tables.
-- `Docs/design/dataset_card.md`: dataset provenance and quality profile.
+- `data/dataset_card.md`: dataset provenance and quality profile (the Phase II submission location).
 - `Docs/design/normalization.md`: UNF → 1NF → 2NF → 3NF → 4NF walkthrough and anomaly explanation.
 - `Docs/design/data_dictionary.md`: columns, keys, constraints, and relationships.
 - `Docs/design/raw_field_mapping.md`: Phase II Task 5 mapping of all 25 raw CSV fields to the 3NF relations and planned Phase IV transformations.
