@@ -97,6 +97,33 @@ At `SQL>`, confirm `CDB$ROOT`, then run:
 
 Keep a screenshot showing `LOG_MODE` and the archive destination output.
 
+## Task 5: Enterprise Manager Express (EM Express)
+
+The student ID `20251SEN055` ends with `55`, so the HTTPS port specified by the assignment is `5555`. The port configuration is included in [05_verify.sql](05_verify.sql). Run that script as `SYS AS SYSDBA` from `CDB$ROOT`; it switches into the PDB `B_20251SEN055_CYUSA_MS_DB` and calls:
+
+```sql
+ALTER SESSION SET CONTAINER = B_20251SEN055_CYUSA_MS_DB;
+EXEC DBMS_XDB_CONFIG.SETHTTPSPORT(5555);
+SELECT DBMS_XDB_CONFIG.GETHTTPSPORT() FROM dual;
+```
+
+If EM Express is available in this Oracle installation, open `https://localhost:5555/em` in a browser and sign in as `CYUSA_ADMIN`. Capture evidence showing the PDB name, username and tablespaces page.
+
+Oracle Database 21c marks EM Express as deprecated, although it is retained for backward compatibility. If it is unavailable or does not work in this XE installation, the Phase III assignment explicitly permits the SQL Developer DBA panel as the alternative. Capture the same PDB/user/tablespace evidence there.
+
+## Task 6: Final verification
+
+Run [05_verify.sql](05_verify.sql) as `SYS AS SYSDBA` from `CDB$ROOT`. It verifies:
+- PDB existence and `READ WRITE` open mode.
+- HTTPS port configuration (when supported).
+- `CYUSA_ADMIN` account status, DBA role, default and temporary tablespaces.
+- Unlimited quotas on `MS_DATA` and `MS_IDX`.
+- Permanent and temporary tablespace sizes, autoextend increments and maximum sizes.
+- CDB `ARCHIVELOG` mode and the saved PDB state.
+- Fast Recovery Area and archive destination.
+
+Keep the SQL*Plus output as screenshots or spooled text in `screenshots/`. Screenshots should show the student's own PDB name, and include date/time where possible.
+
 ## Execution boundary
 
 The GitHub repository contains the scripts and instructions; Oracle execution occurs locally on the student's Oracle XE installation. Keep screenshots of successful execution and query output in `screenshots/`. For Task 5, the required HTTPS port is `5555` (student ID ends in `55`), subject to EM Express availability; SQL Developer's DBA panel is the assignment-approved alternative.
