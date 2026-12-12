@@ -45,6 +45,34 @@ Then create a separate SQL Developer connection:
 
 Connect and capture a screenshot showing the successful connection and PDB name. Do not assume a listener port; use the port configured by your local Oracle installation or lab instructions.
 
+## Task 3: Create and configure tablespaces
+
+Task 1 and Task 2 have been confirmed in the student's local Oracle 21c XE environment. The PDB is open in READ WRITE mode with saved state OPEN; the account `cyusa_admin` has the DBA role and a direct connection has been confirmed.
+
+Run [03_tablespaces.sql](03_tablespaces.sql) as `SYS AS SYSDBA` from `CDB$ROOT`. The script switches into `b_20251sen055_cyusa_ms_db`, creates the tablespaces only when they do not already exist, then sets the admin user's defaults and quotas.
+
+| Tablespace | Initial size | Autoextend increment | Maximum size |
+|---|---:|---:|---:|
+| `MS_DATA` | 100 MB | 10 MB | 1 GB |
+| `MS_IDX` | 50 MB | 10 MB | 500 MB |
+| `MS_TEMP` | 50 MB | 10 MB | 500 MB |
+
+The script sets `MS_DATA` as `CYUSA_ADMIN`'s default tablespace, `MS_TEMP` as its temporary tablespace, and grants unlimited quota on `MS_DATA` and `MS_IDX`. The assigned identity is already fixed in the script; no prompts are required.
+
+From PowerShell, use SQL*Plus as SYSDBA, then run the file from the repository directory. For the current local folder, the command is:
+
+```cmd
+sqlplus / as sysdba
+```
+
+Then at `SQL>` (from the project root):
+
+```sql
+@database\setup\03_tablespaces.sql
+```
+
+Alternatively, use the full path to the SQL file. The script requires the CDB-level `DB_CREATE_FILE_DEST` Oracle Managed Files setting that was configured during Task 1.
+
 ## Execution boundary
 
-The SQL file is prepared and committed, but it has **not** been executed against your Oracle database from this repository workflow. Run it in your own Oracle environment and keep a screenshot/output showing the generated PDB name and open mode. The next task is to grant the DBA role to `cyusa_admin` inside the new PDB. For Task 5, the required HTTPS port is `5555` (student ID ends in `55`), subject to EM Express availability.
+The GitHub repository contains the scripts and instructions; Oracle execution occurs locally on the student's Oracle XE installation. Keep screenshots of successful execution and query output in `screenshots/`. For Task 5, the required HTTPS port is `5555` (student ID ends in `55`), subject to EM Express availability; SQL Developer's DBA panel is the assignment-approved alternative.
