@@ -4,15 +4,17 @@
 
 Run `01_create_pdb.sql` from SQL Developer or SQL*Plus while connected to the container database as `SYSDBA`, with the current container set to `CDB$ROOT`.
 
-The script asks for:
-- Your assigned group letter (A, B, C or D).
-- Your first name, used in the required local admin username.
+The assigned identity for this repository is:
+- Name: Cyusa Innocente
+- Student ID: `20251SEN055`
+- Group: `B`
+- First name used in the PDB/admin username: `cyusa`
 
-It creates the PDB using this naming pattern:
+The exact PDB name is:
 
-`<group>_20251sen055_<first_name>_ms_db`
+`b_20251sen055_cyusa_ms_db`
 
-The project short code `ms` means Mutuelle System. The script checks Oracle's 30-character PDB-name limit and will stop rather than create a name that exceeds it.
+This follows `GroupName_StudentID_FirstName_ProjectName_DB`. The group letter and identifiers are lowercase, the name uses only letters/digits/underscores, begins with a letter, and is 25 characters long (within Oracle's 30-character limit). The project short code `ms` means Mutuelle System. When the script prompts, enter `B` as the group and `Cyusa` as the first name.
 
 ### Prerequisite: Oracle Managed Files
 
@@ -28,10 +30,10 @@ If it is blank, ask the database administrator to configure the approved OMF des
 
 ### Expected result
 
-The script creates the PDB and the local administrative user `<first_name>_admin`, opens the PDB in READ WRITE mode, and saves its open state so it opens automatically after a CDB restart.
+The script creates the PDB `b_20251sen055_cyusa_ms_db` and local administrative user `cyusa_admin`, opens the PDB in READ WRITE mode, and saves its open state so it opens automatically after a CDB restart.
 
 The Phase III lab brief uses the first name as the lab-only password. The script substitutes that value at runtime; no literal password is committed to this repository. Do not use this weak-password convention in a real system.
 
 ## Execution boundary
 
-The SQL file is prepared and committed, but it has **not** been executed against your Oracle database from this repository workflow. Run it in your own Oracle environment and keep a screenshot/output showing the generated PDB name and open mode. The next task is to grant the DBA role to the local admin user inside the new PDB.
+The SQL file is prepared and committed, but it has **not** been executed against your Oracle database from this repository workflow. Run it in your own Oracle environment and keep a screenshot/output showing the generated PDB name and open mode. The next task is to grant the DBA role to `cyusa_admin` inside the new PDB. For Task 5, the required HTTPS port is `5555` (student ID ends in `55`), subject to EM Express availability.
