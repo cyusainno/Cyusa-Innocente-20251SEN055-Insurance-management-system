@@ -118,3 +118,5 @@ digraph MutuellePhysicalERD {
   MEMBERS -> MEMBER_LANGUAGES [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="ON DELETE CASCADE"];
   MEMBERS -> MEMBER_ACCESSIBILITY_NEEDS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="ON DELETE CASCADE"];
 }
+
+// Render trigger: commit physical ERD PNG from the Phase IV workflow.
