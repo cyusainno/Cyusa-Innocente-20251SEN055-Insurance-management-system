@@ -94,7 +94,7 @@ BEGIN
              DBMS_ASSERT.SIMPLE_SQL_NAME(v_pdb_name) ||
              ' ADMIN USER ' ||
              DBMS_ASSERT.SIMPLE_SQL_NAME(v_admin_user) ||
-             ' IDENTIFIED BY ' || DBMS_ASSERT.ENQUOTE_LITERAL(v_first_name);
+             ' IDENTIFIED BY ' || DBMS_ASSERT.SIMPLE_SQL_NAME(v_first_name);
 
     EXECUTE IMMEDIATE v_sql;
 
