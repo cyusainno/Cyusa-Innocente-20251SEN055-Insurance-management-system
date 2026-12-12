@@ -73,6 +73,30 @@ Then at `SQL>` (from the project root):
 
 Alternatively, use the full path to the SQL file. The script requires the CDB-level `DB_CREATE_FILE_DEST` Oracle Managed Files setting that was configured during Task 1.
 
+## Task 4: Check CDB ARCHIVELOG mode
+
+Task 3 has been executed and verified in the student's local Oracle XE database: `MS_DATA` is 100 MB / next 10 MB / max 1,024 MB; `MS_IDX` is 50 MB / next 10 MB / max 500 MB; `MS_TEMP` is 50 MB / next 10 MB / max 500 MB. All are online, autoextend is enabled, and `CYUSA_ADMIN` has `MS_DATA` as its default tablespace, `MS_TEMP` as its temporary tablespace, and unlimited quota (`MAX_BYTES = -1`) on `MS_DATA` and `MS_IDX`.
+
+Run [04_archive_log.sql](04_archive_log.sql) as `SYS AS SYSDBA` from `CDB$ROOT`. It reports the current database `LOG_MODE` and archive destination settings. It does not automatically change the mode.
+
+The reason is that ARCHIVELOG is configured at the CDB/database level: PDBs share the CDB redo log infrastructure, so one PDB cannot independently turn archive logging on or off. Changing the mode requires a whole-CDB maintenance operation while mounted and a restart.
+
+If your local XE database reports `NOARCHIVELOG`, first check the configured archive destination and available disk space. Your instructor permits enabling ARCHIVELOG on your own local installation only. Do not run the optional maintenance commands on a shared university/lab server. If it already reports `ARCHIVELOG`, no mode change is needed.
+
+From PowerShell:
+
+```cmd
+sqlplus / as sysdba
+```
+
+At `SQL>`, confirm `CDB$ROOT`, then run:
+
+```sql
+@C:\Users\CYUSA\Pictures\Cyusa-Innocente-20251SEN055-Insurance-management-system\database\setup\04_archive_log.sql
+```
+
+Keep a screenshot showing `LOG_MODE` and the archive destination output.
+
 ## Execution boundary
 
 The GitHub repository contains the scripts and instructions; Oracle execution occurs locally on the student's Oracle XE installation. Keep screenshots of successful execution and query output in `screenshots/`. For Task 5, the required HTTPS port is `5555` (student ID ends in `55`), subject to EM Express availability; SQL Developer's DBA panel is the assignment-approved alternative.
