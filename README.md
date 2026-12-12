@@ -1,5 +1,15 @@
-In this project, I developed a Community-Based Health Insurance (Mutuelle de Santé) Management System to explain how health insurance activities are managed in Rwanda. 
-I identified the main actors, including community members, registration officers, payment officers, insurance administrators, healthcare providers, and claims officers. 
-I created a process model (BPMN diagram) showing how members register, provide personal information, pay insurance contributions, and activate their coverage.
-I also explained how healthcare facilities verify insurance status, provide medical services, and submit claims for approval.
-The project demonstrates how the system manages information, improves transparency, reduces paperwork, and supports efficient healthcare services, i used Lucid chart tool and this is the path containing the links of the explanationDocs/Business_process/business_process_diagram.pdf,Docs/Business_process/business_process_explanation.pdf.
+# Mutuelle de Santé — Phase II package
+
+This project models how Rwanda's Community-Based Health Insurance (Mutuelle de Santé) system manages member registration, contributions, coverage activation, healthcare services, and claims. It identifies the main actors and illustrates the process from registration through claims approval.
+
+The business-process diagrams are available in [Docs/Business_process/business_process_diagram.pdf](Docs/Business_process/business_process_diagram.pdf) and [Docs/Business_process/business_process_explanation.pdf](Docs/Business_process/business_process_explanation.pdf).
+
+This package also contains:
+- `data/raw/mutuelle_raw_synthetic.csv`: raw wide synthetic file (500 generated member rows plus 1 deliberately duplicated row).
+- `data/normalized/`: 11 related normalized CSV tables.
+- `Docs/design/dataset_card.md`: dataset provenance and quality profile.
+- `Docs/design/normalization.md`: UNF → 1NF → 2NF → 3NF → 4NF walkthrough and anomaly explanation.
+- `Docs/design/data_dictionary.md`: columns, keys, constraints, and relationships.
+- `Docs/design/erd.png`: logical ERD.
+
+**Important:** This is synthetic practice data, not real government Mutuelle records. See the dataset cards for contextual sources and access caveats.

@@ -1,0 +1,502 @@
+member_id,household_id,district,province,residence_type,household_size,sex,age_years,relationship_to_head,enrollment_id,coverage_period,start_date,end_date,payment_status,contribution_amount,payment_date,payment_method,claim_id,provider_name,claim_date,claim_status,claimed_amount_rwf,services,languages,accessibility_needs
+MBR00001,HH0001,Nyagatare,Eastern,Urban,1,Female,73,Head,ENR00001,CBHI-2024,2024-10-31,2025-10-31,Paid,5000,2025-07-25,Mobile Money,,,,,,,French,Sign Language
+MBR00002,HH0001,Nyagatare,Eastern,Urban,1,Male,85,Child,ENR00002,CBHI-2025,2025-04-05,2026-04-05,Pending,3000,2025-04-11,Cash,,,,,,,Swahili;Kinyarwanda,Wheelchair Access
+MBR00003,HH0002,Bugesera,Eastern,Rural,2,Male,2,Other,ENR00003,CBHI-2024,2024-12-22,2025-12-22,Paid,3000,2025-09-19,Bank,CLM00005,Health Facility 09,2025-05-01,Approved,35803,Consultation;Maternal Care,Swahili,
+MBR00004,HH0002,Bugesera,Eastern,Rural,2,Female,56,Child,ENR00004,CBHI-2025,2025-03-25,2026-03-25,Paid,3000,2025-12-27,Mobile Money,,,,,,,Kinyarwanda,Sign Language
+MBR00005,HH0003,Huye,Southern,Urban,6,Female,56,Spouse,ENR00005,CBHI-2024,2024-08-30,2025-08-30,Paid,5000,2025-04-29,Bank,,,,,,,Kinyarwanda,Wheelchair Access
+MBR00006,HH0003,Huye,Southern,Urban,6,Male,60,Other,ENR00006,CBHI-2025,2025-08-25,2026-08-25,Waived,3000,2025-08-29,Cash,CLM00277,Health Facility 08,2025-11-11,Rejected,186671,Maternal Care,Swahili,Sign Language
+MBR00007,HH0004,Kicukiro,Kigali,Urban,5,Male,32,Head,ENR00007,CBHI-2024,2024-12-25,2025-12-25,Waived,,,,CLM00157,Health Facility 11,2025-09-12,Submitted,108905,Consultation;Medication,Kinyarwanda,Sign Language
+MBR00008,HH0004,Kicukiro,Kigali,Urban,5,Male,32,Other,ENR00008,CBHI-2025,,2026-09-16,Waived,3000,2025-10-21,Bank,,,,,,,Swahili;English,Sign Language
+MBR00009,HH0005,Rusizi,Western,Urban,1,Male,4,Other,ENR00009,CBHI-2025,2025-03-14,2026-03-14,Paid,5000,2025-12-04,Mobile Money,,,,,,,Swahili,Sign Language
+MBR00010,HH0005,Rusizi,Western,Urban,1,Female,63,Spouse,ENR00010,CBHI-2025,2025-09-22,2026-09-22,Paid,5000,2026-01-16,Bank,,,,,,,English,
+MBR00011,HH0006,Kicukiro,Kigali,Urban,2,Male,44,Child,ENR00011,CBHI-2024,2024-07-30,2025-07-30,Paid,3000,2025-02-25,Mobile Money,CLM00195,Health Facility 12,2025-04-06,Submitted,87972,Admission;Maternal Care,English;Swahili,Wheelchair Access
+MBR00012,HH0006,Kicukiro,Kigali,Urban,2,Female,67,Spouse,ENR00012,CBHI-2024,2024-03-01,2025-03-01,Waived,,,,,,,,,,Swahili,Wheelchair Access
+MBR00013,HH0007,Gicumbi,Northern,Urban,5,Female,53,Other,ENR00013,CBHI-2024,2024-12-25,2025-12-25,Waived,3000,2025-08-20,Bank,,,,,,,English,Wheelchair Access
+MBR00014,HH0007,Gicumbi,Northern,Urban,5,Male,83,Other,ENR00014,CBHI-2024,2024-10-14,2025-10-14,Waived,7000,2025-06-25,Mobile Money,CLM00171,Health Facility 03,2025-05-07,Rejected,45038,Consultation;Admission,English;Kinyarwanda,Large Print
+MBR00015,HH0008,Huye,Southern,Rural,2,Female,12,Child,ENR00015,CBHI-2025,2025-07-05,2026-07-05,Paid,3000,2026-01-18,Cash,CLM00186,Health Facility 10,2025-08-07,Approved,224397,Maternal Care,English,
+MBR00016,HH0008,Huye,Southern,Rural,2,Male,32,Child,ENR00016,CBHI-2024,2024-11-27,2025-11-27,Waived,,,,,,,,,,English;Swahili,Large Print
+MBR00017,HH0009,Musanze,Northern,Rural,7,Male,71,Child,ENR00017,CBHI-2024,2024-10-26,2025-10-26,Pending,15000,2025-04-27,Cash,CLM00177,Health Facility 07,2025-01-04,Paid,122995,Admission;Laboratory,Swahili,Large Print
+MBR00018,HH0009,Musanze,Northern,Rural,7,Male,46,Other,ENR00018,CBHI-2025,2025-08-09,2026-08-09,Pending,5000,2026-04-27,Bank,CLM00248,Health Facility 05,2025-09-29,Paid,128493,Imaging,Kinyarwanda,Sign Language
+MBR00019,HH0010,Gasabo District,Kigali,Urban,6,Male,33,Spouse,ENR00019,CBHI-2025,2025-06-10,2026-06-10,Waived,7000,2025-11-12,Cash,CLM00179,Health Facility 01,2025-09-18,Rejected,236918,Consultation,English,Large Print
+MBR00020,HH0010,Gasabo,Kigali,Urban,6,Female,41,Head,ENR00020,CBHI-2024,2024-04-07,2025-04-07,Paid,5000,2025-01-05,Bank,,,,,,,English,Sign Language
+MBR00021,HH0011,Rusizi,Western,Rural,3,Female,28,Other,ENR00021,CBHI-2025,2025-02-25,2026-02-25,Paid,7000,2025-10-02,Bank,CLM00035,Health Facility 08,2025-11-20,Submitted,116594,Maternal Care;Consultation,Swahili,
+MBR00022,HH0011,Rusizi,Western,Rural,3,Male,13,Spouse,ENR00022,CBHI-2024,2024-10-10,2025-10-10,Waived,15000,2024-10-12,Bank,,,,,,,English;French,Sign Language
+MBR00023,HH0012,Nyarugenge,Kigali,Urban,7,Female,47,Spouse,ENR00023,CBHI-2024,2024-05-09,2025-05-09,Waived,5000,2024-10-07,Mobile Money,,,,,,,Swahili,Sign Language
+MBR00024,HH0012,Nyarugenge,Kigali,Urban,7,Female,69,Spouse,ENR00024,CBHI-2024,2024-05-15,2025-05-15,Paid,7000,2024-11-01,Bank,,,,,,,French,Wheelchair Access
+MBR00025,HH0013,Rubavu,Western,Urban,1,Female,7,Child,ENR00025,CBHI-2024,2024-05-29,2025-05-29,Waived,3000,2024-07-23,Cash,,,,,,,English;Swahili,
+MBR00026,HH0013,Rubavu,Western,Urban,1,Male,14,Head,ENR00026,CBHI-2024,2024-11-25,2025-11-25,Paid,5000,2025-08-11,Bank,,,,,,,French,
+MBR00027,HH0014,Rusizi,Western,Urban,3,Male,62,Other,ENR00027,CBHI-2025,2025-11-23,2026-11-23,Pending,7000,2026-06-25,Mobile Money,CLM00049,Health Facility 02,2026-06-17,Rejected,126989,Maternal Care,English;Swahili,
+MBR00028,HH0014,GASABO,Western,Urban,3,Female,7,Child,ENR00028,CBHI-2025,2025-05-16,2026-05-16,Paid,5000,2025-08-01,Cash,CLM00009,Health Facility 04,2025-07-22,Approved,184632,Admission,Swahili;Kinyarwanda,
+MBR00029,HH0015,Rubavu,Western,Rural,7,Female,9,Other,ENR00029,CBHI-2025,2025-08-14,2026-08-14,Waived,7000,2025-11-24,Cash,CLM00190,Health Facility 11,2025-12-27,Approved,66504,Admission,Swahili,
+MBR00030,HH0015,Rubavu,Western,Rural,7,Female,74,Head,ENR00030,CBHI-2024,2024-10-02,2025-10-02,Waived,15000,2024-10-04,Mobile Money,,,,,,,French,Sign Language
+MBR00031,HH0016,Gasabo,Kigali,Rural,5,Female,73,Child,ENR00031,CBHI-2025,2025-02-28,2026-02-28,Pending,7000,2025-03-30,Bank,,,,,,,French,
+MBR00032,HH0016,Gasabo,Kigali,Rural,5,Female,16,Other,ENR00032,CBHI-2025,2025-04-07,2026-04-07,Paid,,,,,,,,,,French;English,Wheelchair Access
+MBR00033,HH0017,Kicukiro,Kigali,Rural,1,Male,58,Other,ENR00033,CBHI-2025,2025-10-10,2026-10-10,Paid,7000,2026-02-20,Cash,,,,,,,Swahili;Kinyarwanda,Wheelchair Access
+MBR00034,HH0017,Kicukiro,Kigali,Rural,1,Male,40,Head,ENR00034,CBHI-2025,2025-02-16,2026-02-16,Waived,five thousand,2025-03-11,Mobile Money,,,,,,,Swahili,Sign Language
+MBR00035,HH0018,Gicumbi,Northern,Rural,7,Female,81,Spouse,ENR00035,CBHI-2024,2024-10-11,2025-10-11,Waived,3000,2025-07-23,Cash,,,,,,,English,Large Print
+MBR00036,HH0018,Gicumbi,Northern,Rural,7,Female,21,Spouse,ENR00036,CBHI-2025,2025-01-12,2026-01-12,Pending,5000,2025-09-20,Bank,,,,,,,French,
+MBR00037,HH0019,Nyagatare,Eastern,Rural,5,Female,21,Head,ENR00037,CBHI-2025,2025-05-14,2026-05-14,Pending,3000,2025-10-16,Cash,,,,,,,Swahili;English,Wheelchair Access
+MBR00038,HH0019,Nyagatare,Eastern,Rural,5,Male,77,Other,ENR00038,CBHI-2025,2025-08-18,2026-08-18,Paid,5000,2025-09-14,Mobile Money,,,,,,,Swahili;English,Large Print
+MBR00039,HH0020,Huye,Southern,Urban,1,Female,30,Child,ENR00039,CBHI-2024,2024-04-05,2025-04-05,Waived,,,,,,,,,,Kinyarwanda;Swahili,
+MBR00040,HH0020,Huye,Southern,Urban,1,Male,10,Spouse,ENR00040,CBHI-2025,2025-04-14,2026-04-14,Waived,7000,2025-09-03,Cash,CLM00173,Health Facility 11,2026-01-15,Paid,212809,Medication;Consultation,English,
+MBR00041,HH0021,Nyagatare,Eastern,Urban,7,Female,55,Head,ENR00041,CBHI-2025,2025-11-11,2026-11-11,Waived,15000,2026-07-04,Bank,,,,,,,French;Swahili,
+MBR00042,HH0021,Nyagatare,Eastern,Urban,7,Female,35,Spouse,ENR00042,CBHI-2025,2025-01-01,2026-01-01,Paid,,,,,,,,,,Kinyarwanda;French,
+MBR00043,HH0022,Muhanga,Southern,Urban,7,Female,22,Child,ENR00043,CBHI-2025,2025-07-01,2026-07-01,Pending,,,,CLM00090,Health Facility 09,2026-02-24,Submitted,139162,Maternal Care,English;Kinyarwanda,
+MBR00044,HH0022,Muhanga,Southern,Urban,7,Male,16,Other,ENR00044,CBHI-2024,2024-08-11,2025-08-11,Pending,15000,2025-03-03,Bank,CLM00261,Health Facility 07,2025-02-25,Approved,108152,Maternal Care;Laboratory,French,Large Print
+MBR00045,HH0023,Huye,Southern,Urban,4,Male,35,Other,ENR00045,CBHI-2024,2024-08-04,2025-08-04,Pending,15000,2024-12-26,Mobile Money,,,,,,,French,
+MBR00046,HH0023,Huye,Southern,Urban,4,Female,77,Head,ENR00046,CBHI-2024,2024-10-01,2025-10-01,Pending,,,,CLM00264,Health Facility 08,2025-01-20,Rejected,188831,Imaging,French,Sign Language
+MBR00047,HH0024,Muhanga,Southern,Rural,6,Male,78,Child,ENR00047,CBHI-2024,2024-10-17,2025-10-17,Pending,3000,2025-01-02,Mobile Money,CLM00141,Health Facility 03,2025-03-18,Rejected,97327,Imaging,Kinyarwanda,Large Print
+MBR00048,HH0024,Muhanga,Southern,Rural,6,Female,30,Head,ENR00048,CBHI-2025,2025-07-14,2026-07-14,Waived,7000,2026-01-20,Cash,CLM00088,Health Facility 06,2025-08-21,Approved,157943,Admission;Maternal Care,Swahili,
+MBR00049,HH0025,Rubavu,Western,Urban,3,Female,23,Other,ENR00049,CBHI-2024,2024-05-13,2025-05-13,Waived,,,,CLM00280,Health Facility 09,2024-06-22,Submitted,92257,Imaging;Maternal Care,English,
+MBR00050,HH0025,Rubavu,Western,Urban,3,Male,24,Other,ENR00050,CBHI-2025,2025-05-11,2026-05-11,Pending,5000,2026-01-07,Bank,CLM00319,Health Facility 14,2025-11-25,Approved,133351,Admission;Maternal Care,Swahili,Wheelchair Access
+MBR00051,HH0026,Rubavu,Western,Urban,6,Female,61,Child,ENR00051,CBHI-2025,2025-11-29,2026-11-29,Paid,3000,2026-02-20,Cash,CLM00146,Health Facility 15,2026-03-28,Paid,101066,Imaging,Swahili;French,Wheelchair Access
+MBR00052,HH0026,Rubavu,Western,Urban,6,Male,42,Head,ENR00052,CBHI-2024,2024-02-17,2025-02-16,Paid,5000,2024-08-27,Cash,,,,,,,Kinyarwanda;Swahili,Wheelchair Access
+MBR00053,HH0027,Muhanga,Southern,Urban,5,Male,53,Other,ENR00053,CBHI-2025,2025-10-03,2026-10-03,Pending,7000,2025-10-06,Bank,,,,,,,French,Sign Language
+MBR00054,HH0027,Muhanga,Southern,Urban,5,Male,71,Head,ENR00054,CBHI-2024,2024-01-17,2025-01-16,Paid,,,,,,,,,,French;Kinyarwanda,Sign Language
+MBR00055,HH0028,Nyagatare,Eastern,Urban,5,Female,41,Child,ENR00055,CBHI-2024,2024-06-10,2025-06-10,Pending,5000,2024-07-03,Mobile Money,,,,,,,Kinyarwanda;Swahili,Large Print
+MBR00056,HH0028,Nyagatare,Eastern,Urban,5,Female,52,Head,ENR00056,CBHI-2025,2025-04-12,2026-04-12,Paid,3000,2025-12-14,Mobile Money,CLM00136,Health Facility 01,2026-03-25,Submitted,127967,Admission;Laboratory,Swahili;French,Wheelchair Access
+MBR00057,HH0029,Bugesera,Eastern,Urban,2,Male,7,Spouse,ENR00057,CBHI-2025,2025-03-14,2026-03-14,Paid,,,,CLM00018,Health Facility 06,2025-07-18,Submitted,67159,Laboratory,English;Kinyarwanda,Wheelchair Access
+MBR00058,HH0029,Bugesera,Eastern,Urban,2,Male,81,Other,ENR00058,CBHI-2024,2024-05-15,2025-05-15,Waived,15000,2024-12-11,Cash,CLM00150,Health Facility 13,2024-11-01,Submitted,127133,Admission,English,Sign Language
+MBR00059,HH0030,Musanze,Northern,Rural,3,Female,35,Spouse,ENR00059,CBHI-2024,2024-11-05,2025-11-05,Paid,15000,2025-05-29,Mobile Money,CLM00218,Health Facility 03,2025-02-21,Submitted,69379,Consultation,English;French,Large Print
+MBR00060,HH0030,Musanze,Northern,Rural,3,Male,63,Head,ENR00060,CBHI-2024,2024-10-07,2025-10-07,Paid,3000,2024-11-24,Cash,CLM00076,Health Facility 01,2025-03-28,Approved,120576,Laboratory;Medication,English;Kinyarwanda,Sign Language
+MBR00061,HH0031,Nyagatare,Eastern,Urban,6,Female,21,Child,ENR00061,CBHI-2025,2025-11-01,2026-11-01,Pending,5000,2026-03-20,Cash,CLM00137,Health Facility 15,2026-03-20,Submitted,22366,Consultation;Imaging,English,Sign Language
+MBR00062,HH0031,Nyagatare,Eastern,Urban,6,Male,12,Spouse,ENR00062,CBHI-2024,2024-09-13,2025-09-13,Paid,15000,2024-10-23,Bank,CLM00110,Health Facility 13,2025-02-11,Paid,22491,Admission,Swahili;English,Large Print
+MBR00063,HH0032,Rubavu,Western,Urban,2,Male,16,Spouse,ENR00063,CBHI-2025,2025-01-15,2026-01-15,Waived,,,,CLM00168,Health Facility 05,2025-10-02,Paid,65508,Admission;Consultation,Kinyarwanda,Wheelchair Access
+MBR00064,HH0032,Rubavu,Western,Urban,2,Male,66,Child,ENR00064,CBHI-2025,2025-10-26,2026-10-26,Paid,,,,CLM00139,Health Facility 15,2026-09-09,Approved,159036,Medication;Admission,Swahili,Large Print
+MBR00065,HH0033,Gasabo,Kigali,Rural,4,Male,61,Spouse,ENR00065,CBHI-2024,2024-02-23,2025-02-22,Pending,5000,2024-04-30,Cash,CLM00133,Health Facility 04,2024-05-09,Submitted,116360,Admission;Imaging,Kinyarwanda;English,Large Print
+MBR00066,HH0033,Gasabo,Kigali,Rural,4,Female,50,Spouse,ENR00066,CBHI-2025,2025-10-02,2026-10-02,Pending,,,,CLM00132,Health Facility 14,2025-12-23,Approved,85590,Consultation;Maternal Care,Swahili,
+MBR00067,HH0034,Muhanga,Southern,Urban,2,Female,36,Other,ENR00067,CBHI-2024,2024-08-27,2025-08-27,Pending,15000,2024-11-04,Bank,,,,,,,Kinyarwanda,Large Print
+MBR00068,HH0034,Muhanga,Southern,Urban,2,Male,1,Child,ENR00068,CBHI-2025,2025-11-02,2026-11-02,Paid,3000,2026-02-18,Bank,CLM00128,Health Facility 15,2025-11-20,Paid,96281,Laboratory,Kinyarwanda;French,Large Print
+MBR00069,HH0035,Rwamagana,Eastern,Rural,2,Male,20,Other,ENR00069,CBHI-2024,2024-04-07,2025-04-07,Paid,15000,2024-08-15,Cash,,,,,,,English,Large Print
+MBR00070,HH0035,Rwamagana,Eastern,Rural,2,Male,43,Other,ENR00070,CBHI-2024,2024-08-06,2025-08-06,Pending,5000,2025-04-09,Bank,CLM00023,Health Facility 08,2024-11-23,Rejected,75698,Consultation,French;English,
+MBR00071,HH0036,Nyagatare,Eastern,Rural,4,Male,25,Spouse,ENR00071,CBHI-2024,2024-03-20,2025-03-20,Paid,7000,2024-08-02,Bank,,,,,,,Swahili;English,Wheelchair Access
+MBR00072,HH0036,Nyagatare,Eastern,Rural,4,Female,53,Head,ENR00072,CBHI-2025,2025-08-30,2026-08-30,Paid,3000,2026-03-27,Mobile Money,,,,,,,French;Kinyarwanda,Wheelchair Access
+MBR00073,HH0037,Nyagatare,Eastern,Rural,2,Male,49,Other,ENR00073,CBHI-2025,2025-06-15,2026-06-15,Waived,5000,2025-11-07,Cash,,,,,,,Swahili;French,Large Print
+MBR00074,HH0037,Nyagatare,Eastern,Rural,2,Male,5,Spouse,ENR00074,CBHI-2025,2025-03-31,2026-03-31,Paid,7000,2025-08-30,Cash,CLM00001,Health Facility 11,2025-08-26,Paid,113011,Consultation;Maternal Care,French;Kinyarwanda,Large Print
+MBR00075,HH0038,Muhanga,Southern,Urban,2,Female,57,Head,ENR00075,CBHI-2024,2024-01-09,2025-01-08,Waived,15000,2024-10-06,Cash,,,,,,,Swahili;French,Sign Language
+MBR00076,HH0038,Muhanga,Southern,Urban,2,Female,19,Other,ENR00076,CBHI-2024,2024-12-17,2025-12-17,Paid,,,,CLM00079,Health Facility 06,2025-08-13,Approved,144891,Admission;Consultation,Kinyarwanda,Wheelchair Access
+MBR00077,HH0039,Bugesera,Eastern,Rural,6,Female,61,Child,ENR00077,CBHI-2025,2025-03-08,2026-03-08,Waived,,,,,,,,,,French,
+MBR00078,HH0039,Bugesera,Eastern,Rural,6,Male,84,Head,ENR00078,CBHI-2024,2024-05-15,2025-05-15,Pending,15000,2024-11-05,Bank,CLM00063,Health Facility 14,2024-09-06,Submitted,81852,Laboratory,Swahili;French,Sign Language
+MBR00079,HH0040,Rwamagana,Eastern,Rural,5,Male,41,Other,ENR00079,CBHI-2024,2024-03-13,2025-03-13,Paid,3000,2024-12-12,Cash,,,,,,,French,Large Print
+MBR00080,HH0040,Rwamagana,Eastern,Rural,5,Female,31,Child,ENR00080,CBHI-2025,2025-01-27,2026-01-27,Paid,,,,CLM00125,Health Facility 09,2025-05-30,Approved,213432,Consultation,Kinyarwanda;French,Wheelchair Access
+MBR00081,HH0041,Rusizi,Western,Rural,2,Female,56,Head,ENR00081,CBHI-2024,2024-04-14,2025-04-14,Paid,,,,CLM00028,Health Facility 13,2025-03-16,Approved,156551,Maternal Care;Imaging,English;French,
+MBR00082,HH0041,Rusizi,Western,Rural,2,Male,22,Child,ENR00082,CBHI-2024,2024-11-16,2025-11-16,Pending,5000,2025-02-15,Bank,CLM00011,Health Facility 11,2024-12-18,Submitted,174046,Admission;Consultation,Kinyarwanda;English,
+MBR00083,HH0042,Nyarugenge,Kigali,Rural,1,Female,42,Head,ENR00083,CBHI-2024,2024-11-02,2025-11-02,Paid,7000,2024-12-09,Cash,CLM00142,Health Facility 14,2025-07-26,Approved,137358,Consultation;Maternal Care,Kinyarwanda;French,
+MBR00084,HH0042,Nyarugenge,Kigali,Rural,1,Male,48,Other,ENR00084,CBHI-2025,2025-01-26,2026-01-26,Paid,3000,2025-06-07,Mobile Money,,,,,,,English;French,Sign Language
+MBR00085,HH0043,Gasabo,Kigali,Urban,2,Female,68,Other,ENR00085,CBHI-2025,2025-10-18,2026-10-18,Waived,3000,2026-02-12,Bank,CLM00062,Health Facility 05,2025-12-24,Approved,135109,Admission,English,
+MBR00086,HH0043,Gasabo,Kigali,Urban,2,Female,23,Head,ENR00086,CBHI-2024,2024-05-26,2025-05-26,Paid,5000,2024-10-05,Bank,,,,,,,French,
+MBR00087,HH0044,Nyagatare,Eastern,Urban,7,Female,64,Spouse,ENR00087,CBHI-2025,2025-06-27,2026-06-27,Waived,7000,2025-06-29,Cash,CLM00193,Health Facility 01,2026-04-08,Rejected,14798,Laboratory,Swahili,Large Print
+MBR00088,HH0044,Nyagatare,Eastern,Urban,7,Male,82,Child,ENR00088,CBHI-2024,2024-01-09,2025-01-08,Waived,7000,2024-02-08,Cash,,,,,,,English;Kinyarwanda,Sign Language
+MBR00089,HH0045,Nyagatare,Eastern,Rural,5,Male,2,Other,ENR00089,CBHI-2025,2025-10-27,2026-10-27,Paid,5000,2025-10-31,Mobile Money,,,,,,,Kinyarwanda,Large Print
+MBR00090,HH0045,Nyagatare,Eastern,Rural,5,Female,10,Other,ENR00090,CBHI-2025,2025-03-26,2026-03-26,Pending,,,,,,,,,,Kinyarwanda;Swahili,Wheelchair Access
+MBR00091,HH0046,Kicukiro,Kigali,Rural,4,Male,82,Other,ENR00091,CBHI-2024,2024-08-06,2025-08-06,Waived,5000,2024-09-13,Cash,,,,,,,French;Kinyarwanda,Wheelchair Access
+MBR00092,HH0046,Kicukiro,Kigali,Rural,4,Male,39,Spouse,ENR00092,CBHI-2024,2024-06-04,2025-06-04,Pending,5000,2024-06-20,Cash,,,,,,,Kinyarwanda;French,Sign Language
+MBR00093,HH0047,Rwamagana,Eastern,Rural,5,Male,14,Spouse,ENR00093,CBHI-2025,2025-09-22,2026-09-22,Waived,5000,2025-11-21,Cash,CLM00003,Health Facility 12,2026-06-14,Submitted,169414,Maternal Care;Laboratory,Kinyarwanda;French,Wheelchair Access
+MBR00094,HH0047,Rwamagana,Eastern,Rural,5,Male,74,Child,ENR00094,CBHI-2025,2025-03-29,2026-03-29,Paid,,,,,,,,,,Kinyarwanda,Wheelchair Access
+MBR00095,HH0048,Muhanga,Southern,Urban,6,Female,85,Other,ENR00095,CBHI-2024,2024-03-29,2025-03-29,Paid,7000,2024-07-20,Cash,,,,,,,Swahili;French,
+MBR00096,HH0048,Muhanga,Southern,Urban,6,Female,73,Head,ENR00096,CBHI-2024,2024-05-23,2025-05-23,Paid,7000,2024-08-11,Bank,CLM00103,Health Facility 14,2024-12-14,Rejected,150192,Consultation,English,Wheelchair Access
+MBR00097,HH0049,Bugesera,Eastern,Urban,6,Male,30,Child,ENR00097,CBHI-2025,2025-08-26,2026-08-26,Waived,3000,2025-08-28,Bank,CLM00066,Health Facility 02,2025-09-16,Approved,223876,Medication;Maternal Care,French,Large Print
+MBR00098,HH0049,Bugesera,Eastern,Urban,6,Female,80,Child,ENR00098,CBHI-2025,2025-01-28,2026-01-28,Pending,3000,2025-02-06,Bank,,,,,,,Kinyarwanda,Wheelchair Access
+MBR00099,HH0050,Gicumbi,Northern,Rural,7,Female,81,Head,ENR00099,CBHI-2025,2025-03-15,2026-03-15,Pending,15000,2025-03-25,Mobile Money,,,,,,,Kinyarwanda,Wheelchair Access
+MBR00100,HH0050,Gicumbi,Northern,Rural,7,Male,5,Child,ENR00100,CBHI-2024,2024-05-23,2025-05-23,Paid,7000,2024-11-08,Bank,,,,,,,French,
+MBR00101,HH0051,Nyagatare,Eastern,Rural,1,Female,38,Child,ENR00101,CBHI-2024,2024-10-10,2025-10-10,Waived,,,,,,,,,,French,Large Print
+MBR00102,HH0051,Nyagatare,Eastern,Rural,1,Female,26,Spouse,ENR00102,CBHI-2024,2024-03-27,2025-03-27,Paid,15000,2025-01-18,Mobile Money,CLM00017,Health Facility 12,2024-09-19,Approved,209203,Maternal Care,Swahili,
+MBR00103,HH0052,Muhanga,Southern,Rural,2,Male,22,Child,ENR00103,CBHI-2025,2025-07-20,2026-07-20,Waived,5000,2025-11-17,Mobile Money,,,,,,,French;Swahili,Sign Language
+MBR00104,HH0052,Muhanga,Southern,Rural,2,Male,44,Head,ENR00104,CBHI-2025,2025-09-06,2026-09-06,Waived,15000,2026-05-31,Cash,CLM00024,Health Facility 06,2025-11-20,Submitted,186458,Imaging;Laboratory,Kinyarwanda,
+MBR00105,HH0053,Musanze,Northern,Urban,6,Female,19,Spouse,ENR00105,CBHI-2025,2025-09-14,2026-09-14,Pending,,,,CLM00270,Health Facility 04,2026-02-07,Rejected,200675,Admission;Consultation,Swahili,Wheelchair Access
+MBR00106,HH0053,Musanze,Northern,Urban,6,Male,12,Other,ENR00106,CBHI-2024,2024-01-28,2025-01-27,Waived,5000,2024-05-24,Cash,CLM00272,Health Facility 10,2024-05-27,Rejected,195502,Maternal Care;Consultation,French,Sign Language
+MBR00107,HH0054,Bugesera,Eastern,Rural,5,Male,69,Head,ENR00107,CBHI-2024,2024-11-04,2025-11-04,Paid,,,,CLM00099,Health Facility 05,2025-07-15,Rejected,22331,Laboratory,Swahili;Kinyarwanda,Wheelchair Access
+MBR00108,HH0054,Bugesera,Eastern,Rural,5,Male,34,Other,ENR00108,CBHI-2025,2025-06-14,2026-06-14,Waived,5000,2025-09-08,Mobile Money,CLM00205,Health Facility 06,2025-08-02,Rejected,137288,Imaging,Kinyarwanda,Wheelchair Access
+MBR00109,HH0055,Nyarugenge,Kigali,Urban,7,Female,30,Other,ENR00109,CBHI-2025,2025-06-05,2026-06-05,Paid,,,,,,,,,,Kinyarwanda;English,
+MBR00110,HH0055,Nyarugenge,Kigali,Urban,7,Male,79,Spouse,ENR00110,CBHI-2025,2025-02-05,2026-02-05,Pending,15000,2025-10-23,Mobile Money,,,,,,,Swahili,Wheelchair Access
+MBR00111,HH0056,Nyagatare,Eastern,Rural,7,Male,39,Other,ENR00111,CBHI-2025,2025-10-23,2026-10-23,Paid,,,,,,,,,,Kinyarwanda;English,Sign Language
+MBR00112,HH0056,Nyagatare,Eastern,Rural,7,Female,6,Head,ENR00112,CBHI-2024,2024-09-02,2025-09-02,Pending,15000,2025-05-31,Bank,CLM00144,Health Facility 12,2024-12-19,Rejected,50029,Imaging;Maternal Care,English,Large Print
+MBR00113,HH0057,Nyagatare,Eastern,Urban,2,Male,15,Head,ENR00113,CBHI-2025,2025-01-30,2026-01-30,Paid,5000,2025-10-06,Cash,CLM00020,Health Facility 02,2025-10-08,Paid,19244,Imaging;Maternal Care,Swahili,
+MBR00114,HH0057,Nyagatare,Eastern,Urban,2,Female,50,Other,ENR00114,CBHI-2024,2024-09-03,2025-09-03,Pending,5000,2025-06-25,Cash,,,,,,,English;Kinyarwanda,
+MBR00115,HH0058,Rubavu,Western,Urban,5,Male,76,Spouse,ENR00115,CBHI-2025,2025-10-15,2026-10-15,Waived,5000,2026-03-12,Mobile Money,,,,,,,Swahili;French,
+MBR00116,HH0058,Rubavu,Western,Urban,5,Female,63,Other,ENR00116,CBHI-2024,2024-03-13,2025-03-13,Waived,,,,CLM00203,Health Facility 10,2024-05-09,Submitted,160153,Maternal Care;Medication,Swahili;English,Large Print
+MBR00117,HH0059,Gicumbi,Northern,Urban,5,Female,48,Spouse,ENR00117,CBHI-2024,2024-01-13,2025-01-12,Pending,,,,,,,,,,French;Swahili,Sign Language
+MBR00118,HH0059,Gicumbi,Northern,Urban,5,Male,31,Child,ENR00118,CBHI-2024,2024-11-20,2025-11-20,Paid,5000,2025-07-06,Cash,,,,,,,Kinyarwanda;Swahili,Wheelchair Access
+MBR00119,HH0060,Rubavu,Western,Rural,1,Male,70,Child,ENR00119,CBHI-2025,2025-01-31,2026-01-31,Waived,7000,2025-09-21,Mobile Money,,,,,,,French,
+MBR00120,HH0060,Rubavu,Western,Rural,1,Male,36,Spouse,ENR00120,CBHI-2025,2025-03-06,2026-03-06,Pending,,,,,,,,,,English,
+MBR00121,HH0061,Kicukiro,Kigali,Rural,7,Male,12,Spouse,ENR00121,CBHI-2025,2025-07-13,2026-07-13,Waived,7000,2026-02-20,Cash,CLM00275,Health Facility 10,2026-03-10,Approved,101898,Admission,French;Kinyarwanda,Sign Language
+MBR00122,HH0061,Kicukiro,Kigali,Rural,7,Female,43,Spouse,ENR00122,CBHI-2024,2024-06-25,2025-06-25,Pending,7000,2025-03-08,Mobile Money,,,,,,,English,Large Print
+MBR00123,HH0062,Muhanga,Southern,Urban,1,Female,9,Spouse,ENR00123,CBHI-2024,2024-03-15,2025-03-15,Paid,5000,2024-06-07,Mobile Money,CLM00002,Health Facility 03,2025-01-31,Submitted,161309,Imaging;Maternal Care,Kinyarwanda;French,Sign Language
+MBR00124,HH0062,Muhanga,Southern,Urban,1,Female,43,Spouse,ENR00124,CBHI-2025,2025-08-24,2026-08-24,Paid,5000,2026-06-08,Mobile Money,,,,,,,Swahili;French,Sign Language
+MBR00125,HH0063,Huye,Southern,Urban,1,Male,19,Spouse,ENR00125,CBHI-2024,2024-01-15,2025-01-14,Pending,5000,2024-02-06,Bank,,,,,,,Kinyarwanda,Wheelchair Access
+MBR00126,HH0063,Huye,Southern,Urban,1,Female,15,Head,ENR00126,CBHI-2024,2024-08-08,2025-08-08,Paid,,,,,,,,,,English;Kinyarwanda,Large Print
+MBR00127,HH0064,Bugesera,Eastern,Rural,7,Female,46,Spouse,ENR00127,CBHI-2024,2024-03-02,2025-03-02,Pending,15000,2024-07-25,Bank,,,,,,,Swahili;Kinyarwanda,
+MBR00128,HH0064,Bugesera,Eastern,Rural,7,Female,23,Child,ENR00128,CBHI-2025,2025-06-02,2026-06-02,Pending,15000,2025-08-24,Mobile Money,,,,,,,Kinyarwanda,Large Print
+MBR00129,HH0065,Kicukiro,Kigali,Urban,2,Female,54,Head,ENR00129,CBHI-2025,2025-10-05,2026-10-05,Waived,,,,,,,,,,Swahili,
+MBR00130,HH0065,Kicukiro,Kigali,Urban,2,Male,58,Child,ENR00130,CBHI-2025,2025-05-28,2026-05-28,Pending,15000,2025-09-16,Mobile Money,CLM00283,Health Facility 09,2026-04-20,Paid,84300,Maternal Care;Laboratory,English;French,
+MBR00131,HH0066,Nyagatare,Eastern,Rural,5,Male,65,Spouse,ENR00131,CBHI-2025,2025-03-09,2026-03-09,Waived,3000,2025-12-07,Bank,,,,,,,Swahili,
+MBR00132,HH0066,Nyagatare,Eastern,Rural,5,Male,59,Head,ENR00132,CBHI-2025,2025-02-15,2026-02-15,Paid,,,,,,,,,,Swahili;English,Large Print
+MBR00133,HH0067,Nyarugenge,Kigali,Rural,5,Male,52,Other,ENR00133,CBHI-2025,2025-10-17,2026-10-17,Waived,5000,2026-07-30,Bank,CLM00114,Health Facility 03,2026-08-20,Submitted,43308,Imaging,Kinyarwanda,Large Print
+MBR00134,HH0067,Nyarugenge,Kigali,Rural,5,Male,57,Head,ENR00134,CBHI-2025,2025-07-04,2026-07-04,Waived,7000,2025-09-21,Cash,CLM00077,Health Facility 06,2025-10-16,Approved,152452,Medication,Swahili,Sign Language
+MBR00135,HH0068,Rwamagana,Eastern,Rural,2,Male,78,Spouse,ENR00135,CBHI-2024,2024-06-05,2025-06-05,Pending,5000,2025-03-28,Mobile Money,CLM00184,Health Facility 08,2025-04-13,Paid,166727,Medication,Swahili,Wheelchair Access
+MBR00136,HH0068,Rwamagana,Eastern,Rural,2,Female,36,Child,ENR00136,CBHI-2024,2024-03-26,2025-03-26,Pending,5000,2024-05-31,Bank,CLM00202,Health Facility 01,2024-09-04,Paid,215921,Imaging;Maternal Care,English,
+MBR00137,HH0069,Gicumbi,Northern,Urban,6,Male,59,Other,ENR00137,CBHI-2024,2024-03-21,2025-03-21,Waived,7000,2024-10-09,Mobile Money,,,,,,,Swahili;English,Sign Language
+MBR00138,HH0069,Gicumbi,Northern,Urban,6,Female,84,Spouse,ENR00138,CBHI-2024,2024-07-27,2025-07-27,Paid,,,,,,,,,,French,Large Print
+MBR00139,HH0070,Muhanga,Southern,Rural,6,Male,30,Other,ENR00139,CBHI-2025,2025-07-03,2026-07-03,Pending,,,,,,,,,,Swahili,Large Print
+MBR00140,HH0070,Muhanga,Southern,Rural,6,Male,52,Other,ENR00140,CBHI-2025,2025-02-04,2026-02-04,Waived,15000,2025-08-20,Mobile Money,,,,,,,Swahili;Kinyarwanda,Large Print
+MBR00141,HH0071,Nyagatare,Eastern,Rural,4,Male,55,Child,ENR00141,CBHI-2025,2025-10-11,2026-10-11,Waived,3000,2025-12-08,Bank,,,,,,,Kinyarwanda,Sign Language
+MBR00142,HH0071,Nyagatare,Eastern,Rural,4,Male,20,Other,ENR00142,CBHI-2025,2025-11-28,2026-11-28,Waived,7000,2026-05-13,Mobile Money,,,,,,,Kinyarwanda,
+MBR00143,HH0072,Gicumbi,Northern,Rural,1,Female,11,Head,ENR00143,CBHI-2024,2024-03-08,2025-03-08,Pending,,,,,,,,,,Kinyarwanda;Swahili,Sign Language
+MBR00144,HH0072,Gicumbi,Northern,Rural,1,Female,48,Spouse,ENR00144,CBHI-2025,2025-03-23,2026-03-23,Waived,5000,2025-11-08,Bank,,,,,,,English,Large Print
+MBR00145,HH0073,Huye,Southern,Urban,1,Male,16,Other,ENR00145,CBHI-2024,2024-09-01,2025-09-01,Paid,15000,2025-02-13,Bank,,,,,,,Kinyarwanda;Swahili,Large Print
+MBR00146,HH0073,Huye,Southern,Urban,1,Male,7,Child,ENR00146,CBHI-2024,2024-09-07,2025-09-07,Paid,5000,2024-10-12,Mobile Money,CLM00073,Health Facility 08,2024-12-11,Approved,191597,Maternal Care;Laboratory,French;Swahili,Sign Language
+MBR00147,HH0074,Rubavu,Western,Urban,5,Male,14,Spouse,ENR00147,CBHI-2025,2025-03-20,2026-03-20,Paid,5000,2025-07-26,Cash,,,,,,,Kinyarwanda;Swahili,Wheelchair Access
+MBR00148,HH0074,Rubavu,Western,Urban,5,Male,29,Head,ENR00148,CBHI-2025,2025-04-09,2026-04-09,Waived,15000,2025-11-24,Bank,,,,,,,French,
+MBR00149,HH0075,Gicumbi,Northern,Urban,5,Male,15,Child,ENR00149,CBHI-2025,2025-09-15,2026-09-15,Paid,15000,2025-11-10,Bank,,,,,,,Swahili,Wheelchair Access
+MBR00150,HH0075,Gicumbi,Northern,Urban,5,Male,72,Head,ENR00150,CBHI-2024,2024-11-12,2025-11-12,Waived,15000,2025-05-30,Cash,,,,,,,English;French,Large Print
+MBR00151,HH0076,Huye,Southern,Urban,1,Female,24,Child,ENR00151,CBHI-2025,2025-11-04,2026-11-04,Waived,,,,,,,,,,English,Large Print
+MBR00152,HH0076,Huye,Southern,Urban,1,Male,45,Head,ENR00152,CBHI-2024,2024-06-28,2025-06-28,Paid,,,,CLM00039,Health Facility 04,2025-06-04,Submitted,9175,Laboratory;Medication,English,Wheelchair Access
+MBR00153,HH0077,Bugesera,Eastern,Urban,2,Female,73,Other,ENR00153,CBHI-2024,2024-01-13,2025-01-12,Waived,,,,CLM00225,Health Facility 14,2024-02-24,Paid,240083,Consultation,English,Sign Language
+MBR00154,HH0077,Bugesera,Eastern,Urban,2,Female,82,Head,ENR00154,CBHI-2024,2024-05-20,2025-05-20,Waived,3000,2024-09-25,Mobile Money,CLM00200,Health Facility 06,2025-01-08,Approved,135272,Medication;Laboratory,French;Kinyarwanda,
+MBR00155,HH0078,Kicukiro,Kigali,Urban,7,Female,49,Other,ENR00155,CBHI-2024,2024-01-12,2025-01-11,Paid,7000,2024-05-11,Cash,CLM00080,Health Facility 02,2024-02-03,Paid,249074,Imaging,French,Wheelchair Access
+MBR00156,HH0078,Kicukiro,Kigali,Urban,7,Male,21,Child,ENR00156,CBHI-2025,2025-05-23,2026-05-23,Pending,3000,2025-12-14,Bank,CLM00070,Health Facility 10,2025-08-08,Rejected,50019,Consultation;Medication,English;Swahili,
+MBR00157,HH0079,Rubavu,Western,Urban,5,Male,73,Head,ENR00157,CBHI-2025,2025-06-19,2026-06-19,Waived,,,,,,,,,,French,
+MBR00158,HH0079,Rubavu,Western,Urban,5,Female,21,Head,ENR00158,CBHI-2024,2024-09-22,2025-09-22,Paid,7000,2025-07-14,Bank,CLM00095,Health Facility 08,2025-07-16,Submitted,61543,Medication,English,Large Print
+MBR00159,HH0080,Huye,Southern,Rural,6,Male,57,Other,ENR00159,CBHI-2025,2025-01-15,2026-01-15,Paid,,,,,,,,,,English;French,Wheelchair Access
+MBR00160,HH0080,Huye,Southern,Rural,6,Male,54,Child,ENR00160,CBHI-2024,2024-10-02,2025-10-02,Waived,3000,2024-10-24,Mobile Money,CLM00129,Health Facility 12,2025-04-15,Approved,219181,Maternal Care,Swahili,Sign Language
+MBR00161,HH0081,Musanze,Northern,Urban,5,Female,45,Other,ENR00161,CBHI-2024,2024-04-30,2025-04-30,Paid,7000,2024-10-09,Bank,CLM00289,Health Facility 01,2024-07-14,Paid,233505,Maternal Care;Laboratory,Swahili;English,Large Print
+MBR00162,HH0081,Musanze,Northern,Urban,5,Male,76,Other,ENR00162,CBHI-2024,2024-12-09,2025-12-09,Pending,3000,2025-03-11,Mobile Money,CLM00178,Health Facility 14,2025-06-29,Paid,125496,Imaging,Kinyarwanda,Wheelchair Access
+MBR00163,HH0082,Nyarugenge,Kigali,Rural,2,Female,29,Other,ENR00163,CBHI-2024,2024-10-05,2025-10-05,Waived,5000,2025-07-01,Cash,,,,,,,Kinyarwanda,
+MBR00164,HH0082,Nyarugenge,Kigali,Rural,2,Female,27,Child,ENR00164,CBHI-2024,2024-03-06,2025-03-06,Pending,,,,CLM00082,Health Facility 03,2024-03-18,Rejected,174671,Consultation,French,Large Print
+MBR00165,HH0083,Musanze,Northern,Rural,2,Female,33,Child,ENR00165,CBHI-2025,2025-08-13,2026-08-13,Waived,7000,2025-12-14,Mobile Money,,,,,,,French;English,Sign Language
+MBR00166,HH0083,Musanze,Northern,Rural,2,Female,1,Other,ENR00166,CBHI-2024,2024-03-19,2025-03-19,Pending,,,,CLM00120,Health Facility 14,2024-09-06,Rejected,76161,Maternal Care;Medication,French,Large Print
+MBR00167,HH0084,Kicukiro,Kigali,Urban,6,Female,17,Other,ENR00167,CBHI-2025,2025-04-11,2026-04-11,Waived,5000,2025-12-14,Mobile Money,,,,,,,Swahili,Sign Language
+MBR00168,HH0084,Kicukiro,Kigali,Urban,6,Male,10,Other,ENR00168,CBHI-2025,2025-01-03,2026-01-03,Paid,,,,CLM00153,Health Facility 08,2025-03-13,Paid,79347,Medication;Laboratory,Kinyarwanda;Swahili,Sign Language
+MBR00169,HH0085,Rusizi,Western,Rural,4,Male,3,Other,ENR00169,CBHI-2025,2025-05-26,2026-05-26,Waived,3000,2025-12-12,Bank,,,,,,,Swahili;Kinyarwanda,Wheelchair Access
+MBR00170,HH0085,Rusizi,Western,Rural,4,Male,74,Other,ENR00170,CBHI-2024,2024-06-19,2025-06-19,Pending,15000,2025-04-01,Bank,,,,,,,French;Swahili,Large Print
+MBR00171,HH0086,Rusizi,Western,Rural,7,Male,38,Head,ENR00171,CBHI-2024,2024-06-10,2025-06-10,Pending,7000,2024-09-08,Bank,,,,,,,English,Wheelchair Access
+MBR00172,HH0086,Rusizi,Western,Rural,7,Female,42,Spouse,ENR00172,CBHI-2024,2024-04-15,2025-04-15,Waived,,,,CLM00013,Health Facility 10,2024-12-13,Submitted,32373,Maternal Care,English;Swahili,
+MBR00173,HH0087,Bugesera,Eastern,Urban,6,Male,12,Other,ENR00173,CBHI-2025,2025-11-21,2026-11-21,Waived,15000,2026-02-09,Mobile Money,CLM00204,Health Facility 05,2026-01-04,Paid,116963,Consultation;Maternal Care,English;Swahili,Large Print
+MBR00174,HH0087,Bugesera,Eastern,Urban,6,Female,56,Other,ENR00174,CBHI-2024,2024-04-28,2025-04-28,Paid,5000,2024-11-06,Bank,,,,,,,English,Sign Language
+MBR00175,HH0088,Nyagatare,Eastern,Urban,1,Male,40,Child,ENR00175,CBHI-2025,2025-06-05,2026-06-05,Paid,7000,2026-02-07,Mobile Money,CLM00124,Health Facility 15,2025-09-06,Submitted,62114,Consultation,French;Kinyarwanda,Wheelchair Access
+MBR00176,HH0088,Nyagatare,Eastern,Urban,1,Male,22,Head,ENR00176,CBHI-2024,2024-02-15,2025-02-14,Paid,15000,2024-09-11,Cash,,,,,,,Swahili,
+MBR00177,HH0089,Rusizi,Western,Rural,7,Female,45,Child,ENR00177,CBHI-2024,2024-09-07,2025-09-07,Paid,,,,,,,,,,Swahili,Wheelchair Access
+MBR00178,HH0089,Rusizi,Western,Rural,7,Female,14,Spouse,ENR00178,CBHI-2025,2025-04-28,2026-04-28,Pending,5000,2025-12-12,Bank,CLM00065,Health Facility 07,2025-12-21,Submitted,81419,Laboratory;Consultation,French;English,
+MBR00179,HH0090,Kicukiro,Kigali,Urban,2,Female,23,Spouse,ENR00179,CBHI-2025,2025-01-27,2026-01-27,Paid,5000,2025-05-20,Bank,,,,,,,French,Large Print
+MBR00180,HH0090,Kicukiro,Kigali,Urban,2,Female,81,Other,ENR00180,CBHI-2024,2024-07-02,2025-07-02,Paid,5000,2025-02-13,Mobile Money,,,,,,,Swahili;English,Large Print
+MBR00181,HH0091,Huye,Southern,Rural,2,Male,73,Child,ENR00181,CBHI-2025,2025-07-20,2026-07-20,Waived,,,,,,,,,,Kinyarwanda,Sign Language
+MBR00182,HH0091,Huye,Southern,Rural,2,Female,57,Head,ENR00182,CBHI-2025,2025-11-02,2026-11-02,Pending,7000,2026-02-24,Mobile Money,,,,,,,English,Large Print
+MBR00183,HH0092,Rusizi,Western,Urban,3,Male,81,Child,ENR00183,CBHI-2024,2024-08-17,2025-08-17,Pending,5000,2024-10-21,Cash,,,,,,,French,
+MBR00184,HH0092,Rusizi,Western,Urban,3,Female,46,Head,ENR00184,CBHI-2024,2024-09-11,2025-09-11,Pending,7000,2025-05-28,Cash,,,,,,,Swahili,Sign Language
+MBR00185,HH0093,Musanze,Northern,Urban,7,Male,58,Head,ENR00185,CBHI-2024,2024-11-23,2025-11-23,Pending,7000,2025-05-26,Mobile Money,CLM00152,Health Facility 12,2025-04-29,Submitted,26560,Maternal Care;Laboratory,Swahili;French,Large Print
+MBR00186,HH0093,Musanze,Northern,Urban,7,Male,37,Head,ENR00186,CBHI-2024,2024-03-20,2025-03-20,Waived,5000,2024-05-13,Mobile Money,,,,,,,Kinyarwanda;French,Sign Language
+MBR00187,HH0094,Kicukiro,Kigali,Rural,7,Male,60,Head,ENR00187,CBHI-2025,2025-01-16,2026-01-16,Paid,3000,2025-09-30,Bank,CLM00012,Health Facility 05,2025-05-13,Paid,70898,Laboratory;Imaging,Swahili,Wheelchair Access
+MBR00188,HH0094,Kicukiro,Kigali,Rural,7,Female,42,Other,ENR00188,CBHI-2025,2025-05-29,2026-05-29,Waived,15000,2025-10-17,Cash,CLM00187,Health Facility 06,2026-04-02,Submitted,205591,Maternal Care;Admission,Kinyarwanda,
+MBR00189,HH0095,Gicumbi,Northern,Urban,1,Female,58,Head,ENR00189,CBHI-2024,2024-02-23,2025-02-22,Paid,15000,2024-10-17,Bank,,,,,,,English,Sign Language
+MBR00190,HH0095,Gicumbi,Northern,Urban,1,Female,65,Spouse,ENR00190,CBHI-2024,2024-08-16,2025-08-16,Waived,15000,2025-05-29,Mobile Money,,,,,,,French,Sign Language
+MBR00191,HH0096,Nyagatare,Eastern,Urban,1,Female,57,Other,ENR00191,CBHI-2024,2024-02-17,2025-02-16,Pending,15000,2024-10-24,Cash,CLM00094,Health Facility 01,2024-07-21,Rejected,97105,Consultation;Admission,Kinyarwanda;English,
+MBR00192,HH0096,Nyagatare,Eastern,Urban,1,Male,48,Child,ENR00192,CBHI-2024,2024-03-11,2025-03-11,Pending,7000,2024-03-18,Bank,,,,,,,English;Swahili,Large Print
+MBR00193,HH0097,Huye,Southern,Urban,4,Male,44,Head,ENR00193,CBHI-2024,2024-10-16,2025-10-16,Pending,,,,,,,,,,English;French,Large Print
+MBR00194,HH0097,Huye,Southern,Urban,4,Female,43,Head,ENR00194,CBHI-2024,2024-12-01,2025-12-01,Paid,,,,CLM00196,Health Facility 10,2025-06-28,Rejected,155087,Laboratory,French;English,Wheelchair Access
+MBR00195,HH0098,Musanze,Northern,Rural,2,Male,33,Spouse,ENR00195,CBHI-2025,2025-07-20,2026-07-20,Pending,7000,2025-09-21,Mobile Money,,,,,,,English;Kinyarwanda,
+MBR00196,HH0098,Musanze,Northern,Rural,2,Female,75,Spouse,ENR00196,CBHI-2024,2024-01-09,2025-01-08,Pending,7000,2024-10-06,Mobile Money,,,,,,,French,Large Print
+MBR00197,HH0099,Rusizi,Western,Urban,2,Male,84,Other,ENR00197,CBHI-2024,2024-07-24,2025-07-24,Pending,7000,2024-08-26,Cash,,,,,,,Swahili;Kinyarwanda,Wheelchair Access
+MBR00198,HH0099,Rusizi,Western,Urban,2,Female,40,Other,ENR00198,CBHI-2025,2025-07-31,2026-07-31,Pending,7000,2025-12-09,Cash,,,,,,,Swahili,Wheelchair Access
+MBR00199,HH0100,Rusizi,Western,Urban,4,Female,68,Head,ENR00199,CBHI-2025,2025-09-29,2026-09-29,Paid,7000,2026-04-30,Bank,,,,,,,French;Kinyarwanda,Large Print
+MBR00200,HH0100,Rusizi,Western,Urban,4,Male,3,Child,ENR00200,CBHI-2025,2025-04-20,2026-04-20,Pending,3000,2025-06-19,Bank,,,,,,,English;Swahili,Wheelchair Access
+MBR00201,HH0101,Muhanga,Southern,Rural,3,Female,28,Child,ENR00201,CBHI-2025,2025-08-28,2026-08-28,Pending,7000,2026-06-03,Bank,,,,,,,Kinyarwanda,
+MBR00202,HH0101,Muhanga,Southern,Rural,3,Female,29,Spouse,ENR00202,CBHI-2024,2024-07-19,2025-07-19,Waived,15000,2024-10-18,Cash,CLM00091,Health Facility 04,2025-04-06,Rejected,163117,Imaging,English;Kinyarwanda,Sign Language
+MBR00203,HH0102,Rusizi,Western,Rural,2,Female,38,Head,ENR00203,CBHI-2025,2025-07-13,2026-07-13,Paid,15000,2025-07-28,Cash,CLM00284,Health Facility 11,2026-01-28,Approved,238891,Laboratory,Kinyarwanda;English,Large Print
+MBR00204,HH0102,Rusizi,Western,Rural,2,Male,80,Spouse,ENR00204,CBHI-2024,2024-06-03,2025-06-03,Paid,3000,2024-08-12,Bank,CLM00278,Health Facility 11,2024-09-29,Paid,190716,Admission;Maternal Care,French,Sign Language
+MBR00205,HH0103,Huye,Southern,Rural,2,Female,21,Spouse,ENR00205,CBHI-2025,2025-02-23,2026-02-23,Paid,,,,CLM00313,Health Facility 05,2025-06-04,Approved,207080,Maternal Care;Consultation,Swahili;English,Wheelchair Access
+MBR00206,HH0103,Huye,Southern,Rural,2,Male,6,Other,ENR00206,CBHI-2024,2024-08-26,2025-08-26,Waived,,,,CLM00087,Health Facility 10,2024-12-26,Paid,98688,Consultation;Medication,Swahili;Kinyarwanda,Wheelchair Access
+MBR00207,HH0104,Gasabo,Kigali,Urban,6,Female,57,Child,ENR00207,CBHI-2024,2024-12-20,2025-12-20,Waived,5000,2025-06-01,Bank,,,,,,,Swahili,
+MBR00208,HH0104,Gasabo,Kigali,Urban,6,Female,69,Spouse,ENR00208,CBHI-2024,2024-01-10,2025-01-09,Pending,7000,2024-08-18,Cash,,,,,,,English,Wheelchair Access
+MBR00209,HH0105,Rubavu,Western,Urban,1,Male,25,Child,ENR00209,CBHI-2024,2024-01-02,2025-01-01,Waived,15000,2024-07-18,Bank,,,,,,,Kinyarwanda;English,Sign Language
+MBR00210,HH0105,Rubavu,Western,Urban,1,Male,37,Other,ENR00210,CBHI-2025,2025-01-20,2026-01-20,Waived,5000,2025-06-20,Cash,CLM00101,Health Facility 11,2025-06-18,Paid,50847,Laboratory,English,Wheelchair Access
+MBR00211,HH0106,Rwamagana,Eastern,Rural,5,Female,26,Spouse,ENR00211,CBHI-2024,2024-11-10,2025-11-10,Paid,15000,2025-08-24,Mobile Money,,,,,,,English,
+MBR00212,HH0106,Rwamagana,Eastern,Rural,5,Female,83,Other,ENR00212,CBHI-2024,2024-07-29,2025-07-29,Waived,3000,2024-08-16,Cash,CLM00216,Health Facility 05,2025-01-01,Approved,72225,Admission;Laboratory,French;Kinyarwanda,Sign Language
+MBR00213,HH0107,Gicumbi,Northern,Urban,1,Female,67,Head,ENR00213,CBHI-2024,2024-08-31,2025-08-31,Pending,,,,CLM00207,Health Facility 07,2025-01-16,Paid,181045,Imaging;Maternal Care,Swahili,Wheelchair Access
+MBR00214,HH0107,Gicumbi,Northern,Urban,1,Female,21,Child,ENR00214,CBHI-2025,2025-05-18,2026-05-18,Paid,15000,2026-01-20,Cash,CLM00064,Health Facility 11,2026-03-01,Approved,129231,Maternal Care;Imaging,Swahili,
+MBR00215,HH0108,Gicumbi,Northern,Urban,7,Female,56,Head,ENR00215,CBHI-2024,2024-05-25,2025-05-25,Waived,,,,,,,,,,English;Swahili,
+MBR00216,HH0108,Gicumbi,Northern,Urban,7,Male,45,Head,ENR00216,CBHI-2024,2024-10-13,2025-10-13,Paid,,,,,,,,,,English;Kinyarwanda,Large Print
+MBR00217,HH0109,Nyarugenge,Kigali,Urban,5,Female,51,Child,ENR00217,CBHI-2024,2024-02-14,2025-02-13,Paid,,,,CLM00236,Health Facility 08,2024-06-29,Rejected,235538,Admission;Consultation,English,Sign Language
+MBR00218,HH0109,Nyarugenge,Kigali,Urban,5,Male,11,Child,ENR00218,CBHI-2025,2025-06-16,2026-06-16,Pending,5000,2025-08-08,Bank,CLM00149,Health Facility 04,2026-03-16,Approved,111844,Admission;Maternal Care,Kinyarwanda;French,Sign Language
+MBR00219,HH0110,Kicukiro,Kigali,Urban,4,Female,41,Head,ENR00219,CBHI-2025,2025-01-16,2026-01-16,Pending,,,,CLM00046,Health Facility 13,2025-06-13,Approved,211488,Medication;Imaging,French,
+MBR00220,HH0110,Kicukiro,Kigali,Urban,4,Female,18,Head,ENR00220,CBHI-2024,2024-03-27,2025-03-27,Waived,,,,CLM00189,Health Facility 06,2024-10-05,Paid,97083,Consultation,Swahili,
+MBR00221,HH0111,Kicukiro,Kigali,Urban,5,Male,18,Other,ENR00221,CBHI-2024,2024-04-07,2025-04-07,Waived,,,,CLM00291,Health Facility 05,2024-08-29,Rejected,140521,Imaging,French;English,Large Print
+MBR00222,HH0111,Kicukiro,Kigali,Urban,5,Female,11,Head,ENR00222,CBHI-2024,2024-05-16,2025-05-16,Waived,5000,2024-11-27,Cash,,,,,,,English;French,Sign Language
+MBR00223,HH0112,Rwamagana,Eastern,Urban,5,Female,20,Other,ENR00223,CBHI-2025,2025-02-07,2026-02-07,Paid,15000,2025-09-14,Mobile Money,CLM00033,Health Facility 10,2025-06-10,Approved,244535,Admission,English,Wheelchair Access
+MBR00224,HH0112,Rwamagana,Eastern,Urban,5,Male,31,Child,ENR00224,CBHI-2025,2025-08-29,2026-08-29,Waived,,,,CLM00112,Health Facility 14,2026-01-18,Paid,186992,Admission,French,Sign Language
+MBR00225,HH0113,Kicukiro,Kigali,Rural,6,Female,31,Other,ENR00225,CBHI-2024,2024-03-04,2025-03-04,Pending,,,,CLM00158,Health Facility 09,2025-02-14,Submitted,36252,Laboratory,English;Swahili,Large Print
+MBR00226,HH0113,Kicukiro,Kigali,Rural,6,Female,15,Other,ENR00226,CBHI-2025,2025-11-09,2026-11-09,Paid,7000,2026-05-31,Mobile Money,CLM00234,Health Facility 07,2026-03-29,Submitted,133544,Laboratory;Maternal Care,English,Sign Language
+MBR00227,HH0114,Rwamagana,Eastern,Rural,3,Female,19,Child,ENR00227,CBHI-2024,2024-08-30,2025-08-30,Pending,15000,2025-03-11,Cash,CLM00097,Health Facility 05,2024-12-01,Paid,195999,Medication,Kinyarwanda,Sign Language
+MBR00228,HH0114,Rwamagana,Eastern,Rural,3,Female,79,Child,ENR00228,CBHI-2024,2024-09-24,2025-09-24,Pending,5000,2024-12-02,Bank,CLM00254,Health Facility 13,2025-08-28,Approved,5806,Consultation;Medication,Kinyarwanda;English,Sign Language
+MBR00229,HH0115,Huye,Southern,Rural,2,Male,24,Head,ENR00229,CBHI-2025,2025-02-06,2026-02-06,Waived,7000,2025-08-08,Mobile Money,CLM00320,Health Facility 15,2025-09-02,Paid,75380,Consultation;Admission,Swahili,Large Print
+MBR00230,HH0115,Huye,Southern,Rural,2,Female,68,Head,ENR00230,CBHI-2024,2024-11-30,2025-11-30,Pending,15000,2025-01-14,Mobile Money,,,,,,,Kinyarwanda,Large Print
+MBR00231,HH0116,Muhanga,Southern,Rural,2,Male,6,Other,ENR00231,CBHI-2025,2025-04-08,2026-04-08,Pending,,,,,,,,,,Swahili;French,Wheelchair Access
+MBR00232,HH0116,Muhanga,Southern,Rural,2,Male,3,Child,ENR00232,CBHI-2024,2024-08-27,2025-08-27,Paid,15000,2025-01-13,Cash,,,,,,,English,Wheelchair Access
+MBR00233,HH0117,Nyagatare,Eastern,Rural,4,Male,31,Head,ENR00233,CBHI-2024,2024-07-26,2025-07-26,Paid,15000,2025-04-14,Bank,,,,,,,Swahili;Kinyarwanda,
+MBR00234,HH0117,Nyagatare,Eastern,Rural,4,Female,6,Child,ENR00234,CBHI-2025,2025-08-21,2026-08-21,Paid,7000,2026-05-14,Mobile Money,CLM00154,Health Facility 10,2026-02-06,Paid,64211,Imaging,French,Large Print
+MBR00235,HH0118,Rubavu,Western,Urban,1,Female,60,Other,ENR00235,CBHI-2024,2024-06-08,2025-06-08,Paid,3000,2025-01-12,Cash,,,,,,,French;English,Wheelchair Access
+MBR00236,HH0118,Rubavu,Western,Urban,1,Female,9,Other,ENR00236,CBHI-2024,2024-06-17,2025-06-17,Pending,3000,2025-04-13,Mobile Money,CLM00041,Health Facility 14,2025-04-15,Submitted,124233,Imaging,English;Swahili,Large Print
+MBR00237,HH0119,Musanze,Northern,Urban,1,Male,26,Head,ENR00237,CBHI-2025,2025-04-22,2026-04-22,Pending,3000,2026-01-28,Mobile Money,CLM00213,Health Facility 03,2025-09-02,Approved,200673,Consultation,Kinyarwanda,Large Print
+MBR00238,HH0119,Musanze,Northern,Urban,1,Female,41,Child,ENR00238,CBHI-2025,2025-02-20,2026-02-20,Paid,3000,2025-03-17,Cash,CLM00042,Health Facility 13,2025-05-11,Paid,53482,Laboratory,French,Sign Language
+MBR00239,HH0120,Gicumbi,Northern,Urban,5,Male,33,Head,ENR00239,CBHI-2025,2025-07-02,2026-07-02,Pending,3000,2025-09-19,Cash,CLM00174,Health Facility 04,2025-12-09,Paid,133516,Maternal Care;Consultation,Swahili;English,Large Print
+MBR00240,HH0120,Gicumbi,Northern,Urban,5,Male,46,Head,ENR00240,CBHI-2024,2024-07-31,2025-07-31,Pending,7000,2025-05-03,Bank,CLM00287,Health Facility 03,2024-09-24,Rejected,191189,Medication,English;Swahili,
+MBR00241,HH0121,Muhanga,Southern,Urban,3,Male,16,Child,ENR00241,CBHI-2024,2024-11-11,2025-11-11,Pending,3000,2024-12-08,Mobile Money,,,,,,,French;English,Large Print
+MBR00242,HH0121,Muhanga,Southern,Urban,3,Male,57,Other,ENR00242,CBHI-2024,2024-09-28,2025-09-28,Paid,3000,2025-05-08,Cash,,,,,,,Kinyarwanda,Sign Language
+MBR00243,HH0122,Kicukiro,Kigali,Urban,3,Female,64,Other,ENR00243,CBHI-2024,2024-04-02,2025-04-02,Paid,,,,CLM00031,Health Facility 14,2024-12-04,Rejected,8802,Maternal Care;Imaging,French;Swahili,Wheelchair Access
+MBR00244,HH0122,Kicukiro,Kigali,Urban,3,Male,11,Other,ENR00244,CBHI-2024,2024-11-07,2025-11-07,Waived,5000,2025-08-06,Mobile Money,CLM00166,Health Facility 11,2025-09-21,Paid,132017,Imaging;Consultation,English;French,Wheelchair Access
+MBR00245,HH0123,Muhanga,Southern,Urban,4,Male,78,Spouse,ENR00245,CBHI-2025,2025-09-09,2026-09-09,Paid,,,,CLM00053,Health Facility 12,2026-07-13,Approved,202439,Admission,Swahili,Large Print
+MBR00246,HH0123,Muhanga,Southern,Urban,4,Male,14,Head,ENR00246,CBHI-2024,2024-08-08,2025-08-08,Pending,3000,2025-04-07,Bank,CLM00040,Health Facility 11,2025-01-21,Approved,189367,Maternal Care;Laboratory,English,Large Print
+MBR00247,HH0124,Gicumbi,Northern,Rural,5,Male,40,Other,ENR00247,CBHI-2024,2024-05-31,2025-05-31,Paid,3000,2024-08-05,Bank,,,,,,,English,Sign Language
+MBR00248,HH0124,Gicumbi,Northern,Rural,5,Female,57,Child,ENR00248,CBHI-2024,2024-09-11,2025-09-11,Pending,3000,2024-11-22,Mobile Money,,,,,,,Kinyarwanda;Swahili,Wheelchair Access
+MBR00249,HH0125,Nyagatare,Eastern,Urban,6,Female,46,Other,ENR00249,CBHI-2025,2025-02-09,2026-02-09,Waived,7000,2025-09-27,Bank,CLM00057,Health Facility 09,2025-11-15,Submitted,128250,Imaging,Swahili;Kinyarwanda,Sign Language
+MBR00250,HH0125,Nyagatare,Eastern,Urban,6,Female,10,Other,ENR00250,CBHI-2024,2024-02-20,2025-02-19,Waived,7000,2024-06-18,Bank,,,,,,,English,Sign Language
+MBR00251,HH0126,Gicumbi,Northern,Rural,6,Female,4,Spouse,ENR00251,CBHI-2024,2024-11-02,2025-11-02,Pending,5000,2025-05-22,Cash,,,,,,,French;Swahili,Wheelchair Access
+MBR00252,HH0126,Gicumbi,Northern,Rural,6,Female,17,Head,ENR00252,CBHI-2024,2024-06-27,2025-06-27,Paid,,,,CLM00104,Health Facility 01,2024-12-08,Rejected,134525,Admission;Medication,Swahili;French,Large Print
+MBR00253,HH0127,Kicukiro,Kigali,Urban,3,Male,47,Other,ENR00253,CBHI-2025,2025-02-18,2026-02-18,Pending,,,,CLM00298,Health Facility 02,2025-05-14,Submitted,96646,Consultation,Kinyarwanda;English,
+MBR00254,HH0127,Kicukiro,Kigali,Urban,3,Female,58,Child,ENR00254,CBHI-2025,2025-07-23,2026-07-23,Waived,3000,2026-03-04,Cash,CLM00037,Health Facility 04,2025-09-13,Submitted,186707,Imaging;Laboratory,English,Wheelchair Access
+MBR00255,HH0128,Kicukiro,Kigali,Urban,6,Male,10,Spouse,ENR00255,CBHI-2025,2025-07-17,2026-07-17,Paid,3000,2026-03-29,Bank,,,,,,,French,Large Print
+MBR00256,HH0128,Kicukiro,Kigali,Urban,6,Male,41,Child,ENR00256,CBHI-2024,2024-04-06,2025-04-06,Pending,5000,2024-11-09,Mobile Money,CLM00081,Health Facility 13,2024-06-29,Paid,248220,Medication;Imaging,English,
+MBR00257,HH0129,Gicumbi,Northern,Urban,3,Female,4,Spouse,ENR00257,CBHI-2024,2024-04-14,2025-04-14,Paid,3000,2024-12-31,Mobile Money,,,,,,,Kinyarwanda;Swahili,
+MBR00258,HH0129,Gicumbi,Northern,Urban,3,Male,72,Head,ENR00258,CBHI-2024,2024-05-04,2025-05-04,Paid,,,,,,,,,,Swahili;English,Wheelchair Access
+MBR00259,HH0130,Muhanga,Southern,Urban,6,Male,58,Spouse,ENR00259,CBHI-2024,2024-03-04,2025-03-04,Paid,3000,2024-05-29,Mobile Money,CLM00175,Health Facility 05,2024-12-16,Rejected,217200,Consultation,English,Large Print
+MBR00260,HH0130,Muhanga,Southern,Urban,6,Male,26,Head,ENR00260,CBHI-2024,2024-05-13,2025-05-13,Paid,,,,,,,,,,English,Large Print
+MBR00261,HH0131,Rubavu,Western,Urban,6,Female,58,Spouse,ENR00261,CBHI-2025,2025-02-14,2026-02-14,Pending,15000,2025-09-19,Mobile Money,,,,,,,French;English,Sign Language
+MBR00262,HH0131,Rubavu,Western,Urban,6,Female,41,Child,ENR00262,CBHI-2025,2025-10-07,2026-10-07,Waived,7000,2025-12-06,Cash,CLM00167,Health Facility 05,2025-12-31,Paid,33321,Medication;Consultation,French;Swahili,Large Print
+MBR00263,HH0132,Nyagatare,Eastern,Rural,5,Male,39,Spouse,ENR00263,CBHI-2024,2024-03-27,2025-03-27,Waived,5000,2024-04-16,Cash,,,,,,,English,Large Print
+MBR00264,HH0132,Nyagatare,Eastern,Rural,5,Male,66,Spouse,ENR00264,CBHI-2025,2025-08-23,2026-08-23,Pending,3000,2025-10-04,Cash,,,,,,,French,Large Print
+MBR00265,HH0133,Musanze,Northern,Rural,7,Female,18,Spouse,ENR00265,CBHI-2024,2024-03-17,2025-03-17,Paid,3000,2024-07-18,Bank,CLM00257,Health Facility 12,2025-02-22,Approved,227025,Maternal Care,French,Sign Language
+MBR00266,HH0133,Musanze,Northern,Rural,7,Female,47,Child,ENR00266,CBHI-2024,2024-03-07,2025-03-07,Paid,,,,CLM00123,Health Facility 05,2024-09-23,Paid,113001,Medication,Kinyarwanda;French,Sign Language
+MBR00267,HH0134,Gasabo,Kigali,Urban,6,Female,79,Head,ENR00267,CBHI-2025,2025-10-23,2026-10-23,Pending,5000,2025-11-26,Mobile Money,,,,,,,Kinyarwanda,Large Print
+MBR00268,HH0134,Gasabo,Kigali,Urban,6,Male,51,Other,ENR00268,CBHI-2024,2024-05-11,2025-05-11,Paid,3000,2024-07-10,Mobile Money,,,,,,,French;English,Large Print
+MBR00269,HH0135,Rusizi,Western,Rural,1,Male,74,Head,ENR00269,CBHI-2024,2024-12-05,2025-12-05,Paid,5000,2025-08-16,Bank,,,,,,,English;Swahili,Wheelchair Access
+MBR00270,HH0135,Rusizi,Western,Rural,1,Male,83,Head,ENR00270,CBHI-2024,2024-02-13,2025-02-12,Pending,15000,2024-09-16,Bank,CLM00089,Health Facility 04,2024-07-14,Approved,10910,Imaging;Maternal Care,Kinyarwanda;French,Large Print
+MBR00271,HH0136,Gasabo,Kigali,Rural,7,Male,67,Child,ENR00271,CBHI-2024,2024-02-21,2025-02-20,Paid,,,,,,,,,,English;French,Wheelchair Access
+MBR00272,HH0136,Gasabo,Kigali,Rural,7,Female,17,Other,ENR00272,CBHI-2025,2025-08-10,2026-08-10,Pending,15000,2025-10-28,Mobile Money,CLM00006,Health Facility 02,2026-07-02,Rejected,231159,Imaging,French,Large Print
+MBR00273,HH0137,Nyarugenge,Kigali,Rural,2,Female,67,Spouse,ENR00273,CBHI-2025,2025-02-08,2026-02-08,Pending,15000,2025-07-21,Bank,CLM00211,Health Facility 13,2025-12-29,Paid,153404,Medication,Swahili,Wheelchair Access
+MBR00274,HH0137,Nyarugenge,Kigali,Rural,2,Female,21,Child,ENR00274,CBHI-2024,2024-01-31,2025-01-30,Pending,5000,2024-05-22,Bank,CLM00235,Health Facility 06,2024-04-07,Rejected,148063,Maternal Care;Admission,Swahili,Sign Language
+MBR00275,HH0138,Bugesera,Eastern,Rural,5,Male,67,Child,ENR00275,CBHI-2025,2025-11-30,2026-11-30,Pending,5000,2025-12-09,Bank,CLM00074,Health Facility 05,2026-03-13,Approved,225025,Admission,French;Kinyarwanda,
+MBR00276,HH0138,Bugesera,Eastern,Rural,5,Male,26,Child,ENR00276,CBHI-2024,2024-06-25,2025-06-25,Pending,,,,,,,,,,Swahili,Sign Language
+MBR00277,HH0139,Bugesera,Eastern,Rural,5,Male,79,Head,ENR00277,CBHI-2024,2024-08-07,2025-08-07,Paid,,,,,,,,,,French;Kinyarwanda,
+MBR00278,HH0139,Bugesera,Eastern,Rural,5,Female,22,Child,ENR00278,CBHI-2024,2024-10-08,2025-10-08,Pending,5000,2025-01-19,Mobile Money,,,,,,,Swahili,Sign Language
+MBR00279,HH0140,Gasabo,Kigali,Urban,1,Female,11,Head,ENR00279,CBHI-2025,2025-04-01,2026-04-01,Paid,15000,2025-12-31,Cash,,,,,,,English;Kinyarwanda,Sign Language
+MBR00280,HH0140,Gasabo,Kigali,Urban,1,Female,74,Other,ENR00280,CBHI-2024,2024-02-05,2025-02-04,Waived,7000,2024-10-29,Bank,,,,,,,English;French,Wheelchair Access
+MBR00281,HH0141,Bugesera,Eastern,Urban,5,Male,81,Child,ENR00281,CBHI-2025,2025-09-26,2026-09-26,Waived,5000,2026-06-07,Bank,,,,,,,French,Sign Language
+MBR00282,HH0141,Bugesera,Eastern,Urban,5,Male,32,Other,ENR00282,CBHI-2024,2024-09-08,2025-09-08,Waived,3000,2025-03-10,Bank,,,,,,,Swahili,Sign Language
+MBR00283,HH0142,Gasabo,Kigali,Rural,5,Male,10,Head,ENR00283,CBHI-2024,2024-10-29,2025-10-29,Pending,5000,2024-12-23,Bank,CLM00241,Health Facility 07,2025-04-15,Rejected,241757,Laboratory,English,Large Print
+MBR00284,HH0142,Gasabo,Kigali,Rural,5,Male,54,Other,ENR00284,CBHI-2025,2025-02-25,2026-02-25,Waived,5000,2025-12-06,Cash,CLM00155,Health Facility 07,2025-08-02,Paid,54488,Imaging;Medication,English;Swahili,
+MBR00285,HH0143,Gicumbi,Northern,Urban,4,Female,44,Spouse,ENR00285,CBHI-2025,2025-05-05,2026-05-05,Paid,7000,2025-06-10,Bank,CLM00102,Health Facility 08,2026-03-01,Approved,57234,Consultation,English,Large Print
+MBR00286,HH0143,Gicumbi,Northern,Urban,4,Male,45,Other,ENR00286,CBHI-2024,2024-03-30,2025-03-30,Pending,5000,2024-05-05,Mobile Money,,,,,,,Swahili,
+MBR00287,HH0144,Nyarugenge,Kigali,Urban,3,Male,66,Head,ENR00287,CBHI-2025,2025-01-27,2026-01-27,Paid,3000,2025-10-17,Cash,CLM00105,Health Facility 12,2025-10-01,Approved,12035,Maternal Care;Admission,Kinyarwanda,Large Print
+MBR00288,HH0144,Nyarugenge,Kigali,Urban,3,Female,60,Head,ENR00288,CBHI-2025,2025-03-05,2026-03-05,Paid,,,,CLM00183,Health Facility 14,2025-06-03,Submitted,107599,Imaging,English,Sign Language
+MBR00289,HH0145,Rubavu,Western,Urban,3,Male,32,Spouse,ENR00289,CBHI-2025,2025-10-20,2026-10-20,Waived,15000,2026-07-01,Mobile Money,,,,,,,French,Sign Language
+MBR00290,HH0145,Rubavu,Western,Urban,3,Female,38,Other,ENR00290,CBHI-2024,2024-09-12,2025-09-12,Waived,7000,2024-11-27,Bank,,,,,,,Kinyarwanda,Large Print
+MBR00291,HH0146,Huye,Southern,Urban,6,Female,21,Child,ENR00291,CBHI-2025,2025-07-10,2026-07-10,Paid,7000,2026-01-12,Mobile Money,,,,,,,Kinyarwanda;Swahili,Sign Language
+MBR00292,HH0146,Huye,Southern,Urban,6,Female,21,Other,ENR00292,CBHI-2025,2025-01-26,2026-01-26,Waived,,,,CLM00025,Health Facility 01,2025-06-28,Approved,34126,Consultation,Swahili;Kinyarwanda,Wheelchair Access
+MBR00293,HH0147,Kicukiro,Kigali,Rural,7,Male,40,Other,ENR00293,CBHI-2025,2025-01-02,2026-01-02,Pending,7000,2025-08-03,Mobile Money,CLM00228,Health Facility 12,2025-09-25,Submitted,141828,Maternal Care,Swahili;Kinyarwanda,Sign Language
+MBR00294,HH0147,Kicukiro,Kigali,Rural,7,Female,51,Other,ENR00294,CBHI-2025,2025-07-11,2026-07-11,Pending,15000,2025-09-27,Mobile Money,CLM00034,Health Facility 15,2025-07-23,Paid,16593,Admission;Medication,French,Large Print
+MBR00295,HH0148,Gicumbi,Northern,Rural,5,Female,75,Child,ENR00295,CBHI-2024,2024-12-18,2025-12-18,Waived,7000,2024-12-20,Cash,CLM00256,Health Facility 02,2025-02-22,Approved,70432,Laboratory;Admission,Kinyarwanda,Large Print
+MBR00296,HH0148,Gicumbi,Northern,Rural,5,Female,37,Other,ENR00296,CBHI-2025,2025-05-29,2026-05-29,Pending,3000,2025-11-21,Bank,,,,,,,Kinyarwanda;French,
+MBR00297,HH0149,Bugesera,Eastern,Urban,2,Male,69,Head,ENR00297,CBHI-2025,2025-02-01,2026-02-01,Pending,5000,2025-08-27,Cash,CLM00068,Health Facility 06,2026-01-12,Rejected,132440,Admission,Kinyarwanda,Sign Language
+MBR00298,HH0149,Bugesera,Eastern,Urban,2,Male,18,Child,ENR00298,CBHI-2024,2024-07-03,2025-07-03,Paid,5000,2025-03-03,Mobile Money,,,,,,,English,
+MBR00299,HH0150,Nyarugenge,Kigali,Urban,4,Male,47,Head,ENR00299,CBHI-2024,2024-11-22,2025-11-22,Waived,3000,2025-08-18,Mobile Money,CLM00276,Health Facility 11,2025-10-29,Paid,27475,Laboratory;Consultation,English;Swahili,Wheelchair Access
+MBR00300,HH0150,Nyarugenge,Kigali,Urban,4,Female,73,Spouse,ENR00300,CBHI-2024,2024-08-12,2025-08-12,Paid,15000,2025-01-09,Cash,,,,,,,Swahili,Large Print
+MBR00301,HH0151,Gasabo,Kigali,Urban,6,Male,10,Other,ENR00301,CBHI-2024,2024-10-14,2025-10-14,Paid,,,,,,,,,,English;Kinyarwanda,Sign Language
+MBR00302,HH0151,Gasabo,Kigali,Urban,6,Male,80,Head,ENR00302,CBHI-2025,2025-04-28,2026-04-28,Waived,3000,2026-02-16,Mobile Money,,,,,,,French,Wheelchair Access
+MBR00303,HH0152,Rubavu,Western,Rural,7,Female,51,Child,ENR00303,CBHI-2025,2025-01-01,2026-01-01,Waived,15000,2025-03-24,Cash,CLM00306,Health Facility 15,2025-03-06,Rejected,45311,Laboratory;Imaging,French,Large Print
+MBR00304,HH0152,Rubavu,Western,Rural,7,Male,19,Spouse,ENR00304,CBHI-2024,2024-08-26,2025-08-26,Paid,5000,2024-11-16,Bank,CLM00069,Health Facility 11,2025-06-03,Paid,125063,Maternal Care;Imaging,Kinyarwanda;Swahili,Sign Language
+MBR00305,HH0153,Nyagatare,Eastern,Urban,3,Female,6,Head,ENR00305,CBHI-2024,2024-04-12,2025-04-12,Paid,7000,2024-04-24,Cash,CLM00258,Health Facility 11,2024-11-18,Rejected,123355,Laboratory;Maternal Care,Swahili,Wheelchair Access
+MBR00306,HH0153,Nyagatare,Eastern,Urban,3,Male,61,Other,ENR00306,CBHI-2025,2025-11-03,2026-11-03,Paid,15000,2026-06-24,Bank,,,,,,,Swahili,Sign Language
+MBR00307,HH0154,Nyarugenge,Kigali,Urban,4,Female,42,Child,ENR00307,CBHI-2024,2024-09-29,2025-09-29,Waived,,,,CLM00111,Health Facility 12,2025-04-12,Paid,153261,Imaging,French;English,Large Print
+MBR00308,HH0154,Nyarugenge,Kigali,Urban,4,Male,79,Child,ENR00308,CBHI-2024,2024-02-27,2025-02-26,Paid,,,,,,,,,,Swahili;French,Wheelchair Access
+MBR00309,HH0155,Gasabo,Kigali,Rural,2,Male,73,Child,ENR00309,CBHI-2025,2025-08-12,2026-08-12,Pending,7000,2026-05-01,Bank,CLM00252,Health Facility 12,2026-05-29,Rejected,123819,Imaging,Kinyarwanda;Swahili,Sign Language
+MBR00310,HH0155,Gasabo,Kigali,Rural,2,Female,48,Child,ENR00310,CBHI-2024,2024-12-29,2025-12-29,Paid,5000,2025-10-19,Bank,CLM00092,Health Facility 09,2025-02-05,Rejected,109217,Maternal Care,French,Sign Language
+MBR00311,HH0156,Huye,Southern,Rural,3,Male,75,Child,ENR00311,CBHI-2024,2024-06-29,2025-06-29,Paid,15000,2024-09-07,Cash,,,,,,,Swahili;French,
+MBR00312,HH0156,Huye,Southern,Rural,3,Male,34,Spouse,ENR00312,CBHI-2025,2025-08-29,2026-08-29,Pending,7000,2026-02-01,Mobile Money,,,,,,,Kinyarwanda,
+MBR00313,HH0157,Muhanga,Southern,Urban,2,Male,22,Other,ENR00313,CBHI-2025,2025-01-02,2026-01-02,Waived,7000,2025-07-15,Bank,CLM00022,Health Facility 08,2025-04-13,Paid,102906,Consultation,English;Kinyarwanda,Wheelchair Access
+MBR00314,HH0157,Muhanga,Southern,Urban,2,Female,5,Head,ENR00314,CBHI-2024,2024-01-29,2025-01-28,Waived,15000,2024-11-16,Cash,,,,,,,English,
+MBR00315,HH0158,Gasabo,Kigali,Urban,4,Female,57,Child,ENR00315,CBHI-2024,2024-12-26,2025-12-26,Waived,3000,2025-04-29,Bank,,,,,,,French;English,
+MBR00316,HH0158,Gasabo,Kigali,Urban,4,Female,53,Spouse,ENR00316,CBHI-2025,2025-07-31,2026-07-31,Paid,5000,2026-05-14,Bank,,,,,,,Swahili;French,Wheelchair Access
+MBR00317,HH0159,Rubavu,Western,Rural,7,Male,8,Spouse,ENR00317,CBHI-2025,2025-07-30,2026-07-30,Paid,,,,CLM00050,Health Facility 01,2026-02-12,Rejected,50945,Medication;Consultation,English,
+MBR00318,HH0159,Rubavu,Western,Rural,7,Male,85,Other,ENR00318,CBHI-2025,2025-05-19,2026-05-19,Waived,5000,2025-12-31,Bank,CLM00059,Health Facility 06,2025-07-01,Approved,238807,Consultation;Laboratory,Swahili;French,
+MBR00319,HH0160,Kicukiro,Kigali,Rural,3,Male,23,Other,ENR00319,CBHI-2024,2024-11-12,2025-11-12,Paid,,,,,,,,,,Swahili,Large Print
+MBR00320,HH0160,Kicukiro,Kigali,Rural,3,Male,83,Child,ENR00320,CBHI-2025,2025-05-17,2026-05-17,Paid,3000,2025-09-25,Mobile Money,,,,,,,English;French,Large Print
+MBR00321,HH0161,Nyagatare,Eastern,Rural,6,Female,32,Child,ENR00321,CBHI-2024,2024-04-02,2025-04-02,Paid,7000,2024-08-02,Mobile Money,,,,,,,French,Large Print
+MBR00322,HH0161,Nyagatare,Eastern,Rural,6,Female,39,Child,ENR00322,CBHI-2024,2024-08-26,2025-08-26,Waived,5000,2025-06-07,Cash,CLM00119,Health Facility 03,2024-10-23,Approved,147530,Maternal Care;Laboratory,Kinyarwanda,Wheelchair Access
+MBR00323,HH0162,Gicumbi,Northern,Rural,1,Male,41,Other,ENR00323,CBHI-2024,2024-08-12,2025-08-12,Paid,3000,2024-09-02,Mobile Money,,,,,,,English;Kinyarwanda,Large Print
+MBR00324,HH0162,Gicumbi,Northern,Rural,1,Male,37,Head,ENR00324,CBHI-2025,2025-06-23,2026-06-23,Pending,7000,2025-07-18,Cash,,,,,,,French;Kinyarwanda,Wheelchair Access
+MBR00325,HH0163,Kicukiro,Kigali,Rural,2,Male,45,Spouse,ENR00325,CBHI-2024,2024-01-01,2024-12-31,Pending,5000,2024-04-22,Mobile Money,CLM00044,Health Facility 01,2024-11-27,Submitted,105893,Maternal Care,English;French,
+MBR00326,HH0163,Kicukiro,Kigali,Rural,2,Female,37,Head,ENR00326,CBHI-2025,2025-09-20,2026-09-20,Paid,,,,CLM00201,Health Facility 14,2025-11-07,Approved,80328,Medication,English,Sign Language
+MBR00327,HH0164,Rwamagana,Eastern,Rural,1,Male,84,Child,ENR00327,CBHI-2024,2024-05-13,2025-05-13,Pending,,,,,,,,,,English,Large Print
+MBR00328,HH0164,Rwamagana,Eastern,Rural,1,Female,26,Child,ENR00328,CBHI-2024,2024-06-30,2025-06-30,Pending,15000,2024-12-19,Bank,,,,,,,Swahili,Large Print
+MBR00329,HH0165,Kicukiro,Kigali,Rural,3,Female,14,Spouse,ENR00329,CBHI-2024,2024-03-01,2025-03-01,Paid,3000,2024-08-01,Bank,,,,,,,French;Kinyarwanda,Large Print
+MBR00330,HH0165,Kicukiro,Kigali,Rural,3,Female,68,Spouse,ENR00330,CBHI-2024,2024-05-31,2025-05-31,Waived,15000,2024-12-10,Cash,,,,,,,Swahili,Sign Language
+MBR00331,HH0166,Bugesera,Eastern,Rural,4,Female,13,Other,ENR00331,CBHI-2024,2024-05-25,2025-05-25,Paid,3000,2024-06-25,Cash,,,,,,,English,Wheelchair Access
+MBR00332,HH0166,Bugesera,Eastern,Rural,4,Male,13,Spouse,ENR00332,CBHI-2025,2025-06-22,2026-06-22,Pending,5000,2025-10-15,Mobile Money,CLM00051,Health Facility 09,2025-08-05,Approved,41282,Imaging,Kinyarwanda,Sign Language
+MBR00333,HH0167,Rwamagana,Eastern,Urban,4,Female,53,Other,ENR00333,CBHI-2024,2024-03-15,2025-03-15,Pending,3000,2024-06-08,Cash,,,,,,,Kinyarwanda,
+MBR00334,HH0167,Rwamagana,Eastern,Urban,4,Female,37,Child,ENR00334,CBHI-2025,2025-11-09,2026-11-09,Pending,3000,2026-06-06,Bank,,,,,,,English,
+MBR00335,HH0168,Rwamagana,Eastern,Urban,3,Female,12,Spouse,ENR00335,CBHI-2025,2025-08-23,2026-08-23,Paid,3000,2025-09-01,Mobile Money,CLM00108,Health Facility 11,2026-01-27,Paid,52021,Laboratory;Maternal Care,French,
+MBR00336,HH0168,Rwamagana,Eastern,Urban,3,Female,54,Spouse,ENR00336,CBHI-2024,2024-12-10,2025-12-10,Pending,5000,2025-05-11,Cash,,,,,,,French;English,Large Print
+MBR00337,HH0169,Gasabo,Kigali,Rural,1,Male,64,Spouse,ENR00337,CBHI-2024,2024-11-26,2025-11-26,Paid,15000,2025-05-31,Cash,,,,,,,Kinyarwanda;Swahili,Large Print
+MBR00338,HH0169,Gasabo,Kigali,Rural,1,Female,2,Child,ENR00338,CBHI-2024,2024-06-10,2025-06-10,Waived,5000,2025-02-23,Mobile Money,,,,,,,English,Sign Language
+MBR00339,HH0170,Gicumbi,Northern,Urban,3,Male,37,Other,ENR00339,CBHI-2025,2025-03-23,2026-03-23,Waived,7000,2025-05-13,Bank,CLM00210,Health Facility 14,2025-11-27,Rejected,172228,Admission,Swahili,
+MBR00340,HH0170,Gicumbi,Northern,Urban,3,Female,65,Other,ENR00340,CBHI-2025,2025-05-13,2026-05-13,Waived,5000,2025-11-26,Bank,,,,,,,French;Swahili,Wheelchair Access
+MBR00341,HH0171,Rusizi,Western,Urban,6,Female,15,Child,ENR00341,CBHI-2024,2024-11-20,2025-11-20,Paid,,,,CLM00229,Health Facility 14,2025-09-23,Rejected,135141,Admission,Swahili,Sign Language
+MBR00342,HH0171,Rusizi,Western,Urban,6,Male,83,Child,ENR00342,CBHI-2025,2025-07-29,2026-07-29,Waived,7000,2026-05-20,Mobile Money,,,,,,,Kinyarwanda;French,
+MBR00343,HH0172,Rubavu,Western,Rural,6,Female,44,Child,ENR00343,CBHI-2025,2025-09-20,2026-09-20,Pending,7000,2026-01-03,Mobile Money,,,,,,,English,
+MBR00344,HH0172,Rubavu,Western,Rural,6,Female,79,Other,ENR00344,CBHI-2024,2024-08-16,2025-08-16,Waived,7000,2025-04-06,Mobile Money,,,,,,,English,
+MBR00345,HH0173,Kicukiro,Kigali,Rural,5,Male,12,Other,ENR00345,CBHI-2025,2025-08-26,2026-08-26,Paid,15000,2026-03-15,Bank,CLM00269,Health Facility 08,2025-11-04,Approved,192056,Maternal Care,Kinyarwanda,
+MBR00346,HH0173,Kicukiro,Kigali,Rural,5,Female,18,Other,ENR00346,CBHI-2025,2025-01-22,2026-01-22,Pending,15000,2025-09-24,Cash,CLM00198,Health Facility 04,2025-07-23,Paid,136797,Admission,French;Swahili,
+MBR00347,HH0174,Muhanga,Southern,Rural,3,Female,1,Child,ENR00347,CBHI-2024,2024-10-28,2025-10-28,Paid,15000,2025-07-21,Bank,CLM00185,Health Facility 06,2025-04-01,Rejected,21101,Consultation;Admission,English;Kinyarwanda,Wheelchair Access
+MBR00348,HH0174,Muhanga,Southern,Rural,3,Female,58,Child,ENR00348,CBHI-2024,2024-06-30,2025-06-30,Waived,,,,CLM00086,Health Facility 09,2024-09-07,Rejected,11500,Maternal Care,English;Swahili,Large Print
+MBR00349,HH0175,Rusizi,Western,Rural,5,Male,75,Head,ENR00349,CBHI-2024,2024-01-02,2025-01-01,Waived,,,,CLM00305,Health Facility 11,2024-03-14,Paid,102926,Consultation;Admission,Kinyarwanda,Wheelchair Access
+MBR00350,HH0175,Rusizi,Western,Rural,5,Male,31,Head,ENR00350,CBHI-2025,2025-08-09,2026-08-09,Pending,15000,2026-02-24,Mobile Money,,,,,,,Kinyarwanda;Swahili,Wheelchair Access
+MBR00351,HH0176,Nyarugenge,Kigali,Urban,4,Male,40,Spouse,ENR00351,CBHI-2025,2025-08-04,2026-08-04,Paid,3000,2026-05-25,Cash,CLM00047,Health Facility 02,2026-06-27,Rejected,197875,Consultation,Kinyarwanda,Large Print
+MBR00352,HH0176,Nyarugenge,Kigali,Urban,4,Male,16,Child,ENR00352,CBHI-2024,2024-07-05,2025-07-05,Waived,7000,2024-07-09,Mobile Money,CLM00217,Health Facility 10,2024-11-12,Paid,67516,Laboratory,Kinyarwanda,Wheelchair Access
+MBR00353,HH0177,Nyagatare,Eastern,Rural,6,Female,29,Spouse,ENR00353,CBHI-2024,2024-11-21,2025-11-21,Waived,3000,2024-11-25,Bank,CLM00085,Health Facility 02,2025-08-03,Submitted,41548,Consultation;Imaging,English,Large Print
+MBR00354,HH0177,Nyagatare,Eastern,Rural,6,Female,59,Child,ENR00354,CBHI-2024,2024-08-14,2025-08-14,Waived,15000,2024-10-12,Mobile Money,CLM00134,Health Facility 13,2024-10-20,Submitted,9929,Medication,French,Large Print
+MBR00355,HH0178,Bugesera,Eastern,Urban,5,Male,69,Spouse,ENR00355,CBHI-2025,2025-08-02,2026-08-02,Paid,,,,,,,,,,Swahili,Large Print
+MBR00356,HH0178,Bugesera,Eastern,Urban,5,Female,68,Other,ENR00356,CBHI-2025,2025-05-23,2026-05-23,Paid,,,,CLM00253,Health Facility 01,2025-06-28,Approved,170191,Laboratory;Admission,French,Large Print
+MBR00357,HH0179,Rwamagana,Eastern,Rural,4,Female,73,Head,ENR00357,CBHI-2024,2024-12-05,2025-12-05,Waived,5000,2025-01-04,Cash,,,,,,,Kinyarwanda;English,Wheelchair Access
+MBR00358,HH0179,Rwamagana,Eastern,Rural,4,Female,74,Spouse,ENR00358,CBHI-2024,2024-03-20,2025-03-20,Paid,15000,2024-12-10,Mobile Money,CLM00147,Health Facility 10,2024-07-02,Paid,181560,Admission,English;Swahili,
+MBR00359,HH0180,Gicumbi,Northern,Urban,3,Male,67,Other,ENR00359,CBHI-2024,2024-12-21,2025-12-21,Pending,7000,2025-06-29,Mobile Money,,,,,,,English;French,Large Print
+MBR00360,HH0180,Gicumbi,Northern,Urban,3,Female,75,Other,ENR00360,CBHI-2024,2024-06-20,2025-06-20,Waived,5000,2024-09-06,Bank,,,,,,,Swahili;French,Large Print
+MBR00361,HH0181,Muhanga,Southern,Urban,4,Male,8,Other,ENR00361,CBHI-2024,2024-03-31,2025-03-31,Waived,5000,2024-12-24,Bank,CLM00209,Health Facility 09,2024-07-14,Paid,60824,Consultation,Kinyarwanda,
+MBR00362,HH0181,Muhanga,Southern,Urban,4,Male,59,Head,ENR00362,CBHI-2025,2025-11-17,2026-11-17,Waived,,,,CLM00083,Health Facility 05,2026-07-27,Rejected,202698,Medication,Kinyarwanda;English,Sign Language
+MBR00363,HH0182,Rwamagana,Eastern,Rural,4,Male,3,Other,ENR00363,CBHI-2024,2024-12-09,2025-12-09,Pending,15000,2025-08-17,Mobile Money,CLM00075,Health Facility 12,2025-03-07,Approved,67365,Imaging;Laboratory,Swahili,Large Print
+MBR00364,HH0182,Rwamagana,Eastern,Rural,4,Female,28,Head,ENR00364,CBHI-2024,2024-01-12,2025-01-11,Pending,,,,CLM00058,Health Facility 09,2024-10-20,Rejected,123483,Laboratory;Consultation,English,Sign Language
+MBR00365,HH0183,Musanze,Northern,Rural,6,Male,45,Head,ENR00365,CBHI-2024,2024-08-02,2025-08-02,Paid,15000,2024-08-21,Bank,,,,,,,English,Wheelchair Access
+MBR00366,HH0183,Musanze,Northern,Rural,6,Female,61,Head,ENR00366,CBHI-2024,2024-03-10,2025-03-10,Pending,3000,2024-12-02,Cash,CLM00164,Health Facility 13,2025-01-11,Rejected,203260,Imaging,English;Swahili,Wheelchair Access
+MBR00367,HH0184,Huye,Southern,Rural,7,Male,24,Spouse,ENR00367,CBHI-2024,2024-09-19,2025-09-19,Paid,,,,CLM00238,Health Facility 06,2025-03-05,Submitted,174187,Maternal Care,Swahili;Kinyarwanda,
+MBR00368,HH0184,Huye,Southern,Rural,7,Male,49,Other,ENR00368,CBHI-2024,2024-01-02,2025-01-01,Paid,3000,2024-06-19,Cash,CLM00268,Health Facility 09,2024-08-21,Paid,221860,Laboratory,English,Large Print
+MBR00369,HH0185,Bugesera,Eastern,Urban,6,Male,11,Spouse,ENR00369,CBHI-2025,2025-01-30,2026-01-30,Pending,3000,2025-03-03,Bank,,,,,,,Swahili,Large Print
+MBR00370,HH0185,Bugesera,Eastern,Urban,6,Female,23,Other,ENR00370,CBHI-2025,2025-03-05,2026-03-05,Paid,5000,2025-07-21,Bank,,,,,,,English,Wheelchair Access
+MBR00371,HH0186,Kicukiro,Kigali,Rural,5,Female,1,Head,ENR00371,CBHI-2025,2025-02-27,2026-02-27,Pending,7000,2025-04-19,Bank,,,,,,,Swahili,Large Print
+MBR00372,HH0186,Kicukiro,Kigali,Rural,5,Male,70,Other,ENR00372,CBHI-2025,2025-01-22,2026-01-22,Pending,15000,2025-05-15,Bank,,,,,,,French;Kinyarwanda,Wheelchair Access
+MBR00373,HH0187,Nyagatare,Eastern,Rural,1,Female,32,Other,ENR00373,CBHI-2025,2025-07-13,2026-07-13,Pending,3000,2025-12-05,Cash,CLM00096,Health Facility 15,2026-03-07,Paid,215681,Admission,Kinyarwanda,Wheelchair Access
+MBR00374,HH0187,Nyagatare,Eastern,Rural,1,Female,36,Spouse,ENR00374,CBHI-2024,2024-04-13,2025-04-13,Pending,7000,2024-11-27,Bank,CLM00032,Health Facility 07,2024-08-27,Approved,90798,Maternal Care;Imaging,French;Kinyarwanda,Large Print
+MBR00375,HH0188,Huye,Southern,Rural,2,Female,85,Other,ENR00375,CBHI-2025,2025-08-14,2026-08-14,Waived,7000,2026-04-18,Cash,CLM00038,Health Facility 07,2025-12-13,Approved,98953,Laboratory;Admission,Swahili,Wheelchair Access
+MBR00376,HH0188,Huye,Southern,Rural,2,Female,27,Head,ENR00376,CBHI-2024,2024-08-18,2025-08-18,Paid,5000,2024-12-23,Bank,,,,,,,French;English,Sign Language
+MBR00377,HH0189,Huye,Southern,Urban,1,Female,58,Head,ENR00377,CBHI-2025,2025-04-07,2026-04-07,Paid,3000,2025-12-26,Mobile Money,,,,,,,Swahili,Large Print
+MBR00378,HH0189,Huye,Southern,Urban,1,Female,52,Other,ENR00378,CBHI-2024,2024-02-04,2025-02-03,Pending,5000,2024-02-22,Mobile Money,CLM00019,Health Facility 07,2024-05-26,Paid,238666,Imaging;Maternal Care,French;English,
+MBR00379,HH0190,Gasabo,Kigali,Urban,4,Female,8,Spouse,ENR00379,CBHI-2024,2024-01-21,2025-01-20,Pending,5000,2024-02-17,Bank,CLM00240,Health Facility 11,2024-02-27,Approved,71317,Maternal Care;Medication,Swahili,Wheelchair Access
+MBR00380,HH0190,Gasabo,Kigali,Urban,4,Female,74,Child,ENR00380,CBHI-2024,2024-09-24,2025-09-24,Paid,,,,CLM00014,Health Facility 01,2025-07-06,Approved,46430,Admission;Maternal Care,French;Kinyarwanda,
+MBR00381,HH0191,Rwamagana,Eastern,Urban,4,Female,39,Spouse,ENR00381,CBHI-2024,2024-03-16,2025-03-16,Pending,7000,2024-10-14,Bank,,,,,,,French;Swahili,Large Print
+MBR00382,HH0191,Rwamagana,Eastern,Urban,4,Male,39,Child,ENR00382,CBHI-2024,2024-06-23,2025-06-23,Pending,,,,CLM00054,Health Facility 13,2024-10-26,Rejected,97461,Imaging,English,Large Print
+MBR00383,HH0192,Rusizi,Western,Urban,6,Female,81,Other,ENR00383,CBHI-2024,2024-06-13,2025-06-13,Waived,,,,,,,,,,Kinyarwanda,Wheelchair Access
+MBR00384,HH0192,Rusizi,Western,Urban,6,Female,45,Other,ENR00384,CBHI-2024,2024-03-17,2025-03-17,Waived,5000,2024-09-09,Mobile Money,CLM00232,Health Facility 12,2024-07-25,Paid,62149,Medication;Admission,English;French,
+MBR00385,HH0193,Bugesera,Eastern,Rural,4,Male,53,Spouse,ENR00385,CBHI-2024,2024-04-05,2025-04-05,Pending,,,,,,,,,,English,
+MBR00386,HH0193,Bugesera,Eastern,Rural,4,Male,24,Other,ENR00386,CBHI-2025,2025-08-31,2026-08-31,Waived,15000,2026-03-30,Cash,,,,,,,Kinyarwanda;English,
+MBR00387,HH0194,Rusizi,Western,Urban,2,Female,39,Spouse,ENR00387,CBHI-2025,2025-05-09,2026-05-09,Waived,,,,,,,,,,Swahili;Kinyarwanda,Large Print
+MBR00388,HH0194,Rusizi,Western,Urban,2,Female,72,Other,ENR00388,CBHI-2024,2024-02-01,2025-01-31,Pending,3000,2024-08-31,Bank,CLM00245,Health Facility 04,2024-07-12,Approved,230290,Medication,Kinyarwanda,
+MBR00389,HH0195,Nyagatare,Eastern,Urban,7,Female,50,Spouse,ENR00389,CBHI-2025,2025-10-31,2026-10-31,Paid,5000,2026-04-08,Mobile Money,,,,,,,English;Swahili,Wheelchair Access
+MBR00390,HH0195,Nyagatare,Eastern,Urban,7,Female,43,Head,ENR00390,CBHI-2025,2025-09-13,2026-09-13,Pending,5000,2026-02-08,Cash,CLM00007,Health Facility 09,2026-06-09,Approved,126691,Admission,French,Wheelchair Access
+MBR00391,HH0196,Kicukiro,Kigali,Rural,2,Male,12,Spouse,ENR00391,CBHI-2024,2024-06-09,2025-06-09,Paid,5000,2024-10-23,Bank,CLM00208,Health Facility 09,2024-09-19,Submitted,169585,Consultation,English;French,
+MBR00392,HH0196,Kicukiro,Kigali,Rural,2,Male,49,Head,ENR00392,CBHI-2024,2024-04-13,2025-04-13,Pending,7000,2024-12-30,Mobile Money,,,,,,,French,
+MBR00393,HH0197,Nyarugenge,Kigali,Rural,1,Female,76,Spouse,ENR00393,CBHI-2024,2024-07-29,2025-07-29,Paid,7000,2025-05-06,Mobile Money,,,,,,,English,
+MBR00394,HH0197,Nyarugenge,Kigali,Rural,1,Female,43,Child,ENR00394,CBHI-2025,2025-02-23,2026-02-23,Waived,7000,2025-09-29,Mobile Money,,,,,,,English,Wheelchair Access
+MBR00395,HH0198,Gicumbi,Northern,Urban,7,Female,25,Head,ENR00395,CBHI-2025,2025-07-21,2026-07-21,Waived,3000,2026-02-09,Cash,CLM00008,Health Facility 11,2026-07-03,Approved,77463,Admission;Consultation,Swahili,Large Print
+MBR00396,HH0198,Gicumbi,Northern,Urban,7,Female,78,Spouse,ENR00396,CBHI-2025,2025-07-07,2026-07-07,Pending,,,,,,,,,,Swahili;English,Sign Language
+MBR00397,HH0199,Kicukiro,Kigali,Rural,2,Female,71,Child,ENR00397,CBHI-2025,2025-11-07,2026-11-07,Pending,7000,2026-01-22,Mobile Money,CLM00135,Health Facility 08,2026-06-25,Submitted,56472,Consultation;Admission,English,Large Print
+MBR00398,HH0199,Kicukiro,Kigali,Rural,2,Male,60,Child,ENR00398,CBHI-2024,2024-10-31,2025-10-31,Paid,3000,2025-05-19,Bank,,,,,,,French;English,Sign Language
+MBR00399,HH0200,Musanze,Northern,Rural,7,Male,47,Other,ENR00399,CBHI-2024,2024-04-08,2025-04-08,Paid,3000,2024-10-20,Mobile Money,,,,,,,English,Large Print
+MBR00400,HH0200,Musanze,Northern,Rural,7,Female,61,Child,ENR00400,CBHI-2025,2025-02-06,2026-02-06,Waived,5000,2025-05-07,Bank,,,,,,,Swahili;Kinyarwanda,Wheelchair Access
+MBR00401,HH0201,Musanze,Northern,Rural,7,Male,41,Other,ENR00401,CBHI-2025,2025-07-16,2026-07-16,Pending,,,,,,,,,,Swahili;French,Sign Language
+MBR00402,HH0201,Musanze,Northern,Rural,7,Female,19,Head,ENR00402,CBHI-2024,2024-06-06,2025-06-06,Paid,15000,2024-07-30,Cash,CLM00237,Health Facility 15,2024-08-29,Rejected,129576,Maternal Care;Admission,English;Kinyarwanda,Large Print
+MBR00403,HH0202,Gicumbi,Northern,Rural,2,Male,38,Spouse,ENR00403,CBHI-2025,2025-01-04,2026-01-04,Paid,5000,2025-02-18,Bank,CLM00015,Health Facility 01,2025-09-19,Submitted,23575,Laboratory;Imaging,French;English,Sign Language
+MBR00404,HH0202,Gicumbi,Northern,Rural,2,Male,30,Other,ENR00404,CBHI-2025,2025-03-13,2026-03-13,Paid,7000,2025-08-29,Mobile Money,,,,,,,French,
+MBR00405,HH0203,Bugesera,Eastern,Rural,4,Male,71,Child,ENR00405,CBHI-2024,2024-10-28,2025-10-28,Waived,3000,2025-03-01,Cash,CLM00043,Health Facility 14,2025-05-15,Paid,189523,Admission,Swahili;French,Sign Language
+MBR00406,HH0203,Bugesera,Eastern,Rural,4,Male,83,Other,ENR00406,CBHI-2025,2025-10-02,2026-10-02,Waived,5000,2026-03-06,Bank,CLM00106,Health Facility 01,2025-12-29,Rejected,83687,Maternal Care;Imaging,French;Swahili,
+MBR00407,HH0204,Muhanga,Southern,Urban,7,Female,46,Spouse,ENR00407,CBHI-2025,2025-05-06,2026-05-06,Paid,15000,2025-10-08,Bank,,,,,,,English,Large Print
+MBR00408,HH0204,Muhanga,Southern,Urban,7,Male,24,Head,ENR00408,CBHI-2024,2024-04-09,2025-04-09,Paid,,,,,,,,,,French,Wheelchair Access
+MBR00409,HH0205,Nyagatare,Eastern,Rural,7,Female,7,Head,ENR00409,CBHI-2024,2024-07-30,2025-07-30,Paid,,,,CLM00219,Health Facility 14,2025-01-14,Paid,132240,Imaging;Consultation,English,
+MBR00410,HH0205,Nyagatare,Eastern,Rural,7,Female,81,Spouse,ENR00410,CBHI-2025,2025-10-15,2026-10-15,Pending,15000,2025-12-30,Cash,,,,,,,Swahili,Wheelchair Access
+MBR00411,HH0206,Gicumbi,Northern,Rural,6,Female,2,Spouse,ENR00411,CBHI-2024,2024-03-24,2025-03-24,Pending,15000,2024-08-31,Bank,,,,,,,Swahili,Wheelchair Access
+MBR00412,HH0206,Gicumbi,Northern,Rural,6,Male,8,Other,ENR00412,CBHI-2024,2024-04-28,2025-04-28,Pending,15000,2025-01-13,Mobile Money,CLM00206,Health Facility 05,2024-12-15,Rejected,57448,Admission;Laboratory,Swahili,Sign Language
+MBR00413,HH0207,Huye,Southern,Rural,4,Female,1,Other,ENR00413,CBHI-2025,2025-02-11,2026-02-11,Pending,5000,2025-04-20,Mobile Money,,,,,,,Kinyarwanda;Swahili,Sign Language
+MBR00414,HH0207,Huye,Southern,Rural,4,Female,68,Child,ENR00414,CBHI-2025,2025-05-15,2026-05-15,Waived,3000,2025-05-21,Cash,CLM00231,Health Facility 06,2025-11-09,Paid,216246,Imaging;Medication,Swahili,Sign Language
+MBR00415,HH0208,Kicukiro,Kigali,Rural,2,Female,65,Other,ENR00415,CBHI-2024,2024-09-28,2025-09-28,Paid,,,,,,,,,,English;Swahili,Sign Language
+MBR00416,HH0208,Kicukiro,Kigali,Rural,2,Female,13,Spouse,ENR00416,CBHI-2025,2025-10-19,2026-10-19,Waived,3000,2026-04-06,Mobile Money,CLM00199,Health Facility 13,2026-04-20,Approved,166173,Laboratory,Kinyarwanda,Wheelchair Access
+MBR00417,HH0209,Muhanga,Southern,Rural,3,Female,80,Child,ENR00417,CBHI-2025,2025-01-31,2026-01-31,Paid,7000,2025-11-21,Bank,,,,,,,Kinyarwanda;English,Wheelchair Access
+MBR00418,HH0209,Muhanga,Southern,Rural,3,Male,51,Head,ENR00418,CBHI-2025,2025-01-14,2026-01-14,Pending,3000,2025-03-20,Mobile Money,,,,,,,Swahili,
+MBR00419,HH0210,Gicumbi,Northern,Urban,2,Male,59,Spouse,ENR00419,CBHI-2025,2025-01-13,2026-01-13,Paid,15000,2025-07-08,Mobile Money,CLM00113,Health Facility 02,2025-08-02,Submitted,226585,Maternal Care,Swahili;English,Wheelchair Access
+MBR00420,HH0210,Gicumbi,Northern,Urban,2,Male,11,Head,ENR00420,CBHI-2025,2025-04-01,2026-04-01,Paid,7000,2025-08-13,Mobile Money,,,,,,,French;Kinyarwanda,Sign Language
+MBR00421,HH0211,Nyarugenge,Kigali,Urban,4,Male,49,Other,ENR00421,CBHI-2024,2024-09-26,2025-09-26,Pending,7000,2024-12-28,Cash,,,,,,,Swahili;English,Sign Language
+MBR00422,HH0211,Nyarugenge,Kigali,Urban,4,Female,82,Head,ENR00422,CBHI-2025,2025-04-21,2026-04-21,Pending,3000,2025-04-25,Bank,,,,,,,Swahili,
+MBR00423,HH0212,Bugesera,Eastern,Urban,6,Female,64,Other,ENR00423,CBHI-2024,2024-08-19,2025-08-19,Pending,5000,2024-09-15,Mobile Money,,,,,,,Swahili;French,Wheelchair Access
+MBR00424,HH0212,Bugesera,Eastern,Urban,6,Female,68,Head,ENR00424,CBHI-2025,2025-07-31,2026-07-31,Paid,,,,CLM00004,Health Facility 13,2026-01-11,Rejected,114782,Medication,Kinyarwanda,Large Print
+MBR00425,HH0213,Huye,Southern,Urban,4,Female,73,Other,ENR00425,CBHI-2024,2024-06-03,2025-06-03,Waived,3000,2025-01-11,Bank,,,,,,,Kinyarwanda,
+MBR00426,HH0213,Huye,Southern,Urban,4,Female,10,Child,ENR00426,CBHI-2025,2025-11-14,2026-11-14,Paid,,,,,,,,,,Swahili,Large Print
+MBR00427,HH0214,Rusizi,Western,Rural,5,Female,41,Head,ENR00427,CBHI-2024,2024-03-28,2025-03-28,Waived,5000,2024-08-09,Mobile Money,,,,,,,Kinyarwanda;French,Wheelchair Access
+MBR00428,HH0214,Rusizi,Western,Rural,5,Female,51,Head,ENR00428,CBHI-2024,2024-12-18,2025-12-18,Waived,15000,2025-10-07,Cash,,,,,,,English;Kinyarwanda,
+MBR00429,HH0215,Musanze,Northern,Rural,1,Female,73,Spouse,ENR00429,CBHI-2025,2025-02-27,2026-02-27,Waived,15000,2025-05-01,Mobile Money,,,,,,,Kinyarwanda;Swahili,
+MBR00430,HH0215,Musanze,Northern,Rural,1,Male,50,Spouse,ENR00430,CBHI-2024,2024-08-20,2025-08-20,Waived,,,,,,,,,,French,
+MBR00431,HH0216,Huye,Southern,Rural,4,Male,7,Head,ENR00431,CBHI-2024,2024-03-03,2025-03-03,Pending,5000,2024-12-13,Mobile Money,,,,,,,Swahili;Kinyarwanda,Wheelchair Access
+MBR00432,HH0216,Huye,Southern,Rural,4,Female,10,Child,ENR00432,CBHI-2025,2025-06-19,2026-06-19,Pending,3000,2025-09-01,Mobile Money,,,,,,,French,Wheelchair Access
+MBR00433,HH0217,Rwamagana,Eastern,Urban,7,Male,4,Child,ENR00433,CBHI-2025,2025-07-02,2026-07-02,Waived,,,,CLM00010,Health Facility 15,2026-03-11,Paid,51222,Consultation;Maternal Care,French;English,Sign Language
+MBR00434,HH0217,Rwamagana,Eastern,Urban,7,Male,30,Child,ENR00434,CBHI-2025,2025-05-01,2026-05-01,Waived,3000,2025-09-08,Mobile Money,,,,,,,Swahili,Large Print
+MBR00435,HH0218,Rwamagana,Eastern,Rural,4,Male,24,Other,ENR00435,CBHI-2024,2024-08-29,2025-08-29,Pending,7000,2024-10-05,Bank,,,,,,,Kinyarwanda,Sign Language
+MBR00436,HH0218,Rwamagana,Eastern,Rural,4,Male,32,Head,ENR00436,CBHI-2024,2024-11-02,2025-11-02,Paid,7000,2025-07-25,Cash,,,,,,,French;English,Sign Language
+MBR00437,HH0219,Gasabo,Kigali,Rural,3,Male,20,Other,ENR00437,CBHI-2025,2025-02-08,2026-02-08,Waived,5000,2025-04-19,Mobile Money,CLM00026,Health Facility 08,2025-10-10,Paid,49879,Laboratory;Maternal Care,English;French,
+MBR00438,HH0219,Gasabo,Kigali,Rural,3,Male,41,Child,ENR00438,CBHI-2024,2024-02-05,2025-02-04,Waived,5000,2024-11-23,Cash,,,,,,,Swahili,Large Print
+MBR00439,HH0220,Rusizi,Western,Rural,5,Female,1,Child,ENR00439,CBHI-2025,2025-08-07,2026-08-07,Waived,3000,2026-01-15,Bank,CLM00030,Health Facility 09,2026-04-24,Approved,160079,Consultation;Medication,English;French,
+MBR00440,HH0220,Rusizi,Western,Rural,5,Male,35,Head,ENR00440,CBHI-2025,2025-08-08,2026-08-08,Waived,,,,,,,,,,Swahili,Wheelchair Access
+MBR00441,HH0221,Bugesera,Eastern,Urban,4,Female,24,Other,ENR00441,CBHI-2025,2025-09-27,2026-09-27,Paid,15000,2025-12-25,Cash,CLM00176,Health Facility 09,2026-07-13,Submitted,205268,Medication,Swahili,Sign Language
+MBR00442,HH0221,Bugesera,Eastern,Urban,4,Male,14,Head,ENR00442,CBHI-2024,2024-05-03,2025-05-03,Pending,7000,2024-05-19,Cash,CLM00311,Health Facility 01,2025-04-07,Rejected,89717,Maternal Care,English,Large Print
+MBR00443,HH0222,Huye,Southern,Rural,4,Male,71,Head,ENR00443,CBHI-2024,2024-06-26,2025-06-26,Paid,,,,,,,,,,French;Swahili,Sign Language
+MBR00444,HH0222,Huye,Southern,Rural,4,Male,2,Child,ENR00444,CBHI-2024,2024-08-04,2025-08-04,Paid,,,,CLM00314,Health Facility 07,2024-09-28,Submitted,228437,Medication,English;Kinyarwanda,Large Print
+MBR00445,HH0223,Musanze,Northern,Urban,4,Male,11,Spouse,ENR00445,CBHI-2024,2024-05-09,2025-05-09,Paid,15000,2024-09-26,Cash,,,,,,,Swahili,Large Print
+MBR00446,HH0223,Musanze,Northern,Urban,4,Male,22,Spouse,ENR00446,CBHI-2025,2025-03-09,2026-03-09,Paid,3000,2025-06-01,Mobile Money,,,,,,,Kinyarwanda,Large Print
+MBR00447,HH0224,Rubavu,Western,Rural,6,Male,35,Other,ENR00447,CBHI-2025,2025-11-30,2026-11-30,Pending,5000,2026-02-02,Cash,,,,,,,Kinyarwanda;French,Sign Language
+MBR00448,HH0224,Rubavu,Western,Rural,6,Female,22,Other,ENR00448,CBHI-2024,2024-07-25,2025-07-25,Waived,7000,2024-08-14,Mobile Money,,,,,,,French;Kinyarwanda,Sign Language
+MBR00449,HH0225,Nyarugenge,Kigali,Rural,2,Male,39,Other,ENR00449,CBHI-2024,2024-05-31,2025-05-31,Waived,15000,2025-03-05,Mobile Money,CLM00262,Health Facility 07,2025-03-29,Approved,10435,Laboratory;Maternal Care,French,Sign Language
+MBR00450,HH0225,Nyarugenge,Kigali,Rural,2,Male,33,Spouse,ENR00450,CBHI-2024,2024-09-21,2025-09-21,Pending,7000,2025-03-16,Cash,,,,,,,Swahili,Wheelchair Access
+MBR00451,HH0226,Rwamagana,Eastern,Urban,4,Female,59,Head,ENR00451,CBHI-2024,2024-03-09,2025-03-09,Paid,15000,2024-10-17,Cash,,,,,,,French,Large Print
+MBR00452,HH0226,Rwamagana,Eastern,Urban,4,Male,1,Other,ENR00452,CBHI-2025,2025-02-01,2026-02-01,Waived,5000,2025-10-11,Cash,,,,,,,Kinyarwanda,Large Print
+MBR00453,HH0227,Rwamagana,Eastern,Urban,1,Male,43,Other,ENR00453,CBHI-2025,2025-02-10,2026-02-10,Waived,,,,CLM00060,Health Facility 08,2025-04-05,Submitted,107415,Admission;Laboratory,Swahili,Large Print
+MBR00454,HH0227,Rwamagana,Eastern,Urban,1,Male,84,Spouse,ENR00454,CBHI-2024,2024-11-29,2025-11-29,Pending,15000,2025-05-12,Cash,,,,,,,English,Wheelchair Access
+MBR00455,HH0228,Nyagatare,Eastern,Rural,2,Male,78,Spouse,ENR00455,CBHI-2025,2025-06-16,2026-06-16,Pending,7000,2025-08-23,Mobile Money,,,,,,,English;Kinyarwanda,Large Print
+MBR00456,HH0228,Nyagatare,Eastern,Rural,2,Male,23,Other,ENR00456,CBHI-2024,2024-01-13,2025-01-12,Waived,3000,2024-04-21,Bank,CLM00021,Health Facility 07,2024-04-06,Approved,248240,Laboratory,French;Kinyarwanda,
+MBR00457,HH0229,Musanze,Northern,Urban,1,Male,82,Other,ENR00457,CBHI-2025,2025-09-30,2026-09-30,Waived,3000,2025-10-27,Bank,CLM00188,Health Facility 11,2026-04-02,Paid,30519,Maternal Care,Swahili,Large Print
+MBR00458,HH0229,Musanze,Northern,Urban,1,Male,49,Child,ENR00458,CBHI-2025,2025-06-19,2026-06-19,Pending,7000,2026-03-10,Mobile Money,CLM00045,Health Facility 12,2025-12-16,Submitted,82749,Laboratory;Imaging,Kinyarwanda;English,Large Print
+MBR00459,HH0230,Muhanga,Southern,Rural,3,Male,15,Spouse,ENR00459,CBHI-2024,2024-04-25,2025-04-25,Pending,7000,2024-11-03,Mobile Money,CLM00016,Health Facility 04,2024-12-18,Rejected,114855,Imaging;Consultation,Swahili,
+MBR00460,HH0230,Muhanga,Southern,Rural,3,Female,60,Spouse,ENR00460,CBHI-2024,2024-06-02,2025-06-02,Paid,3000,2024-12-13,Mobile Money,CLM00055,Health Facility 05,2025-02-24,Paid,77651,Medication,Swahili;Kinyarwanda,Sign Language
+MBR00461,HH0231,Huye,Southern,Rural,3,Male,9,Other,ENR00461,CBHI-2025,2025-08-03,2026-08-03,Waived,3000,2026-01-21,Cash,,,,,,,Kinyarwanda;Swahili,Large Print
+MBR00462,HH0231,Huye,Southern,Rural,3,Female,82,Child,ENR00462,CBHI-2025,2025-08-19,2026-08-19,Paid,3000,2025-09-07,Cash,CLM00140,Health Facility 04,2025-12-01,Rejected,12670,Imaging;Laboratory,French,Wheelchair Access
+MBR00463,HH0232,Rubavu,Western,Rural,3,Male,85,Spouse,ENR00463,CBHI-2024,2024-04-18,2025-04-18,Waived,7000,2024-09-26,Mobile Money,,,,,,,Kinyarwanda;Swahili,Wheelchair Access
+MBR00464,HH0232,Rubavu,Western,Rural,3,Male,10,Other,ENR00464,CBHI-2024,2024-04-13,2025-04-13,Pending,5000,2024-12-31,Cash,,,,,,,English,Large Print
+MBR00465,HH0233,Rusizi,Western,Rural,7,Male,69,Other,ENR00465,CBHI-2025,2025-07-02,2026-07-02,Pending,15000,2026-02-01,Mobile Money,,,,,,,English,Sign Language
+MBR00466,HH0233,Rusizi,Western,Rural,7,Male,69,Head,ENR00466,CBHI-2025,2025-02-24,2026-02-24,Pending,7000,2025-04-07,Bank,,,,,,,Kinyarwanda;Swahili,Large Print
+MBR00467,HH0234,Kicukiro,Kigali,Rural,1,Female,85,Child,ENR00467,CBHI-2025,2025-01-27,2026-01-27,Waived,7000,2025-10-18,Bank,CLM00117,Health Facility 06,2025-03-02,Rejected,81457,Admission,English;Kinyarwanda,Large Print
+MBR00468,HH0234,Kicukiro,Kigali,Rural,1,Female,73,Other,ENR00468,CBHI-2025,2025-05-12,2026-05-12,Waived,5000,2025-10-30,Cash,,,,,,,French,Wheelchair Access
+MBR00469,HH0235,Bugesera,Eastern,Urban,3,Male,14,Head,ENR00469,CBHI-2025,2025-09-15,2026-09-15,Pending,5000,2026-06-25,Cash,,,,,,,English;Kinyarwanda,Wheelchair Access
+MBR00470,HH0235,Bugesera,Eastern,Urban,3,Male,29,Spouse,ENR00470,CBHI-2024,2024-02-08,2025-02-07,Paid,3000,2024-05-29,Bank,CLM00244,Health Facility 05,2024-07-21,Submitted,220667,Consultation,Swahili;French,
+MBR00471,HH0236,Huye,Southern,Urban,7,Male,51,Other,ENR00471,CBHI-2024,2024-10-09,2025-10-09,Pending,5000,2025-04-11,Mobile Money,CLM00250,Health Facility 14,2024-12-09,Approved,188102,Maternal Care;Imaging,Swahili;Kinyarwanda,Wheelchair Access
+MBR00472,HH0236,Huye,Southern,Urban,7,Male,4,Other,ENR00472,CBHI-2024,2024-05-27,2025-05-27,Waived,3000,2024-07-10,Cash,CLM00303,Health Facility 02,2024-10-10,Paid,182447,Maternal Care,English,Wheelchair Access
+MBR00473,HH0237,Nyagatare,Eastern,Urban,7,Male,54,Head,ENR00473,CBHI-2025,2025-09-15,2026-09-15,Waived,3000,2025-11-17,Cash,,,,,,,Kinyarwanda;French,Wheelchair Access
+MBR00474,HH0237,Nyagatare,Eastern,Urban,7,Female,45,Child,ENR00474,CBHI-2025,2025-02-15,2026-02-15,Paid,,,,CLM00160,Health Facility 15,2025-05-22,Submitted,100344,Admission,English,
+MBR00475,HH0238,Gasabo,Kigali,Urban,2,Male,27,Other,ENR00475,CBHI-2025,2025-02-09,2026-02-09,Pending,7000,2025-04-25,Cash,,,,,,,Swahili;English,Wheelchair Access
+MBR00476,HH0238,Gasabo,Kigali,Urban,2,Male,13,Other,ENR00476,CBHI-2024,2024-08-31,2025-08-31,Paid,3000,2025-02-12,Bank,,,,,,,Kinyarwanda;French,
+MBR00477,HH0239,Gasabo,Kigali,Urban,2,Male,9,Child,ENR00477,CBHI-2025,2025-05-01,2026-05-01,Pending,5000,2025-11-18,Mobile Money,CLM00281,Health Facility 04,2026-01-07,Rejected,163957,Admission;Laboratory,English;French,Wheelchair Access
+MBR00478,HH0239,Gasabo,Kigali,Urban,2,Female,3,Child,ENR00478,CBHI-2025,2025-01-16,2026-01-16,Paid,7000,2025-09-19,Cash,CLM00048,Health Facility 01,2025-10-16,Rejected,237778,Consultation;Admission,Kinyarwanda;English,Sign Language
+MBR00479,HH0240,Nyarugenge,Kigali,Rural,6,Female,32,Spouse,ENR00479,CBHI-2024,2024-12-11,2025-12-11,Pending,15000,2025-03-01,Mobile Money,,,,,,,French,
+MBR00480,HH0240,Nyarugenge,Kigali,Rural,6,Male,72,Other,ENR00480,CBHI-2024,2024-11-14,2025-11-14,Pending,3000,2025-07-14,Cash,,,,,,,French;English,Large Print
+MBR00481,HH0241,Kicukiro,Kigali,Urban,4,Female,52,Spouse,ENR00481,CBHI-2025,2025-05-18,2026-05-18,Waived,15000,2026-01-19,Mobile Money,CLM00282,Health Facility 11,2026-03-30,Submitted,6405,Admission,English,Wheelchair Access
+MBR00482,HH0241,Kicukiro,Kigali,Urban,4,Male,51,Head,ENR00482,CBHI-2024,2024-04-10,2025-04-10,Paid,,,,,,,,,,English;Swahili,Sign Language
+MBR00483,HH0242,Bugesera,Eastern,Rural,7,Male,76,Other,ENR00483,CBHI-2024,2024-05-17,2025-05-17,Pending,,,,CLM00227,Health Facility 14,2024-08-06,Approved,34342,Laboratory;Admission,English,Wheelchair Access
+MBR00484,HH0242,Bugesera,Eastern,Rural,7,Female,28,Spouse,ENR00484,CBHI-2025,2025-03-29,2026-03-29,Pending,7000,2026-01-07,Cash,,,,,,,English;Swahili,Large Print
+MBR00485,HH0243,Rubavu,Western,Urban,5,Female,74,Head,ENR00485,CBHI-2024,2024-10-02,2025-10-02,Waived,7000,2024-11-30,Bank,,,,,,,French,Large Print
+MBR00486,HH0243,Rubavu,Western,Urban,5,Male,42,Spouse,ENR00486,CBHI-2025,2025-03-02,2026-03-02,Waived,5000,2025-06-24,Bank,CLM00067,Health Facility 09,2026-02-05,Rejected,112922,Maternal Care,English;Swahili,Wheelchair Access
+MBR00487,HH0244,Rwamagana,Eastern,Urban,7,Female,34,Other,ENR00487,CBHI-2025,2025-10-23,2026-10-23,Paid,3000,2025-12-08,Bank,,,,,,,Kinyarwanda,
+MBR00488,HH0244,Rwamagana,Eastern,Urban,7,Male,79,Other,ENR00488,CBHI-2024,2024-07-11,2025-07-11,Pending,,,,,,,,,,English;French,Sign Language
+MBR00489,HH0245,Nyarugenge,Kigali,Rural,1,Male,46,Other,ENR00489,CBHI-2024,2024-08-04,2025-08-04,Pending,,,,,,,,,,French,Large Print
+MBR00490,HH0245,Nyarugenge,Kigali,Rural,1,Male,79,Head,ENR00490,CBHI-2025,2025-05-11,2026-05-11,Waived,3000,2025-12-04,Bank,CLM00107,Health Facility 11,2026-04-11,Paid,37552,Admission,Swahili;English,Wheelchair Access
+MBR00491,HH0246,Rwamagana,Eastern,Urban,3,Male,16,Spouse,ENR00491,CBHI-2025,2025-01-17,2026-01-17,Paid,3000,2025-08-12,Bank,CLM00148,Health Facility 02,2025-04-29,Rejected,104513,Consultation,English,Large Print
+MBR00492,HH0246,Rwamagana,Eastern,Urban,3,Female,24,Child,ENR00492,CBHI-2025,2025-06-11,2026-06-11,Paid,7000,2026-02-08,Mobile Money,,,,,,,Swahili;Kinyarwanda,Wheelchair Access
+MBR00493,HH0247,Rwamagana,Eastern,Rural,4,Male,54,Spouse,ENR00493,CBHI-2024,2024-03-08,2025-03-08,Pending,15000,2024-10-25,Mobile Money,,,,,,,Kinyarwanda;Swahili,
+MBR00494,HH0247,Rwamagana,Eastern,Rural,4,Male,24,Other,ENR00494,CBHI-2025,2025-06-02,2026-06-02,Pending,7000,2025-11-24,Mobile Money,,,,,,,French,
+MBR00495,HH0248,Bugesera,Eastern,Urban,1,Female,63,Child,ENR00495,CBHI-2024,2024-05-18,2025-05-18,Waived,15000,2025-01-17,Cash,,,,,,,Kinyarwanda,Wheelchair Access
+MBR00496,HH0248,Bugesera,Eastern,Urban,1,Female,41,Other,ENR00496,CBHI-2025,2025-08-05,2026-08-05,Paid,7000,2026-04-28,Bank,CLM00239,Health Facility 15,2026-06-21,Submitted,225587,Maternal Care;Imaging,Kinyarwanda,
+MBR00497,HH0249,Rwamagana,Eastern,Urban,1,Male,2,Other,ENR00497,CBHI-2024,2024-06-26,2025-06-26,Paid,3000,2025-03-26,Cash,CLM00029,Health Facility 09,2024-10-31,Submitted,112923,Laboratory,English;Swahili,Large Print
+MBR00498,HH0249,Rwamagana,Eastern,Urban,1,Female,50,Other,ENR00498,CBHI-2024,2024-07-24,2025-07-24,Paid,3000,2025-04-25,Bank,CLM00072,Health Facility 05,2024-08-27,Approved,97568,Laboratory;Medication,French,Large Print
+MBR00499,HH0250,Bugesera,Eastern,Rural,7,Male,54,Other,ENR00499,CBHI-2024,2024-09-12,2025-09-12,Paid,7000,2024-12-24,Bank,CLM00290,Health Facility 14,2025-02-12,Rejected,247807,Maternal Care,Swahili,Large Print
+MBR00500,HH0250,Bugesera,Eastern,Rural,7,Female,11,Head,ENR00500,CBHI-2025,2025-04-12,2026-04-12,Paid,5000,2026-01-31,Mobile Money,CLM00161,Health Facility 04,2025-10-12,Approved,160965,Consultation,French;English,Wheelchair Access
+MBR00001,HH0001,Nyagatare,Eastern,Urban,1,Female,73,Head,ENR00001,CBHI-2024,2024-10-31,2025-10-31,Paid,5000,2025-07-25,Mobile Money,,,,,,,French,Sign Language

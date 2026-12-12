@@ -1,0 +1,16 @@
+provider_id,provider_name,district_id,provider_type
+PRV001,Health Facility 01,D05,Health Centre
+PRV002,Health Facility 02,D05,Health Centre
+PRV003,Health Facility 03,D09,District Hospital
+PRV004,Health Facility 04,D03,District Hospital
+PRV005,Health Facility 05,D10,Clinic
+PRV006,Health Facility 06,D08,Clinic
+PRV007,Health Facility 07,D09,Health Centre
+PRV008,Health Facility 08,D10,Health Centre
+PRV009,Health Facility 09,D05,Clinic
+PRV010,Health Facility 10,D06,Clinic
+PRV011,Health Facility 11,D01,Clinic
+PRV012,Health Facility 12,D08,Clinic
+PRV013,Health Facility 13,D04,District Hospital
+PRV014,Health Facility 14,D02,Clinic
+PRV015,Health Facility 15,D11,Health Centre

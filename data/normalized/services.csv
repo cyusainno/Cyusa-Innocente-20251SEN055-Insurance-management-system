@@ -1,0 +1,7 @@
+service_id,service_name
+SV01,Consultation
+SV02,Laboratory
+SV03,Medication
+SV04,Maternal Care
+SV05,Admission
+SV06,Imaging
