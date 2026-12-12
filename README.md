@@ -10,6 +10,7 @@ This package also contains:
 - `Docs/design/dataset_card.md`: dataset provenance and quality profile.
 - `Docs/design/normalization.md`: UNF → 1NF → 2NF → 3NF → 4NF walkthrough and anomaly explanation.
 - `Docs/design/data_dictionary.md`: columns, keys, constraints, and relationships.
+- `Docs/design/raw_field_mapping.md`: Phase II Task 5 mapping of all 25 raw CSV fields to the 3NF relations and planned Phase IV transformations.
 - `Docs/design/erd.png`: logical ERD.
 
 **Important:** This is synthetic practice data, not real government Mutuelle records. See the dataset cards for contextual sources and access caveats.
