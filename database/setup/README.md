@@ -1,7 +1,5 @@
 # Phase III — Database Setup
-
 ## Task 1: Create the pluggable database
-
 Run `01_create_pdb.sql` from SQL Developer or SQL*Plus while connected to the container database as `SYSDBA`, with the current container set to `CDB$ROOT`.
 
 The assigned identity for this repository is:
