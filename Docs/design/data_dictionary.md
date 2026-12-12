@@ -50,7 +50,7 @@
 - DISTRICTS 1 — many HOUSEHOLDS.
 - DISTRICTS 1 — many PROVIDERS.
 - HOUSEHOLDS 1 — many MEMBERS.
-- MEMBERS 1 — many ENROLLMENTS.
+- MEMBERS 1 — 0..1 ENROLLMENTS (one enrollment per member; `ENROLLMENTS.member_id` must be UNIQUE and NOT NULL).
 - ENROLLMENTS 1 — many CONTRIBUTIONS.
 - ENROLLMENTS 1 — many CLAIMS.
 - PROVIDERS 1 — many CLAIMS.
@@ -58,4 +58,8 @@
 - MEMBERS 1 — many MEMBER_LANGUAGES.
 - MEMBERS 1 — many MEMBER_ACCESSIBILITY_NEEDS.
 
-Optionality: a district may have zero or many households/providers; each household belongs to exactly one district; each member belongs to exactly one household; each enrollment belongs to exactly one member; a claim must reference one enrollment and one provider. A member may have zero or many language/need rows.
+Optionality: a district may have zero or many households/providers; each household belongs to exactly one district; each member belongs to exactly one household; each enrollment belongs to exactly one member, and each member may have at most one enrollment; a claim must reference one enrollment and one provider. A member may have zero or many language/need rows.
+
+
+## Business rule: one enrollment per member
+Each member may have at most one enrollment record. In the physical Oracle implementation, enforce this with a `UNIQUE` constraint on `ENROLLMENTS.member_id` in addition to its required foreign-key constraint to `MEMBERS`. The primary key remains `ENROLLMENTS.enrollment_id`.
