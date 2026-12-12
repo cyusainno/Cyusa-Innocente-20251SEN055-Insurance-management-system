@@ -19,6 +19,6 @@ This package also contains:
 
 ## Phase III — Oracle PDB setup
 
-The initial PDB creation script is in [database/setup/01_create_pdb.sql](database/setup/01_create_pdb.sql). It prompts for the assigned group letter and first name, validates the 30-character PDB-name limit, requires Oracle Managed Files to be configured in CDB$ROOT, creates and opens the PDB, and saves its state.
+The initial PDB creation script is in [database/setup/01_create_pdb.sql](database/setup/01_create_pdb.sql). It uses the assigned identity (Cyusa Innocente, ID `20251SEN055`, Group B) and generates the exact PDB name `b_20251sen055_cyusa_ms_db` (25 characters) when prompted with Group `B` and first name `Cyusa`. It validates the naming rules, requires Oracle Managed Files to be configured in CDB$ROOT, creates and opens the PDB, and saves its state. The admin username is `cyusa_admin`; the EM Express port required by the ID suffix is `5555`.
 
 See [database/setup/README.md](database/setup/README.md) for prerequisites and execution instructions. The script is prepared but must be run in the student's Oracle environment; GitHub cannot create the local Oracle PDB or provide the required execution screenshots.
