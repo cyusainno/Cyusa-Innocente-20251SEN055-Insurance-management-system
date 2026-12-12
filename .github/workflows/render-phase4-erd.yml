@@ -1,0 +1,34 @@
+name: Render Phase IV Physical ERD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/design/erd.dot'
+
+permissions:
+  contents: write
+
+jobs:
+  render-erd:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+      - name: Render physical ERD
+        run: dot -Tpng -Gdpi=180 docs/design/erd.dot -o docs/design/erd.png
+      - name: Commit rendered ERD
+        run: |
+          if git diff --quiet -- docs/design/erd.png; then
+            echo "Physical ERD PNG is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/design/erd.png
+          git commit -m "Render Phase IV physical ERD"
+          git push
