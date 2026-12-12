@@ -22,3 +22,13 @@ This package also contains:
 The Phase III setup scripts are [01_create_pdb.sql](database/setup/01_create_pdb.sql), [02_create_user.sql](database/setup/02_create_user.sql), [03_tablespaces.sql](database/setup/03_tablespaces.sql), [04_archive_log.sql](database/setup/04_archive_log.sql), and [05_verify.sql](database/setup/05_verify.sql). It uses the assigned identity (Cyusa Innocente, ID `20251SEN055`, Group B) and generates the exact PDB name `b_20251sen055_cyusa_ms_db` (25 characters) when prompted with Group `B` and first name `Cyusa`. It validates the naming rules, requires Oracle Managed Files to be configured in CDB$ROOT, creates and opens the PDB, and saves its state. The admin username is `cyusa_admin`; the EM Express port required by the ID suffix is `5555`.
 
 See [database/setup/README.md](database/setup/README.md) for prerequisites and execution instructions. The script is prepared but must be run in the student's Oracle environment; GitHub cannot create the local Oracle PDB or provide the required execution screenshots.
+
+
+## Phase IV — Tables, Data Loading and Validation
+
+Phase IV physical design deliverables:
+- [Physical crow's-foot ERD (PNG)](docs/design/erd.png)
+- [Editable ERD source (Graphviz DOT)](docs/design/erd.dot)
+- [Physical data dictionary and referential-action decisions](docs/design/data_dictionary.md)
+
+Implementation scripts for Phase IV will be maintained in `database/ddl/`, `database/dml/`, `database/tests/`, and `queries/` in accordance with the course brief.
