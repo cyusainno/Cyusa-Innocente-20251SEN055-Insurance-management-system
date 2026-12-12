@@ -1,0 +1,120 @@
+digraph MutuellePhysicalERD {
+  graph [rankdir=LR, splines=polyline, nodesep=0.42, ranksep=1.0, pad=0.30,
+         bgcolor="white", fontname="Arial", fontsize=22, labelloc="t",
+         label="MUTUELLE DE SANTÉ — PHYSICAL ERD (PHASE IV)\nOracle 21c | 11 tables | MS_DATA tables / MS_IDX indexes\nPK primary key | FK foreign key | UQ unique | CK check | NN not null"];
+  node [shape=plain, fontname="Arial", fontsize=9];
+  edge [fontname="Arial", fontsize=8, color="#475569", penwidth=1.2, arrowsize=0.8, dir=both];
+
+  DISTRICTS [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#64748B">
+      <TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>DISTRICTS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> district_id VARCHAR2(3) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">district_name VARCHAR2(40) [UQ, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">province VARCHAR2(20) [CK, NN]</TD></TR>
+    </TABLE>>];
+
+  HOUSEHOLDS [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#64748B">
+      <TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>HOUSEHOLDS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> household_id VARCHAR2(6) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> district_id VARCHAR2(3) [FK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">residence_type VARCHAR2(10) [CK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">household_size NUMBER(2) [CK, NN]</TD></TR>
+    </TABLE>>];
+
+  MEMBERS [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#64748B">
+      <TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>MEMBERS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> member_id VARCHAR2(8) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> household_id VARCHAR2(6) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">sex VARCHAR2(10) [CK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">age_years NUMBER(3) [CK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">relationship_to_head VARCHAR2(20) [CK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">member_status VARCHAR2(10) [DEFAULT Active, CK, NN]</TD></TR>
+    </TABLE>>];
+
+  PROVIDERS [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#64748B">
+      <TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>PROVIDERS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> provider_id VARCHAR2(6) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">provider_name VARCHAR2(60) [UQ, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> district_id VARCHAR2(3) [NULL allowed]</TD></TR>
+      <TR><TD ALIGN="LEFT">provider_type VARCHAR2(30) [DEFAULT Unclassified, CK, NN]</TD></TR>
+    </TABLE>>];
+
+  ENROLLMENTS [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#64748B">
+      <TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>ENROLLMENTS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> enrollment_id VARCHAR2(8) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK, UQ</B> member_id VARCHAR2(8) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">coverage_period VARCHAR2(12) [CK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">start_date DATE [NULL: one source blank]</TD></TR>
+      <TR><TD ALIGN="LEFT">end_date DATE [CK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">payment_status VARCHAR2(10) [CK, NN]</TD></TR>
+    </TABLE>>];
+
+  CONTRIBUTIONS [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#64748B">
+      <TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>CONTRIBUTIONS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> contribution_id VARCHAR2(8) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> enrollment_id VARCHAR2(8) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">payment_date DATE [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">amount_rwf NUMBER(12,2) [CK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">payment_method VARCHAR2(20) [CK, NN]</TD></TR>
+    </TABLE>>];
+
+  CLAIMS [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#64748B">
+      <TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>CLAIMS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> claim_id VARCHAR2(8) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> enrollment_id VARCHAR2(8) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> provider_id VARCHAR2(6) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">claim_date DATE [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">claim_status VARCHAR2(12) [CK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">claimed_amount_rwf NUMBER(12,2) [CK, NN]</TD></TR>
+    </TABLE>>];
+
+  SERVICES [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#64748B">
+      <TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>SERVICES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> service_id VARCHAR2(4) [NN]</TD></TR>
+      <TR><TD ALIGN="LEFT">service_name VARCHAR2(40) [UQ, NN]</TD></TR>
+    </TABLE>>];
+
+  CLAIM_SERVICES [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#64748B">
+      <TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>CLAIM_SERVICES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK, FK</B> claim_id VARCHAR2(8) [NN, CASCADE]</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK, FK</B> service_id VARCHAR2(4) [NN, NO ACTION]</TD></TR>
+      <TR><TD ALIGN="LEFT">quantity NUMBER(4) [CK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#64748B">Composite PK (claim_id, service_id)</FONT></TD></TR>
+    </TABLE>>];
+
+  MEMBER_LANGUAGES [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#64748B">
+      <TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>MEMBER_LANGUAGES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK, FK</B> member_id VARCHAR2(8) [NN, CASCADE]</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> language VARCHAR2(30) [CK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#64748B">Composite PK (member_id, language)</FONT></TD></TR>
+    </TABLE>>];
+
+  MEMBER_ACCESSIBILITY_NEEDS [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#64748B">
+      <TR><TD BGCOLOR="#1E3A5F"><FONT COLOR="white"><B>MEMBER_ACCESSIBILITY_NEEDS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK, FK</B> member_id VARCHAR2(8) [NN, CASCADE]</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> accessibility_need VARCHAR2(40) [CK, NN]</TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#64748B">Composite PK (member_id, accessibility_need)</FONT></TD></TR>
+    </TABLE>>];
+
+  DISTRICTS -> HOUSEHOLDS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="NO ACTION"];
+  HOUSEHOLDS -> MEMBERS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="1..*", label="NO ACTION"];
+  DISTRICTS -> PROVIDERS [dir=both, arrowtail=tee, arrowhead=odottee, taillabel="1", headlabel="0..1", label="ON DELETE SET NULL"];
+  MEMBERS -> ENROLLMENTS [dir=both, arrowtail=tee, arrowhead=odottee, taillabel="1", headlabel="0..1", label="NO ACTION + UNIQUE"];
+  ENROLLMENTS -> CONTRIBUTIONS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="NO ACTION"];
+  ENROLLMENTS -> CLAIMS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="NO ACTION"];
+  PROVIDERS -> CLAIMS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="NO ACTION"];
+  CLAIMS -> CLAIM_SERVICES [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="ON DELETE CASCADE"];
+  SERVICES -> CLAIM_SERVICES [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="NO ACTION"];
+  MEMBERS -> MEMBER_LANGUAGES [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="ON DELETE CASCADE"];
+  MEMBERS -> MEMBER_ACCESSIBILITY_NEEDS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="ON DELETE CASCADE"];
+}
