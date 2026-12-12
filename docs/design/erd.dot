@@ -107,13 +107,13 @@ digraph MutuellePhysicalERD {
     </TABLE>>];
 
   DISTRICTS -> HOUSEHOLDS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="NO ACTION"];
-  HOUSEHOLDS -> MEMBERS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="1..*", label="NO ACTION"];
-  DISTRICTS -> PROVIDERS [dir=both, arrowtail=tee, arrowhead=odottee, taillabel="1", headlabel="0..1", label="ON DELETE SET NULL"];
+  HOUSEHOLDS -> MEMBERS [dir=both, arrowtail=tee, arrowhead=crow, taillabel="1", headlabel="1..*", label="NO ACTION"];
+  DISTRICTS -> PROVIDERS [dir=both, arrowtail=odottee, arrowhead=odotcrow, taillabel="0..1", headlabel="0..*", label="ON DELETE SET NULL"];
   MEMBERS -> ENROLLMENTS [dir=both, arrowtail=tee, arrowhead=odottee, taillabel="1", headlabel="0..1", label="NO ACTION + UNIQUE"];
   ENROLLMENTS -> CONTRIBUTIONS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="NO ACTION"];
   ENROLLMENTS -> CLAIMS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="NO ACTION"];
   PROVIDERS -> CLAIMS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="NO ACTION"];
-  CLAIMS -> CLAIM_SERVICES [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="ON DELETE CASCADE"];
+  CLAIMS -> CLAIM_SERVICES [dir=both, arrowtail=tee, arrowhead=crow, taillabel="1", headlabel="1..*", label="ON DELETE CASCADE"];
   SERVICES -> CLAIM_SERVICES [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="NO ACTION"];
   MEMBERS -> MEMBER_LANGUAGES [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="ON DELETE CASCADE"];
   MEMBERS -> MEMBER_ACCESSIBILITY_NEEDS [dir=both, arrowtail=tee, arrowhead=odotcrow, taillabel="1", headlabel="0..*", label="ON DELETE CASCADE"];
