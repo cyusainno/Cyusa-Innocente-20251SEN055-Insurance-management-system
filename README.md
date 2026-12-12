@@ -15,3 +15,10 @@ This package also contains:
 - `Docs/design/erd.dot`: editable Graphviz source for the logical ERD.
 
 **Important:** This is synthetic practice data, not real government Mutuelle records. See the dataset cards for contextual sources and access caveats.
+
+
+## Phase III — Oracle PDB setup
+
+The initial PDB creation script is in [database/setup/01_create_pdb.sql](database/setup/01_create_pdb.sql). It prompts for the assigned group letter and first name, validates the 30-character PDB-name limit, requires Oracle Managed Files to be configured in CDB$ROOT, creates and opens the PDB, and saves its state.
+
+See [database/setup/README.md](database/setup/README.md) for prerequisites and execution instructions. The script is prepared but must be run in the student's Oracle environment; GitHub cannot create the local Oracle PDB or provide the required execution screenshots.
