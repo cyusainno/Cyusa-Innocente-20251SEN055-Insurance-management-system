@@ -115,3 +115,4 @@ digraph MutuelleERD {
   {rank=same; ENROLLMENTS; CLAIM_SERVICES; MEMBER_LANGUAGES; MEMBER_ACCESSIBILITY_NEEDS;}
   {rank=same; CONTRIBUTIONS;}
 }
+// Source refresh: trigger PNG regeneration from the checked-in ERD definition.
