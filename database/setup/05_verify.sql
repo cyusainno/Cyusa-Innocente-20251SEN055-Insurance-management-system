@@ -1,110 +1,120 @@
 -- ================================================================
 -- Student: Cyusa Innocente
 -- Student ID: 20251SEN055
--- Group: entered at runtime using the exact assigned GroupName
+-- Group: B
 -- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
 -- Course: INSY 8311 - Database Development with PL/SQL
--- Phase III - Task 6: Verification and Phase III Task 5: EM Express
+-- Phase III - Task 5: Configure EM Express HTTPS port
+-- Phase III - Task 6: Verify PDB, user, tablespaces and ARCHIVELOG
 --
--- Run as SYSDBA from CDB$ROOT after Tasks 1, 2 and 3.
--- Student ID 20251SEN055 ends with 55, so the requested 55xx port is 5555.
--- The script configures HTTPS for the PDB, then verifies the PDB,
--- user tablespaces, datafile/tempfile sizes and CDB ARCHIVELOG mode.
+-- Run as SYS AS SYSDBA from CDB$ROOT after Tasks 1-4.
+-- PDB: B_20251SEN055_CYUSA_MS_DB
+-- Admin user: CYUSA_ADMIN
+-- HTTPS port: 5555 (last two student-ID digits are 55).
+-- Oracle Database 21c marks EM Express as deprecated, but retains it
+-- for backward compatibility. If unavailable, use SQL Developer's
+-- DBA panel as expressly permitted by the Phase III assignment.
 -- ================================================================
 
 SET ECHO ON
 SET FEEDBACK ON
 SET SERVEROUTPUT ON
 SET VERIFY OFF
+SET LINESIZE 220
+SET PAGESIZE 100
 WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
 
-ACCEPT group_name CHAR PROMPT 'Enter the same assigned GroupName used in Task 1: '
-ACCEPT first_name CHAR PROMPT 'Enter the same first name used in Task 1: '
+PROMPT ================================================================
+PROMPT IDENTITY AND CONNECTION
+PROMPT ================================================================
+SHOW USER
+SHOW CON_NAME
 
-DECLARE
-    v_group_name VARCHAR2(20) := LOWER(TRIM('&&group_name'));
-    v_first_name VARCHAR2(10) := LOWER(TRIM('&&first_name'));
-    v_pdb_name   VARCHAR2(30);
-BEGIN
-    IF NOT REGEXP_LIKE(v_group_name, '^[a-z][a-z0-9_]*$') THEN
-        RAISE_APPLICATION_ERROR(-20001, 'GroupName must start with a letter and contain only lowercase letters, digits and underscores.');
-    END IF;
-    IF NOT REGEXP_LIKE(v_first_name, '^[a-z][a-z0-9]*$') THEN
-        RAISE_APPLICATION_ERROR(-20002, 'FirstName must start with a letter and contain only letters or digits.');
-    END IF;
-    v_pdb_name := v_group_name || '_20251sen055_' || v_first_name || '_ms_db';
-    IF LENGTH(v_pdb_name) > 30 THEN
-        RAISE_APPLICATION_ERROR(-20003, 'Generated PDB name exceeds 30 characters: ' || v_pdb_name);
-    END IF;
-END;
-/
-COLUMN generated_pdb_name NEW_VALUE pdb_name NOPRINT
-COLUMN generated_admin_user NEW_VALUE admin_user NOPRINT
-SELECT LOWER('&&group_name' || '_20251sen055_' || '&&first_name' || '_ms_db') AS generated_pdb_name,
-       LOWER('&&first_name' || '_admin') AS generated_admin_user
-  FROM dual;
-
-PROMPT Verify that the PDB exists and is open:
+PROMPT Task 6: Verify PDB exists and is open.
 SELECT name, open_mode
   FROM v$pdbs
- WHERE name = UPPER('&&pdb_name');
+ WHERE name = 'B_20251SEN055_CYUSA_MS_DB';
 
-ALTER SESSION SET CONTAINER = &&pdb_name;
+PROMPT Task 5: Switch into the project PDB and configure HTTPS port 5555.
+ALTER SESSION SET CONTAINER = B_20251SEN055_CYUSA_MS_DB;
 
-PROMPT Configure the PDB HTTPS port for Enterprise Manager Express:
 BEGIN
     DBMS_XDB_CONFIG.SETHTTPSPORT(5555);
-    DBMS_OUTPUT.PUT_LINE('HTTPS port configured to 5555.');
+    DBMS_OUTPUT.PUT_LINE('HTTPS port 5555 configured for this PDB.');
 EXCEPTION
     WHEN OTHERS THEN
-        DBMS_OUTPUT.PUT_LINE('Could not configure EM Express HTTPS port on this Oracle installation.');
-        DBMS_OUTPUT.PUT_LINE('Use SQL Developer DBA panel as permitted by the Phase III instructions.');
-        DBMS_OUTPUT.PUT_LINE('Oracle message: ' || SQLERRM);
-        RAISE;
+        DBMS_OUTPUT.PUT_LINE('EM Express HTTPS port could not be configured on this installation.');
+        DBMS_OUTPUT.PUT_LINE('Use the SQL Developer DBA panel as allowed by the assignment.');
+        DBMS_OUTPUT.PUT_LINE('Oracle error: ' || SQLERRM);
 END;
 /
 
-PROMPT Verify Enterprise Manager Express HTTPS port:
-SELECT DBMS_XDB_CONFIG.GETHTTPSPORT() AS https_port
-  FROM dual;
+PROMPT Verify the configured HTTPS port (5555 is expected if EM Express is available).
+DECLARE
+    v_port NUMBER;
+BEGIN
+    v_port := DBMS_XDB_CONFIG.GETHTTPSPORT();
+    DBMS_OUTPUT.PUT_LINE('Current PDB HTTPS port: ' || NVL(TO_CHAR(v_port), '0'));
+    IF v_port = 5555 THEN
+        DBMS_OUTPUT.PUT_LINE('EM Express URL: https://localhost:5555/em');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Port is not 5555. Use SQL Developer DBA panel if EM Express is unavailable.');
+    END IF;
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('HTTPS port lookup failed: ' || SQLERRM);
+        DBMS_OUTPUT.PUT_LINE('Use SQL Developer DBA panel as allowed by the assignment.');
+END;
+/
 
-PROMPT Verify the PDB admin user's default and temporary tablespaces:
+PROMPT ================================================================
+PROMPT TASK 6: VERIFY ADMIN USER, DBA ROLE AND TABLESPACE DEFAULTS
+PROMPT ================================================================
 SELECT username,
        account_status,
        default_tablespace,
        temporary_tablespace
   FROM dba_users
- WHERE username = UPPER('&&admin_user');
+ WHERE username = 'CYUSA_ADMIN';
 
-PROMPT Verify permanent tablespace size, autoextend and maximum size:
-SELECT tablespace_name,
-       file_name,
-       ROUND(bytes / 1024 / 1024, 2) AS allocated_mb,
-       autoextensible,
-       ROUND(maxbytes / 1024 / 1024, 2) AS max_size_mb,
-       ROUND(increment_by *
-             (SELECT TO_NUMBER(value)
-                FROM v$parameter
-               WHERE name = 'db_block_size') / 1024 / 1024, 2) AS next_increment_mb
-  FROM dba_data_files
- WHERE tablespace_name IN ('MS_DATA', 'MS_IDX')
- ORDER BY tablespace_name, file_name;
+SELECT grantee, granted_role, admin_option
+  FROM dba_role_privs
+ WHERE grantee = 'CYUSA_ADMIN'
+   AND granted_role = 'DBA';
 
-PROMPT Verify temporary tablespace size, autoextend and maximum size:
-SELECT tablespace_name,
-       file_name,
-       ROUND(bytes / 1024 / 1024, 2) AS allocated_mb,
-       autoextensible,
-       ROUND(maxbytes / 1024 / 1024, 2) AS max_size_mb,
-       ROUND(increment_by *
-             (SELECT TO_NUMBER(value)
-                FROM v$parameter
-               WHERE name = 'db_block_size') / 1024 / 1024, 2) AS next_increment_mb
-  FROM dba_temp_files
- WHERE tablespace_name = 'MS_TEMP'
- ORDER BY file_name;
+PROMPT Verify unlimited quotas on MS_DATA and MS_IDX (MAX_BYTES = -1 means unlimited).
+SELECT username, tablespace_name, max_bytes
+  FROM dba_ts_quotas
+ WHERE username = 'CYUSA_ADMIN'
+   AND tablespace_name IN ('MS_DATA', 'MS_IDX')
+ ORDER BY tablespace_name;
 
-PROMPT Verify tablespace definitions:
+PROMPT Verify permanent tablespace files, sizes, autoextend and maximum sizes.
+SELECT df.tablespace_name,
+       ROUND(df.bytes / 1024 / 1024, 2) AS size_mb,
+       df.autoextensible,
+       ROUND(df.increment_by * ts.block_size / 1024 / 1024, 2) AS next_mb,
+       ROUND(df.maxbytes / 1024 / 1024, 2) AS max_mb,
+       df.file_name
+  FROM dba_data_files df
+  JOIN dba_tablespaces ts
+    ON ts.tablespace_name = df.tablespace_name
+ WHERE df.tablespace_name IN ('MS_DATA', 'MS_IDX')
+ ORDER BY df.tablespace_name;
+
+PROMPT Verify temporary tablespace file, size, autoextend and maximum size.
+SELECT tf.tablespace_name,
+       ROUND(tf.bytes / 1024 / 1024, 2) AS size_mb,
+       tf.autoextensible,
+       ROUND(tf.increment_by * ts.block_size / 1024 / 1024, 2) AS next_mb,
+       ROUND(tf.maxbytes / 1024 / 1024, 2) AS max_mb,
+       tf.file_name
+  FROM dba_temp_files tf
+  JOIN dba_tablespaces ts
+    ON ts.tablespace_name = tf.tablespace_name
+ WHERE tf.tablespace_name = 'MS_TEMP';
+
+PROMPT Verify tablespace contents and status.
 SELECT tablespace_name, contents, status
   FROM dba_tablespaces
  WHERE tablespace_name IN ('MS_DATA', 'MS_IDX', 'MS_TEMP')
@@ -112,19 +122,28 @@ SELECT tablespace_name, contents, status
 
 ALTER SESSION SET CONTAINER = CDB$ROOT;
 
-PROMPT Verify the CDB archive log mode:
+PROMPT ================================================================
+PROMPT TASK 6: VERIFY CDB ARCHIVELOG MODE AND PDB SAVED STATE
+PROMPT ================================================================
 SELECT name AS database_name, log_mode
   FROM v$database;
 
-PROMPT Verify that the PDB saved state is present:
 SELECT con_name, state
   FROM dba_pdb_saved_states
- WHERE con_name = UPPER('&&pdb_name');
+ WHERE con_name = 'B_20251SEN055_CYUSA_MS_DB';
 
-PROMPT Expected EM Express URL: https://localhost:5555/em
-PROMPT If EM Express is not available in this Oracle version, use the SQL Developer DBA panel and capture the requested evidence.
+PROMPT Verify Fast Recovery Area and archive destination.
+SELECT name,
+       ROUND(space_limit / 1024 / 1024) AS limit_mb,
+       ROUND(space_used / 1024 / 1024) AS used_mb
+  FROM v$recovery_file_dest;
 
-UNDEFINE group_name
-UNDEFINE first_name
-UNDEFINE pdb_name
-UNDEFINE admin_user
+SELECT dest_id, status, destination, error
+  FROM v$archive_dest
+ WHERE dest_id = 1;
+
+PROMPT ================================================================
+PROMPT EXPECTED EM EXPRESS URL (if supported): https://localhost:5555/em
+PROMPT Capture screenshots showing the PDB name, CYUSA_ADMIN and tablespaces.
+PROMPT If EM Express is unavailable, use SQL Developer DBA panel.
+PROMPT ================================================================
