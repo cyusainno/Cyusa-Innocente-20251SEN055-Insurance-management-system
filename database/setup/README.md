@@ -34,6 +34,19 @@ The script creates the PDB `b_20251sen055_cyusa_ms_db` and local administrative 
 
 The Phase III lab brief uses the first name as the lab-only password. The script substitutes that value at runtime; no literal password is committed to this repository. Do not use this weak-password convention in a real system.
 
+
+## Task 2: Grant DBA privileges and connect as the PDB admin
+
+Task 1's `CREATE PLUGGABLE DATABASE ... ADMIN USER` clause creates the local account `cyusa_admin`. Run [02_create_user.sql](02_create_user.sql) as SYSDBA from `CDB$ROOT` after Task 1 succeeds. The script switches into `b_20251sen055_cyusa_ms_db`, grants the `DBA` role to `cyusa_admin`, and queries the data dictionary to verify the account and role.
+
+Then create a separate SQL Developer connection:
+- Username: `cyusa_admin`
+- Password: the lab-only first-name password required by the Phase III brief (enter it in SQL Developer; it is not stored in GitHub).
+- Connection type: Basic; use your local Oracle host and listener port.
+- Service name: `b_20251sen055_cyusa_ms_db`
+
+Connect and capture a screenshot showing the successful connection and PDB name. Do not assume a listener port; use the port configured by your local Oracle installation or lab instructions.
+
 ## Execution boundary
 
 The SQL file is prepared and committed, but it has **not** been executed against your Oracle database from this repository workflow. Run it in your own Oracle environment and keep a screenshot/output showing the generated PDB name and open mode. The next task is to grant the DBA role to `cyusa_admin` inside the new PDB. For Task 5, the required HTTPS port is `5555` (student ID ends in `55`), subject to EM Express availability.
