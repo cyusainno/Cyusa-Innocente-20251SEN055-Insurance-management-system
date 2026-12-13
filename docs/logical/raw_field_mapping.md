@@ -6,7 +6,7 @@ This document maps every column in the original raw CSV to its destination relat
 
 **Raw source:** `data/raw/mutuelle_raw_synthetic.csv`  
 **Raw structure:** 501 rows, 25 columns, CSV text fields.  
-**Target design:** 11 logical relations documented in `Docs/design/data_dictionary.md`.
+**Target design:** 11 logical relations documented in `docs/logical/data_dictionary.md`.
 
 The raw CSV must remain unchanged. The transformations below are a plan for Phase IV staging, cleaning, and loading; they are not instructions to edit the raw file now.
 
