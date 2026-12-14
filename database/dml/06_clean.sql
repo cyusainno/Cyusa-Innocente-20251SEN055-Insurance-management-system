@@ -361,71 +361,71 @@ BEGIN
             'Original SQL*Loader rows in STG_MUTUELLE_RAW; source table preserved.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('EXACT_DUPLICATES_REMOVED', v_duplicates,
+    VALUES ('EXACT_DUPLICATES_REMOVED', v_duplicates,
      'One repeated complete source row removed from cleaned output; raw source unchanged.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('DISTRICT_LABELS_STANDARDIZED', v_district_variants,
+    VALUES ('DISTRICT_LABELS_STANDARDIZED', v_district_variants,
      'GASABO and Gasabo District standardized to Gasabo.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('PROVINCE_VALUES_CORRECTED', v_province_fixes,
+    VALUES ('PROVINCE_VALUES_CORRECTED', v_province_fixes,
      'Gasabo district province corrected to Kigali where source province was inconsistent.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('CONTRIBUTION_TEXT_CORRECTED', v_amount_fixes,
+    VALUES ('CONTRIBUTION_TEXT_CORRECTED', v_amount_fixes,
      'The literal five thousand converted to numeric 5000 RWF.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('OUTER_WHITESPACE_ROWS_TRIMMED', v_whitespace_rows,
+    VALUES ('OUTER_WHITESPACE_ROWS_TRIMMED', v_whitespace_rows,
      'Rows with leading/trailing whitespace across the 25 raw columns; all text fields are trimmed in clean output.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('HOUSEHOLD_SIZE_TO_NUMBER', v_household_sizes,
+    VALUES ('HOUSEHOLD_SIZE_TO_NUMBER', v_household_sizes,
      'Non-null household_size values converted from VARCHAR2 to NUMBER.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('AGE_YEARS_TO_NUMBER', v_ages,
+    VALUES ('AGE_YEARS_TO_NUMBER', v_ages,
      'Non-null age_years values converted from VARCHAR2 to NUMBER.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('CONTRIBUTION_AMOUNT_TO_NUMBER', v_contributions,
+    VALUES ('CONTRIBUTION_AMOUNT_TO_NUMBER', v_contributions,
      'Non-null contribution amounts converted to NUMBER(12,2), including the corrected five thousand value.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('CLAIMED_AMOUNT_TO_NUMBER', v_claim_amounts,
+    VALUES ('CLAIMED_AMOUNT_TO_NUMBER', v_claim_amounts,
      'Non-null claimed_amount_rwf values converted from VARCHAR2 to NUMBER(12,2).');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('START_DATE_TO_DATE', v_start_dates,
+    VALUES ('START_DATE_TO_DATE', v_start_dates,
      'Non-null ISO YYYY-MM-DD start_date values converted to DATE.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('END_DATE_TO_DATE', v_end_dates,
+    VALUES ('END_DATE_TO_DATE', v_end_dates,
      'Non-null ISO YYYY-MM-DD end_date values converted to DATE.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('PAYMENT_DATE_TO_DATE', v_payment_dates,
+    VALUES ('PAYMENT_DATE_TO_DATE', v_payment_dates,
      'Non-null ISO YYYY-MM-DD payment_date values converted to DATE.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('CLAIM_DATE_TO_DATE', v_claim_dates,
+    VALUES ('CLAIM_DATE_TO_DATE', v_claim_dates,
      'Non-null ISO YYYY-MM-DD claim_date values converted to DATE.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('BLANK_START_DATES_PRESERVED', v_blank_start,
+    VALUES ('BLANK_START_DATES_PRESERVED', v_blank_start,
      'Blank source start_date values retained as NULL; no date was invented.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('BLANK_PAYMENT_DATES_PRESERVED', v_blank_payment,
+    VALUES ('BLANK_PAYMENT_DATES_PRESERVED', v_blank_payment,
      'Blank payment_date values retained as NULL; no payment date was invented.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('BLANK_CLAIM_DATES_PRESERVED', v_blank_claim,
+    VALUES ('BLANK_CLAIM_DATES_PRESERVED', v_blank_claim,
      'Blank claim_date values retained as NULL for rows without a claim.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
-    ('CLEAN_ROWS_CREATED', v_clean_rows,
+    VALUES ('CLEAN_ROWS_CREATED', v_clean_rows,
      'Deduplicated cleaned and typed rows ready for normalized loading.');
 
     INSERT INTO data_cleaning_audit (cleaning_step, rows_affected, details)
