@@ -265,6 +265,23 @@ BEGIN
     SELECT COUNT(*) INTO v_raw_rows FROM stg_mutuelle_raw;
     SELECT COUNT(*) INTO v_clean_rows FROM stg_mutuelle_clean;
 
+    IF v_raw_rows <> 501 OR v_clean_rows <> 500 THEN
+        RAISE_APPLICATION_ERROR(-20008,
+            'Cleaning row-count check failed. Raw=' || v_raw_rows ||
+            ', clean=' || v_clean_rows || '. Stop and inspect output.');
+    END IF;
+
+    SELECT COUNT(DISTINCT member_id)
+      INTO v_raw_rows
+      FROM stg_mutuelle_clean;
+
+    IF v_raw_rows <> 500 THEN
+        RAISE_APPLICATION_ERROR(-20009,
+            'Expected 500 distinct member IDs in cleaned data. Actual: ' || v_raw_rows);
+    END IF;
+
+    SELECT COUNT(*) INTO v_raw_rows FROM stg_mutuelle_raw;
+
     SELECT COUNT(*) INTO v_duplicates
     FROM (
         SELECT ROW_NUMBER() OVER (
