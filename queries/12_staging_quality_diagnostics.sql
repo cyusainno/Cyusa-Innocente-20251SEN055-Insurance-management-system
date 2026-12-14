@@ -97,7 +97,7 @@ FROM stg_mutuelle_raw
 WHERE claimed_amount_rwf IS NOT NULL
   AND NOT REGEXP_LIKE(TRIM(claimed_amount_rwf), '^[0-9]+([.][0-9]+)?$')
 GROUP BY claimed_amount_rwf
-ORDER BY source_column, bad_value;
+ORDER BY 1, 2;
 
 PROMPT ================================================================
 PROMPT 7. Invalid date strings (blank dates are reported separately)
@@ -126,7 +126,7 @@ FROM stg_mutuelle_raw
 WHERE claim_date IS NOT NULL
   AND VALIDATE_CONVERSION(TRIM(claim_date) AS DATE, 'YYYY-MM-DD') = 0
 GROUP BY claim_date
-ORDER BY source_column, bad_value;
+ORDER BY 1, 2;
 
 PROMPT ================================================================
 PROMPT 8. Blank date counts
