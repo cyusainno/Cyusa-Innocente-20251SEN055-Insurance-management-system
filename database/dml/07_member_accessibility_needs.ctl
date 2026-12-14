@@ -9,7 +9,7 @@ OPTIONS (SKIP=1)
 LOAD DATA
 CHARACTERSET AL32UTF8
 INFILE 'data/normalized/member_accessibility_needs.csv'
-APPEND
+REPLACE
 INTO TABLE imp_member_accessibility_needs
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' TRAILING NULLCOLS
 (
