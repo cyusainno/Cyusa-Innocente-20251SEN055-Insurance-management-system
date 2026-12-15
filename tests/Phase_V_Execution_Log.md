@@ -20,6 +20,7 @@ This log records only execution results supplied and confirmed during the local 
 | 5 | `plsql/functions/01_fn_member_contribution_total.sql` | `Function created.`; `SHOW ERRORS FUNCTION fn_member_contribution_total;` returned `No errors.` (The check was run twice.) | Confirmed |
 | 6 | `plsql/functions/02_fn_member_claim_count.sql` | `Function created.`; `SHOW ERRORS FUNCTION fn_member_claim_count;` returned `No errors.` (The check was run twice.) | Confirmed |
 | 7 | `plsql/functions/03_fn_claim_service_quantity_total.sql` | `SHOW ERRORS FUNCTION fn_claim_service_quantity_total;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
+| 8 | `plsql/functions/04_fn_provider_claim_total.sql` | `SHOW ERRORS FUNCTION fn_provider_claim_total;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
 
 ## Exact sequence values captured
 
@@ -35,7 +36,6 @@ Oracle reports `LAST_NUMBER` as the next sequence value for these NOCACHE sequen
 Continue appending results here after each local run. Record the command, relevant SQL*Plus output, expected result, actual result, and whether a screenshot has been captured. Do not mark a procedure, function, package, analytics query or test as passed until its actual Oracle output is reviewed.
 
 Pending next:
-- `plsql/functions/04_fn_provider_claim_total.sql`
 - Five procedures
 - Four window-function analytics scripts
 - Functional, invalid-input, rollback, bulk-processing and compilation tests
