@@ -487,4 +487,3 @@ SELECT COUNT(*) AS clean_rows,
        COUNT(DISTINCT member_id) AS distinct_members
 FROM stg_mutuelle_clean;
 
-PROMPT Phase IV Task 8 cleaning complete. Raw staging data remains unchanged.
