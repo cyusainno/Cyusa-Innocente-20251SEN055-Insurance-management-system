@@ -22,6 +22,7 @@ This log records only execution results supplied and confirmed during the local 
 | 7 | `plsql/functions/03_fn_claim_service_quantity_total.sql` | `SHOW ERRORS FUNCTION fn_claim_service_quantity_total;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
 | 8 | `plsql/functions/04_fn_provider_claim_total.sql` | `SHOW ERRORS FUNCTION fn_provider_claim_total;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
 | 9 | `plsql/procedures/01_pr_record_contribution.sql` | `SHOW ERRORS PROCEDURE pr_record_contribution;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
+| 10 | `plsql/procedures/02_pr_submit_claim.sql` | `SHOW ERRORS PROCEDURE pr_submit_claim;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
 
 ## Exact sequence values captured
 
