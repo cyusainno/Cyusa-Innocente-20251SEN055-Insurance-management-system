@@ -1,13 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 8: Cleaning audit and quality verification
--- Run after database/dml/06_clean.sql in the project PDB.
--- ================================================================
-
 SET LINESIZE 220
 SET PAGESIZE 100
 

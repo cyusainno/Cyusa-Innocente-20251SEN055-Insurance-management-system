@@ -1,17 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 9: Insert normalized import staging data into final tables
---
--- Run ONCE as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB.
--- First create IMP_* tables, then load all 11 normalized CSVs using
--- database/dml/07_*.ctl files, then execute this script.
--- Final tables are populated parent first, child second.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET VERIFY OFF
@@ -337,4 +323,3 @@ UNION ALL SELECT 'CLAIM_SERVICES', COUNT(*) FROM claim_services
 UNION ALL SELECT 'MEMBER_LANGUAGES', COUNT(*) FROM member_languages
 UNION ALL SELECT 'MEMBER_ACCESSIBILITY_NEEDS', COUNT(*) FROM member_accessibility_needs
 ORDER BY 1;
-

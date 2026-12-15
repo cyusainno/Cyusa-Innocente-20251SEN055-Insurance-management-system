@@ -1,15 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 3: Add named and enabled constraints
---
--- Run as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB after 01_create_tables.sql.
--- All constraints are explicitly named and should finish ENABLED / VALIDATED.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET VERIFY OFF
@@ -143,4 +131,3 @@ SELECT table_name, constraint_name, constraint_type, status, validated
    'MEMBER_LANGUAGES', 'MEMBER_ACCESSIBILITY_NEEDS'
  )
  ORDER BY table_name, constraint_type, constraint_name;
-

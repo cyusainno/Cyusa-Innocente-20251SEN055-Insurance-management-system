@@ -1,12 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente | Student ID: 20251SEN055 | Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 10: Additional validation queries
--- Run as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB after final loading.
--- READ-ONLY: all statements are SELECT queries.
--- ================================================================
-
 SET LINESIZE 220
 SET PAGESIZE 100
 

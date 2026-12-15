@@ -1,23 +1,8 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase III - Task 2: Configure the PDB administrative user
---
--- Run as SYSDBA from CDB$ROOT after Task 1 has created the PDB.
--- Task 1 creates <first_name>_admin as the PDB ADMIN USER.
--- This task grants the required DBA role inside that PDB and verifies it.
--- Filename follows the instructor's exact required name: 02_create_user.sql
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET SERVEROUTPUT ON
 SET VERIFY OFF
 WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
-
 
 DECLARE
     v_group_name VARCHAR2(20) := 'b';

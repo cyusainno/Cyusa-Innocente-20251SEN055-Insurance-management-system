@@ -1,17 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 7: Create raw staging table
---
--- Run as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB.
--- All 25 CSV fields are VARCHAR2 so the raw load does not convert
--- dates or numbers and can retain source values for later cleaning.
--- Load the CSV with SQL*Loader using database/dml/05_staging_load.ctl.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET VERIFY OFF
@@ -82,4 +68,3 @@ SELECT column_name, data_type, data_length
 FROM user_tab_columns
 WHERE table_name = 'STG_MUTUELLE_RAW'
 ORDER BY column_id;
-

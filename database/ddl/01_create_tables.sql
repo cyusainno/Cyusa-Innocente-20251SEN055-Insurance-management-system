@@ -1,19 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 3: Create physical project tables
---
--- Run as CYUSA_ADMIN while connected to:
--- B_20251SEN055_CYUSA_MS_DB
---
--- Tables are allocated in MS_DATA. Named NOT NULL constraints are
--- declared here; PK, UQ, CK and FK constraints are added in 02_constraints.sql.
--- Passwords are intentionally not stored in this script.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET VERIFY OFF
@@ -115,4 +99,3 @@ CREATE TABLE member_accessibility_needs (
     member_id          VARCHAR2(8)  CONSTRAINT nn_member_accessibility_member_id NOT NULL,
     accessibility_need VARCHAR2(40) CONSTRAINT nn_member_accessibility_need NOT NULL
 ) TABLESPACE ms_data;
-

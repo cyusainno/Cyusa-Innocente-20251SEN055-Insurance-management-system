@@ -1,25 +1,8 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase III - Task 3: Create and configure project tablespaces
---
--- Run as SYSDBA from CDB$ROOT after Tasks 1 and 2.
--- The project short code is "ms" (Mutuelle System).
--- Required: ms_data 100M / next 10M / max 1G;
---           ms_idx 50M / next 10M / max 500M;
---           ms_temp 50M / next 10M / max 500M.
--- Uses Oracle Managed Files; DB_CREATE_FILE_DEST must be configured.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET SERVEROUTPUT ON
 SET VERIFY OFF
 WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
-
 
 DECLARE
     v_group_name VARCHAR2(20) := 'b';
@@ -130,4 +113,3 @@ SELECT tablespace_name, contents, status
   FROM dba_tablespaces
  WHERE tablespace_name IN ('MS_DATA', 'MS_IDX', 'MS_TEMP')
  ORDER BY tablespace_name;
-

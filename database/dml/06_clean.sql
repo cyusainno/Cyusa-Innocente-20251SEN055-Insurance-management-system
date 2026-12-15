@@ -1,27 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 8: Clean source staging data and record audit counts
---
--- Run ONCE as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB.
--- Source STG_MUTUELLE_RAW is preserved and is never updated/deleted.
--- Creates:
---   STG_MUTUELLE_CLEAN  - deduplicated, standardized, typed data
---   DATA_CLEANING_AUDIT - row-count audit for every cleaning action
---
--- Source findings verified from the committed 501-row CSV:
---   1 exact duplicate (MBR00001 appears twice)
---   2 district spelling variants (GASABO; Gasabo District)
---   1 mismatched Gasabo province value (Western -> Kigali)
---   1 contribution literal ("five thousand" -> 5000)
---   0 outer-whitespace rows
---   0 other invalid numeric/date values
---   1 blank start_date; optional payment_date and claim_date blanks retained
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET VERIFY OFF
@@ -486,4 +462,3 @@ PROMPT ================================================================
 SELECT COUNT(*) AS clean_rows,
        COUNT(DISTINCT member_id) AS distinct_members
 FROM stg_mutuelle_clean;
-

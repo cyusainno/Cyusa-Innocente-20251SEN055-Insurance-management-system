@@ -1,16 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 8: Source staging data-quality diagnostics
---
--- Run as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB after Task 7.
--- This script is READ-ONLY. It does not update or delete raw rows.
--- Use the results to establish exact cleaning and audit counts.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET VERIFY OFF
@@ -177,4 +164,3 @@ PROMPT ================================================================
 
 SELECT COUNT(*) AS raw_rows_preserved
 FROM stg_mutuelle_raw;
-

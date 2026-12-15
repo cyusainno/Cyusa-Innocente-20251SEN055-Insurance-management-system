@@ -1,12 +1,3 @@
--- ================================================================
--- SQL*Loader control file - Phase IV Task 7
--- Student: Cyusa Innocente | ID: 20251SEN055 | Group: B
--- Project: Rwanda Mutuelle de Sante / CBHI Management System
---
--- Run SQL*Loader from the repository root so the relative INFILE
--- path below resolves to the project's raw CSV.
--- ================================================================
-
 OPTIONS (SKIP=1)
 LOAD DATA
 CHARACTERSET AL32UTF8

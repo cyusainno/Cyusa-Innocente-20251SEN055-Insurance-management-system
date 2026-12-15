@@ -1,19 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 6: Create and query database views
---
--- Run as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB
--- after 01_create_tables.sql and 02_constraints.sql.
---
--- View 1: multi-table member coverage report.
--- View 2: grouped claim summary by provider and claim status.
--- View 3: active-member view protected WITH READ ONLY.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET VERIFY OFF
@@ -150,4 +134,3 @@ WHERE object_type = 'VIEW'
     'VW_ACTIVE_MEMBERS_READONLY'
   )
 ORDER BY object_name;
-

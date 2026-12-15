@@ -1,15 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 6: View query evidence
---
--- Run as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB
--- after database/ddl/04_views.sql.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET LINESIZE 220

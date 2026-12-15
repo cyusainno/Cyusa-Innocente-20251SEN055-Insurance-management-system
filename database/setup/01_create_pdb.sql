@@ -1,20 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: entered at runtime using the exact assigned GroupName
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase III - Task 1: Create the Oracle Pluggable Database (PDB)
---
--- Run while connected AS SYSDBA to CDB$ROOT.
--- Required name pattern: <GroupName>_20251sen055_<FirstName>_ms_db
--- Name rules: lowercase letters, digits and underscores only;
--- first character must be a letter; total name must not exceed 30
--- characters. "ms" is the shortened project code for Mutuelle System.
--- Oracle Managed Files (DB_CREATE_FILE_DEST) must be configured.
--- No database password is stored in this repository.
--- ================================================================
-
 SET ECHO OFF
 SET FEEDBACK ON
 SET SERVEROUTPUT ON

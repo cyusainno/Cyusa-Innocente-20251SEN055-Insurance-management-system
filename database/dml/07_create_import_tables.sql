@@ -1,17 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 9: Create all-text import staging tables
---
--- Run ONCE as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB.
--- These IMP_* tables temporarily receive the 11 prepared normalized CSVs.
--- All incoming CSV columns are VARCHAR2. Typed conversion happens later
--- in 07_load_tables.sql when rows are inserted into final project tables.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET VERIFY OFF

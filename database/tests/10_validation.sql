@@ -1,18 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 10: Final validation and testing
---
--- Run as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB
--- after Tasks 7, 8 and 9 have completed.
---
--- READ-ONLY: this script does not insert, update, delete, truncate,
--- enable or disable any project data or constraints.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET VERIFY OFF
@@ -435,4 +420,3 @@ SELECT
           'VW_ACTIVE_MEMBERS_READONLY'
         )) AS valid_project_views
 FROM dual;
-

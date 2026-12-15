@@ -1,21 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase III - Task 5: Configure EM Express HTTPS port
--- Phase III - Task 6: Verify PDB, user, tablespaces and ARCHIVELOG
---
--- Run as SYS AS SYSDBA from CDB$ROOT after Tasks 1-4.
--- PDB: B_20251SEN055_CYUSA_MS_DB
--- Admin user: CYUSA_ADMIN
--- HTTPS port: 5555 (last two student-ID digits are 55).
--- Oracle Database 21c marks EM Express as deprecated, but retains it
--- for backward compatibility. If unavailable, use SQL Developer's
--- DBA panel as expressly permitted by the Phase III assignment.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET SERVEROUTPUT ON

@@ -1,26 +1,3 @@
--- ================================================================
--- Student: Cyusa Innocente
--- Student ID: 20251SEN055
--- Group: B
--- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
--- Course: INSY 8311 - Database Development with PL/SQL
--- Phase IV - Task 5: Indexes
---
--- Run once as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB,
--- after 01_create_tables.sql and 02_constraints.sql.
---
--- Constraint indexes for PK/UQ are rebuilt into MS_IDX.
--- Remaining FK columns receive dedicated indexes in MS_IDX.
--- Existing PK/UQ indexes already cover these FK columns by their
--- leading columns:
---   ENROLLMENTS(MEMBER_ID)              UQ_ENROLLMENTS_MEMBER
---   CLAIM_SERVICES(CLAIM_ID, SERVICE_ID) PK_CLAIM_SERVICES
---   MEMBER_LANGUAGES(MEMBER_ID, LANGUAGE) PK_MEMBER_LANGUAGES
---   MEMBER_ACCESSIBILITY_NEEDS(MEMBER_ID, ACCESSIBILITY_NEED)
---                                          PK_MEMBER_ACCESSIBILITY
--- Passwords and connection secrets are not stored here.
--- ================================================================
-
 SET ECHO ON
 SET FEEDBACK ON
 SET VERIFY OFF
@@ -97,8 +74,6 @@ CREATE INDEX idx_cont_enroll_id
     ON contributions (enrollment_id)
     TABLESPACE ms_idx;
 
--- Composite index: supports enrollment joins and claim-date filtering.
--- It also indexes the FK column ENROLLMENT_ID as its leading column.
 CREATE INDEX idx_claim_enroll_date
     ON claims (enrollment_id, claim_date)
     TABLESPACE ms_idx;
@@ -143,4 +118,3 @@ SELECT index_name,
        status
   FROM user_indexes
  ORDER BY tablespace_name, table_name, index_name;
-
