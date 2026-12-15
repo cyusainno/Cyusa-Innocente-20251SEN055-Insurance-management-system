@@ -338,4 +338,3 @@ UNION ALL SELECT 'MEMBER_LANGUAGES', COUNT(*) FROM member_languages
 UNION ALL SELECT 'MEMBER_ACCESSIBILITY_NEEDS', COUNT(*) FROM member_accessibility_needs
 ORDER BY 1;
 
-PROMPT Task 9 normalized table loading complete.
