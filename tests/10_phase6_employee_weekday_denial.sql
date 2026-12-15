@@ -13,6 +13,13 @@ SELECT USER AS connected_user,
 FROM dual;
 
 BEGIN
+    IF TRUNC(SYSDATE) - TRUNC(SYSDATE, 'IW') > 4 THEN
+        RAISE_APPLICATION_ERROR(
+            -20672,
+            'Run this test on a weekday (Monday-Friday); the database date is currently a weekend.'
+        );
+    END IF;
+
     DBMS_SESSION.SET_IDENTIFIER('PHASE6_EMPLOYEE_WEEKDAY_TEST');
 
     BEGIN
@@ -35,13 +42,4 @@ BEGIN
 END;
 /
 
-SELECT audit_id,
-       attempted_at,
-       db_user,
-       table_name,
-       operation,
-       result,
-       reason
-FROM CYUSA_ADMIN.phase6_audit_log
-WHERE client_identifier = 'PHASE6_EMPLOYEE_WEEKDAY_TEST'
-ORDER BY audit_id;
+PROMPT Connect as CYUSA_ADMIN or an auditor and run the targeted audit query in queries/phase6_audit_log_queries.sql.
