@@ -29,6 +29,7 @@ This log records only execution results supplied and confirmed during the local 
 | 14 | `plsql/analytics/01_district_active_member_ranking.sql` | Executed successfully; Oracle returned 12 district rows. Kicukiro led with 26 active members (rank 1); Bugesera and Nyagatare tied with 23 (rank 2); remaining districts ranked through 9. | Executed; result reviewed |
 | 15 | `plsql/analytics/02_monthly_contribution_comparison.sql` | Executed successfully; SQL*Plus reported `91 rows selected.` Detailed result rows were not included in the message, so trend interpretation remains pending. | Executed; row count confirmed |
 | 16 | `plsql/analytics/03_running_contribution_total.sql` | Executed successfully; SQL*Plus reported `800 rows selected.` Detailed result rows were not included in the message, so running-total interpretation remains pending. | Executed; row count confirmed |
+| 17 | `plsql/analytics/04_provider_claim_ranking.sql` | Executed successfully; SQL*Plus reported `320 rows selected.` Detailed result rows were not included in the message, so provider ranking and next-claim interpretation remain pending. | Executed; row count confirmed |
 
 ## Analytics 1 — District active-member ranking
 
@@ -62,6 +63,20 @@ The tied values in this output share ranks (Bugesera/Nyagatare; Huye/Rubavu; Muh
 **Script:** `plsql/analytics/03_running_contribution_total.sql`  
 **Observed:** SQL*Plus reported `800 rows selected.` Individual rows have not yet been reviewed, so the numerical running-total interpretation is not recorded.
 
+## Analytics 4 — Provider claim ranking
+
+**Script:** `plsql/analytics/04_provider_claim_ranking.sql`  
+**Observed:** SQL*Plus reported `320 rows selected.` Individual output rows have not yet been reviewed, so no provider-rank or next-claim-date interpretation is recorded.
+
+## Analytics execution summary
+
+| Analytics script | Rows selected |
+|---|---:|
+| District active-member ranking | 12 |
+| Monthly contribution comparison | 91 |
+| Running contribution total | 800 |
+| Provider claim ranking | 320 |
+
 ## Exact sequence values captured
 
 | Sequence | Increment | LAST_NUMBER reported by Oracle | Next generated identifier |
@@ -76,7 +91,7 @@ Oracle reports `LAST_NUMBER` as the next sequence value for these NOCACHE sequen
 Continue appending results here after each local run. Record the command, relevant SQL*Plus output, expected result, actual result, and whether a screenshot has been captured. Do not mark a procedure, function, package, analytics query or test as passed until its actual Oracle output is reviewed.
 
 Pending next:
-- Review detailed output for Analytics 2 (`LAG` comparisons) and Analytics 3 (running totals)
-- Analytics script 4
+- Review detailed output for Analytics 2 (`LAG` comparisons), Analytics 3 (running totals) and Analytics 4 (provider ranking/`LEAD`)
+- Functional, invalid-input, rollback, bulk-processing and final compilation tests
 - Functional, invalid-input, rollback, bulk-processing and final compilation tests
 - Screenshots showing `B_20251SEN055_CYUSA_MS_DB`
