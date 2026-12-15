@@ -144,4 +144,3 @@ SELECT table_name, constraint_name, constraint_type, status, validated
  )
  ORDER BY table_name, constraint_type, constraint_name;
 
-PROMPT Phase IV PK, UQ, CK and FK constraints created.
