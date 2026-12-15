@@ -32,6 +32,7 @@ This log records only execution results supplied and confirmed during the local 
 | 17 | `plsql/analytics/04_provider_claim_ranking.sql` | Executed successfully; SQL*Plus reported `320 rows selected.` Detailed result rows were not included in the message, so provider ranking and next-claim interpretation remain pending. | Executed; row count confirmed |
 | 18 | `tests/01_test_phase5_functions.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.` The script includes coverage checks, independent SQL-versus-function comparisons for all four functions, and invalid enrollment/date-range checks. Individual SELECT result sets were not included in the shared output, so expected-versus-actual numeric comparisons still need review. | Script completed; detailed assertions pending review |
 | 19 | `tests/02_test_phase5_workflows.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.` and later displayed `Successful-workflow test data rolled back by the calling session.` The block raises an error if the contribution insert, claim/service insertion, Submitted-to-Approved review, Approved-to-Paid transition, or bulk expiry assertion fails. Successful block completion confirms those assertions completed; the caller then rolled back to the test savepoint. | Passed; test data rolled back |
+| 20 | `tests/03_test_phase5_invalid_and_rollback.sql` | SQL*Plus confirmed `ROLLBACK TO sp_phase5_invalid_test;` with `Rollback complete.` and displayed `Invalid-input and rollback tests left no persistent test data.` The five `PASS:` assertions and the PL/SQL block completion output were not included in the shared transcript, so invalid-input assertions remain unverified. | Savepoint rollback confirmed; assertions pending |
 
 ## Analytics 1 — District active-member ranking
 
@@ -95,6 +96,13 @@ Workflow assertions confirmed by successful completion:
 - Claim reviewed from Submitted to Approved.
 - Payment confirmed from Approved to Paid.
 - Bulk procedure updated one or more expired members.
+
+## Invalid-input and rollback test script 3
+
+**Script:** `tests/03_test_phase5_invalid_and_rollback.sql`  
+**Observed:** SQL*Plus reported `Rollback complete.` for `ROLLBACK TO sp_phase5_invalid_test;` and displayed `Invalid-input and rollback tests left no persistent test data.` This confirms that the script's test savepoint rollback command executed. The five expected `PASS:` messages and the preceding PL/SQL block completion/error output were not included in the supplied output; therefore the individual negative-input assertions and atomic rollback count comparison remain pending confirmation.
+
+Expected assertions include rejecting a zero contribution, rejecting invalid claim-state transitions, rejecting claims for a pending enrollment, rejecting a duplicate claim-service line, and proving that failed claim submission leaves `CLAIMS` and `CLAIM_SERVICES` row counts unchanged.
 
 ## Exact sequence values captured
 
