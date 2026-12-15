@@ -1,0 +1,35 @@
+# Phase VI — Triggers, Security and Auditing
+
+**Student:** Cyusa Innocente  
+**Student ID:** 20251SEN055  
+**Group:** B  
+**Project:** Rwanda Mutuelle de Santé / Community-Based Health Insurance Management System  
+**PDB:** `B_20251SEN055_CYUSA_MS_DB`  
+**Schema:** `CYUSA_ADMIN`
+
+## Execution order
+
+Run these scripts as `CYUSA_ADMIN` while connected to the assigned PDB:
+
+1. `01_create_holidays_and_audit_tables.sql`
+2. `02_pkg_phase6_audit.pks.sql`
+3. `03_pkg_phase6_audit.pkb.sql`
+4. `04_pkg_phase6_policy.pks.sql`
+5. `05_pkg_phase6_policy.pkb.sql`
+6. `06_create_phase6_context.sql`
+7. `07_create_simple_guard_triggers.sql`
+8. `08_create_claims_compound_trigger.sql`
+
+The Phase IV tables are not recreated or modified. The triggers protect the 11 existing operational tables. `HOLIDAYS` is maintained by an authorized calendar administrator, while `PHASE6_AUDIT_LOG` is written only through the autonomous audit package.
+
+## Rule implementation
+
+A DML action is denied when its effective action date is Monday through Friday, or when that date is marked as a public holiday in `HOLIDAYS`. Weekend dates that are not public holidays are allowed. The weekday calculation uses ISO week boundaries rather than language-dependent weekday abbreviations.
+
+The policy package defaults to the database session date. It also provides a session-only test-date override so weekday, weekend and holiday trigger behaviour can be tested without changing the computer clock. Do not grant execution of the policy package to employee roles; the override is for the schema owner/test operator only.
+
+Audit rows are written in autonomous transactions. Therefore, a denied DML statement can be rolled back while its DENIED audit record remains committed. An ALLOWED record means the date policy permitted the attempt; it does not claim that the caller's later transaction was committed.
+
+## Upcoming-month holiday window
+
+The upcoming month begins at `ADD_MONTHS(TRUNC(SYSDATE,'MM'),1)` and ends before `ADD_MONTHS(TRUNC(SYSDATE,'MM'),2)`. This half-open date range correctly handles December-to-January and leap-year transitions. See `queries/phase6_audit_log_queries.sql` for the upcoming holiday calendar query.
