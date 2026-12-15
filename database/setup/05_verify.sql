@@ -139,6 +139,3 @@ SELECT name,
 SELECT dest_id, status, destination, error
   FROM v$archive_dest
  WHERE dest_id = 1;
-
-PROMPT ================================================================
-PROMPT ================================================================
