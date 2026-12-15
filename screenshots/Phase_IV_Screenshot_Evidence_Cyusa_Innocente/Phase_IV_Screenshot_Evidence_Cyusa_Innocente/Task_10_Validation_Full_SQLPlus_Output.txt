@@ -1,0 +1,1365 @@
+CON_NAME
+------------------------------
+B_20251SEN055_CYUSA_MS_DB
+SQL> @C:\Users\CYUSA\Pictures\Cyusa-Innocente-20251SEN055-Insurance-management-system\database\ddl\04_views.sql
+SQL> SET FEEDBACK ON
+SQL> SET VERIFY OFF
+SQL> SET LINESIZE 220
+SQL> SET PAGESIZE 100
+SQL> WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
+SQL>
+SQL> DECLARE
+  2      v_con_name VARCHAR2(128) := SYS_CONTEXT('USERENV', 'CON_NAME');
+  3      v_user     VARCHAR2(128) := SYS_CONTEXT('USERENV', 'SESSION_USER');
+  4  BEGIN
+  5      IF v_con_name <> 'B_20251SEN055_CYUSA_MS_DB' THEN
+  6          RAISE_APPLICATION_ERROR(-20001,
+  7              'Connect to B_20251SEN055_CYUSA_MS_DB before running this script.');
+  8      END IF;
+  9
+ 10      IF v_user <> 'CYUSA_ADMIN' THEN
+ 11          RAISE_APPLICATION_ERROR(-20002,
+ 12              'Run this script as CYUSA_ADMIN.');
+ 13      END IF;
+ 14  END;
+ 15  /
+
+PL/SQL procedure successfully completed.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 6A: Reporting view joining MEMBERS, HOUSEHOLDS,
+TASK 6A: Reporting view joining MEMBERS, HOUSEHOLDS,
+SQL> PROMPT DISTRICTS and ENROLLMENTS
+DISTRICTS and ENROLLMENTS
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> CREATE OR REPLACE VIEW vw_member_coverage_report AS
+  2  SELECT
+  3      m.member_id,
+  4      m.sex,
+  5      m.age_years,
+  6      m.relationship_to_head,
+  7      m.member_status,
+  8      h.household_id,
+  9      h.residence_type,
+ 10      h.household_size,
+ 11      d.district_id,
+ 12      d.district_name,
+ 13      d.province,
+ 14      e.enrollment_id,
+ 15      e.coverage_period,
+ 16      e.start_date,
+ 17      e.end_date,
+ 18      e.payment_status
+ 19  FROM members m
+ 20  JOIN households h
+ 21    ON h.household_id = m.household_id
+ 22  JOIN districts d
+ 23    ON d.district_id = h.district_id
+ 24  LEFT JOIN enrollments e
+ 25    ON e.member_id = m.member_id;
+
+View created.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 6B: Summary view using GROUP BY
+TASK 6B: Summary view using GROUP BY
+SQL> PROMPT Claims count and claimed amounts by provider and claim status
+Claims count and claimed amounts by provider and claim status
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> CREATE OR REPLACE VIEW vw_claims_by_provider_status AS
+  2  SELECT
+  3      p.provider_id,
+  4      p.provider_name,
+  5      c.claim_status,
+  6      COUNT(c.claim_id) AS total_claims,
+  7      SUM(c.claimed_amount_rwf) AS total_claimed_rwf,
+  8      ROUND(AVG(c.claimed_amount_rwf), 2) AS average_claimed_rwf
+  9  FROM providers p
+ 10  JOIN claims c
+ 11    ON c.provider_id = p.provider_id
+ 12  GROUP BY
+ 13      p.provider_id,
+ 14      p.provider_name,
+ 15      c.claim_status;
+
+View created.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 6C: Protected view using WITH READ ONLY
+TASK 6C: Protected view using WITH READ ONLY
+SQL> PROMPT Active members are visible through this view, but DML is blocked.
+Active members are visible through this view, but DML is blocked.
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> CREATE OR REPLACE VIEW vw_active_members_readonly AS
+  2  SELECT
+  3      member_id,
+  4      household_id,
+  5      sex,
+  6      age_years,
+  7      relationship_to_head,
+  8      member_status
+  9  FROM members
+ 10  WHERE member_status = 'Active'
+ 11  WITH READ ONLY;
+
+View created.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 6D: Query each view
+TASK 6D: Query each view
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> PROMPT 1. Multi-table reporting view
+1. Multi-table reporting view
+SQL> SELECT *
+  2  FROM vw_member_coverage_report
+  3  ORDER BY member_id
+  4  FETCH FIRST 20 ROWS ONLY;
+
+MEMBER_I SEX         AGE_YEARS RELATIONSHIP_TO_HEAD MEMBER_STA HOUSEH RESIDENCE_ HOUSEHOLD_SIZE DIS DISTRICT_NAME                        PROVINCE              ENROLLME COVERAGE_PER START_DAT END_DATE  PAYMENT_ST
+-------- ---------- ---------- -------------------- ---------- ------ ---------- -------------- --- ---------------------------------------- -------------------- -------- ------------ --------- --------- ----------
+MBR00001 Female             73 Head                 Inactive   HH0001 Urban                   1 D11 Nyagatare                            Eastern               ENR00001 CBHI-2024    31-OCT-24 31-OCT-25 Paid
+MBR00002 Male               85 Child                Active     HH0001 Urban                   1 D11 Nyagatare                            Eastern               ENR00002 CBHI-2025    05-APR-25 05-APR-26 Pending
+MBR00003 Male                2 Other                Inactive   HH0002 Rural                   2 D12 Bugesera                             Eastern               ENR00003 CBHI-2024    22-DEC-24 22-DEC-25 Paid
+MBR00004 Female             56 Child                Inactive   HH0002 Rural                   2 D12 Bugesera                             Eastern               ENR00004 CBHI-2025    25-MAR-25 25-MAR-26 Paid
+MBR00005 Female             56 Spouse               Inactive   HH0003 Urban                   6 D04 Huye                                 Southern              ENR00005 CBHI-2024    30-AUG-24 30-AUG-25 Paid
+MBR00006 Male               60 Other                Inactive   HH0003 Urban                   6 D04 Huye                                 Southern              ENR00006 CBHI-2025    25-AUG-25 25-AUG-26 Waived
+MBR00007 Male               32 Head                 Inactive   HH0004 Urban                   5 D02 Kicukiro                             Kigali                ENR00007 CBHI-2024    25-DEC-24 25-DEC-25 Waived
+MBR00008 Male               32 Other                Inactive   HH0004 Urban                   5 D02 Kicukiro                             Kigali                ENR00008 CBHI-2025    16-SEP-25 16-SEP-26 Waived
+MBR00009 Male                4 Other                Inactive   HH0005 Urban                   1 D07 Rusizi                               Western               ENR00009 CBHI-2025    14-MAR-25 14-MAR-26 Paid
+MBR00010 Female             63 Spouse               Inactive   HH0005 Urban                   1 D07 Rusizi                               Western               ENR00010 CBHI-2025    22-SEP-25 22-SEP-26 Paid
+MBR00011 Male               44 Child                Inactive   HH0006 Urban                   2 D02 Kicukiro                             Kigali                ENR00011 CBHI-2024    30-JUL-24 30-JUL-25 Paid
+MBR00012 Female             67 Spouse               Active     HH0006 Urban                   2 D02 Kicukiro                             Kigali                ENR00012 CBHI-2024    01-MAR-24 01-MAR-25 Waived
+MBR00013 Female             53 Other                Active     HH0007 Urban                   5 D09 Gicumbi                              Northern              ENR00013 CBHI-2024    25-DEC-24 25-DEC-25 Waived
+MBR00014 Male               83 Other                Inactive   HH0007 Urban                   5 D09 Gicumbi                              Northern              ENR00014 CBHI-2024    14-OCT-24 14-OCT-25 Waived
+MBR00015 Female             12 Child                Active     HH0008 Rural                   2 D04 Huye                                 Southern              ENR00015 CBHI-2025    05-JUL-25 05-JUL-26 Paid
+MBR00016 Male               32 Child                Inactive   HH0008 Rural                   2 D04 Huye                                 Southern              ENR00016 CBHI-2024    27-NOV-24 27-NOV-25 Waived
+MBR00017 Male               71 Child                Inactive   HH0009 Rural                   7 D08 Musanze                              Northern              ENR00017 CBHI-2024    26-OCT-24 26-OCT-25 Pending
+MBR00018 Male               46 Other                Inactive   HH0009 Rural                   7 D08 Musanze                              Northern              ENR00018 CBHI-2025    09-AUG-25 09-AUG-26 Pending
+MBR00019 Male               33 Spouse               Active     HH0010 Urban                   6 D01 Gasabo                               Kigali                ENR00019 CBHI-2025    10-JUN-25 10-JUN-26 Waived
+MBR00020 Female             41 Head                 Active     HH0010 Urban                   6 D01 Gasabo                               Kigali                ENR00020 CBHI-2024    07-APR-24 07-APR-25 Paid
+
+20 rows selected.
+
+SQL>
+SQL> PROMPT 2. GROUP BY claim summary view
+2. GROUP BY claim summary view
+SQL> SELECT *
+  2  FROM vw_claims_by_provider_status
+  3  ORDER BY provider_name, claim_status
+  4  FETCH FIRST 20 ROWS ONLY;
+
+PROVID PROVIDER_NAME                                                CLAIM_STATUS TOTAL_CLAIMS TOTAL_CLAIMED_RWF AVERAGE_CLAIMED_RWF
+------ ------------------------------------------------------------ ------------ ------------ ----------------- -------------------
+PRV001 Health Facility 01                                           Approved                7            801440           114491.43
+PRV001 Health Facility 01                                           Paid                    4            568861           142215.25
+PRV001 Health Facility 01                                           Rejected                9           1040610           115623.33
+PRV001 Health Facility 01                                           Submitted               4            276938             69234.5
+PRV002 Health Facility 02                                           Approved                3            371278           123759.33
+PRV002 Health Facility 02                                           Paid                    4            574792              143698
+PRV002 Health Facility 02                                           Rejected                6            836133            139355.5
+PRV002 Health Facility 02                                           Submitted               6            809595            134932.5
+PRV003 Health Facility 03                                           Approved                3            401212           133737.33
+PRV003 Health Facility 03                                           Paid                    3            286955            95651.67
+PRV003 Health Facility 03                                           Rejected                6            817401            136233.5
+PRV003 Health Facility 03                                           Submitted               5            506074            101214.8
+PRV004 Health Facility 04                                           Approved                7           1034611           147801.57
+PRV004 Health Facility 04                                           Paid                    2            270313            135156.5
+PRV004 Health Facility 04                                           Rejected                6            742514           123752.33
+PRV004 Health Facility 04                                           Submitted               4            487383           121845.75
+PRV005 Health Facility 05                                           Approved                5            737007            147401.4
+PRV005 Health Facility 05                                           Paid                   10           1076113            107611.3
+PRV005 Health Facility 05                                           Rejected                5            640198            128039.6
+PRV005 Health Facility 05                                           Submitted               5            691703            138340.6
+
+20 rows selected.
+
+SQL>
+SQL> PROMPT 3. Protected active-member view
+3. Protected active-member view
+SQL> SELECT *
+  2  FROM vw_active_members_readonly
+  3  ORDER BY member_id
+  4  FETCH FIRST 20 ROWS ONLY;
+
+MEMBER_I HOUSEH SEX         AGE_YEARS RELATIONSHIP_TO_HEAD MEMBER_STA
+-------- ------ ---------- ---------- -------------------- ----------
+MBR00002 HH0001 Male               85 Child                Active
+MBR00012 HH0006 Female             67 Spouse               Active
+MBR00013 HH0007 Female             53 Other                Active
+MBR00015 HH0008 Female             12 Child                Active
+MBR00019 HH0010 Male               33 Spouse               Active
+MBR00020 HH0010 Female             41 Head                 Active
+MBR00025 HH0013 Female              7 Child                Active
+MBR00030 HH0015 Female             74 Head                 Active
+MBR00031 HH0016 Female             73 Child                Active
+MBR00032 HH0016 Female             16 Other                Active
+MBR00034 HH0017 Male               40 Head                 Active
+MBR00036 HH0018 Female             21 Spouse               Active
+MBR00041 HH0021 Female             55 Head                 Active
+MBR00042 HH0021 Female             35 Spouse               Active
+MBR00047 HH0024 Male               78 Child                Active
+MBR00052 HH0026 Male               42 Head                 Active
+MBR00058 HH0029 Male               81 Other                Active
+MBR00060 HH0030 Male               63 Head                 Active
+MBR00061 HH0031 Female             21 Child                Active
+MBR00062 HH0031 Male               12 Spouse               Active
+
+20 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 6E: Verify view definitions are valid
+TASK 6E: Verify view definitions are valid
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT view_name
+  2  FROM user_views
+  3  WHERE view_name IN (
+  4      'VW_MEMBER_COVERAGE_REPORT',
+  5      'VW_CLAIMS_BY_PROVIDER_STATUS',
+  6      'VW_ACTIVE_MEMBERS_READONLY'
+  7  )
+  8  ORDER BY view_name;
+
+VIEW_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+VW_ACTIVE_MEMBERS_READONLY
+VW_CLAIMS_BY_PROVIDER_STATUS
+VW_MEMBER_COVERAGE_REPORT
+
+3 rows selected.
+
+SQL>
+SQL> SELECT object_name, status
+  2  FROM user_objects
+  3  WHERE object_type = 'VIEW'
+  4    AND object_name IN (
+  5      'VW_MEMBER_COVERAGE_REPORT',
+  6      'VW_CLAIMS_BY_PROVIDER_STATUS',
+  7      'VW_ACTIVE_MEMBERS_READONLY'
+  8    )
+  9  ORDER BY object_name;
+
+OBJECT_NAME                                                                                                                      STATUS
+-------------------------------------------------------------------------------------------------------------------------------- -------
+VW_ACTIVE_MEMBERS_READONLY                                                                                                       VALID
+VW_CLAIMS_BY_PROVIDER_STATUS                                                                                                     VALID
+VW_MEMBER_COVERAGE_REPORT                                                                                                        VALID
+
+3 rows selected.
+
+SQL>
+SQL> PROMPT Phase IV Task 6 view creation and query script complete.
+Phase IV Task 6 view creation and query script complete.
+SQL> PROMPT Note: views may return no rows until normalized project data is loaded.
+Note: views may return no rows until normalized project data is loaded.
+SQL> @C:\Users\CYUSA\Pictures\Cyusa-Innocente-20251SEN055-Insurance-management-system\database\tests\10_validation.sql
+SQL> -- ================================================================
+SQL> -- Student: Cyusa Innocente
+SQL> -- Student ID: 20251SEN055
+SQL> -- Group: B
+SQL> -- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
+SQL> -- Course: INSY 8311 - Database Development with PL/SQL
+SQL> -- Phase IV - Task 10: Final validation and testing
+SQL> --
+SQL> -- Run as CYUSA_ADMIN in B_20251SEN055_CYUSA_MS_DB
+SQL> -- after Tasks 7, 8 and 9 have completed.
+SQL> --
+SQL> -- READ-ONLY: this script does not insert, update, delete, truncate,
+SQL> -- enable or disable any project data or constraints.
+SQL> -- ================================================================
+SQL>
+SQL> SET ECHO ON
+SQL> SET FEEDBACK ON
+SQL> SET VERIFY OFF
+SQL> SET SERVEROUTPUT ON
+SQL> SET LINESIZE 240
+SQL> SET PAGESIZE 100
+SQL> SET TRIMSPOOL ON
+SQL> SET LONG 3000
+SQL> SET LONGCHUNKSIZE 3000
+SQL> WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10A: Confirm user and PDB
+TASK 10A: Confirm user and PDB
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT USER AS connected_user,
+  2         SYS_CONTEXT('USERENV', 'CON_NAME') AS connected_pdb
+  3  FROM dual;
+
+CONNECTED_USER
+--------------------------------------------------------------------------------------------------------------------------------
+CONNECTED_PDB
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CYUSA_ADMIN
+B_20251SEN055_CYUSA_MS_DB
+
+
+1 row selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10B: Compare raw, cleaned, import and final row counts
+TASK 10B: Compare raw, cleaned, import and final row counts
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> WITH row_checks AS (
+  2      SELECT '01_RAW_STAGING' AS check_name, 501 AS expected_rows, COUNT(*) AS actual_rows
+  3      FROM stg_mutuelle_raw
+  4      UNION ALL
+  5      SELECT '02_CLEAN_STAGING', 500, COUNT(*)
+  6      FROM stg_mutuelle_clean
+  7      UNION ALL
+  8      SELECT '03_FINAL_MEMBERS', 500, COUNT(*)
+  9      FROM members
+ 10      UNION ALL
+ 11      SELECT '04_DISTRICTS_FINAL', 12, COUNT(*) FROM districts
+ 12      UNION ALL
+ 13      SELECT '05_HOUSEHOLDS_FINAL', 250, COUNT(*) FROM households
+ 14      UNION ALL
+ 15      SELECT '06_MEMBERS_FINAL', 500, COUNT(*) FROM members
+ 16      UNION ALL
+ 17      SELECT '07_PROVIDERS_FINAL', 15, COUNT(*) FROM providers
+ 18      UNION ALL
+ 19      SELECT '08_ENROLLMENTS_FINAL', 500, COUNT(*) FROM enrollments
+ 20      UNION ALL
+ 21      SELECT '09_CONTRIBUTIONS_FINAL', 800, COUNT(*) FROM contributions
+ 22      UNION ALL
+ 23      SELECT '10_CLAIMS_FINAL', 320, COUNT(*) FROM claims
+ 24      UNION ALL
+ 25      SELECT '11_SERVICES_FINAL', 6, COUNT(*) FROM services
+ 26      UNION ALL
+ 27      SELECT '12_CLAIM_SERVICES_FINAL', 478, COUNT(*) FROM claim_services
+ 28      UNION ALL
+ 29      SELECT '13_MEMBER_LANGUAGES_FINAL', 732, COUNT(*) FROM member_languages
+ 30      UNION ALL
+ 31      SELECT '14_MEMBER_ACCESSIBILITY_FINAL', 378, COUNT(*) FROM member_accessibility_needs
+ 32  )
+ 33  SELECT check_name,
+ 34         expected_rows,
+ 35         actual_rows,
+ 36         CASE WHEN expected_rows = actual_rows THEN 'PASS' ELSE 'CHECK' END AS result
+ 37  FROM row_checks
+ 38  ORDER BY check_name;
+
+CHECK_NAME                    EXPECTED_ROWS ACTUAL_ROWS RESUL
+----------------------------- ------------- ----------- -----
+01_RAW_STAGING                          501         501 PASS
+02_CLEAN_STAGING                        500         500 PASS
+03_FINAL_MEMBERS                        500         500 PASS
+04_DISTRICTS_FINAL                       12          12 PASS
+05_HOUSEHOLDS_FINAL                     250         250 PASS
+06_MEMBERS_FINAL                        500         500 PASS
+07_PROVIDERS_FINAL                       15          15 PASS
+08_ENROLLMENTS_FINAL                    500         500 PASS
+09_CONTRIBUTIONS_FINAL                  800         800 PASS
+10_CLAIMS_FINAL                         320         320 PASS
+11_SERVICES_FINAL                         6           6 PASS
+12_CLAIM_SERVICES_FINAL                 478         478 PASS
+13_MEMBER_LANGUAGES_FINAL               732         732 PASS
+14_MEMBER_ACCESSIBILITY_FINAL           378         378 PASS
+
+14 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10C: Compare each import table with its final table
+TASK 10C: Compare each import table with its final table
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> WITH stage_final AS (
+  2      SELECT 'DISTRICTS' AS table_name,
+  3             (SELECT COUNT(*) FROM imp_districts) AS import_rows,
+  4             (SELECT COUNT(*) FROM districts) AS final_rows
+  5      FROM dual
+  6      UNION ALL
+  7      SELECT 'HOUSEHOLDS',
+  8             (SELECT COUNT(*) FROM imp_households),
+  9             (SELECT COUNT(*) FROM households)
+ 10      FROM dual
+ 11      UNION ALL
+ 12      SELECT 'MEMBERS',
+ 13             (SELECT COUNT(*) FROM imp_members),
+ 14             (SELECT COUNT(*) FROM members)
+ 15      FROM dual
+ 16      UNION ALL
+ 17      SELECT 'PROVIDERS',
+ 18             (SELECT COUNT(*) FROM imp_providers),
+ 19             (SELECT COUNT(*) FROM providers)
+ 20      FROM dual
+ 21      UNION ALL
+ 22      SELECT 'ENROLLMENTS',
+ 23             (SELECT COUNT(*) FROM imp_enrollments),
+ 24             (SELECT COUNT(*) FROM enrollments)
+ 25      FROM dual
+ 26      UNION ALL
+ 27      SELECT 'CONTRIBUTIONS',
+ 28             (SELECT COUNT(*) FROM imp_contributions),
+ 29             (SELECT COUNT(*) FROM contributions)
+ 30      FROM dual
+ 31      UNION ALL
+ 32      SELECT 'CLAIMS',
+ 33             (SELECT COUNT(*) FROM imp_claims),
+ 34             (SELECT COUNT(*) FROM claims)
+ 35      FROM dual
+ 36      UNION ALL
+ 37      SELECT 'SERVICES',
+ 38             (SELECT COUNT(*) FROM imp_services),
+ 39             (SELECT COUNT(*) FROM services)
+ 40      FROM dual
+ 41      UNION ALL
+ 42      SELECT 'CLAIM_SERVICES',
+ 43             (SELECT COUNT(*) FROM imp_claim_services),
+ 44             (SELECT COUNT(*) FROM claim_services)
+ 45      FROM dual
+ 46      UNION ALL
+ 47      SELECT 'MEMBER_LANGUAGES',
+ 48             (SELECT COUNT(*) FROM imp_member_languages),
+ 49             (SELECT COUNT(*) FROM member_languages)
+ 50      FROM dual
+ 51      UNION ALL
+ 52      SELECT 'MEMBER_ACCESSIBILITY_NEEDS',
+ 53             (SELECT COUNT(*) FROM imp_member_accessibility_needs),
+ 54             (SELECT COUNT(*) FROM member_accessibility_needs)
+ 55      FROM dual
+ 56  )
+ 57  SELECT table_name,
+ 58         import_rows,
+ 59         final_rows,
+ 60         final_rows - import_rows AS difference,
+ 61         CASE WHEN import_rows = final_rows THEN 'PASS' ELSE 'CHECK' END AS result
+ 62  FROM stage_final
+ 63  ORDER BY table_name;
+
+TABLE_NAME                 IMPORT_ROWS FINAL_ROWS DIFFERENCE RESUL
+-------------------------- ----------- ---------- ---------- -----
+CLAIMS                             320        320          0 PASS
+CLAIM_SERVICES                     478        478          0 PASS
+CONTRIBUTIONS                      800        800          0 PASS
+DISTRICTS                           12         12          0 PASS
+ENROLLMENTS                        500        500          0 PASS
+HOUSEHOLDS                         250        250          0 PASS
+MEMBERS                            500        500          0 PASS
+MEMBER_ACCESSIBILITY_NEEDS         378        378          0 PASS
+MEMBER_LANGUAGES                   732        732          0 PASS
+PROVIDERS                           15         15          0 PASS
+SERVICES                             6          6          0 PASS
+
+11 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10D: Explain raw-to-member count difference
+TASK 10D: Explain raw-to-member count difference
+SQL> PROMPT Raw stage includes the deliberate duplicate; clean stage
+Raw stage includes the deliberate duplicate; clean stage
+SQL> PROMPT removes one exact duplicate. MEMBERS should equal 500 clean rows.
+removes one exact duplicate. MEMBERS should equal 500 clean rows.
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT
+  2      (SELECT COUNT(*) FROM stg_mutuelle_raw) AS raw_rows,
+  3      (SELECT COUNT(*) FROM stg_mutuelle_clean) AS cleaned_rows,
+  4      (SELECT COUNT(*) FROM members) AS final_member_rows,
+  5      (SELECT COUNT(*) FROM stg_mutuelle_raw)
+  6        - (SELECT COUNT(*) FROM stg_mutuelle_clean) AS duplicate_rows_removed,
+  7      CASE
+  8          WHEN (SELECT COUNT(*) FROM stg_mutuelle_raw) = 501
+  9           AND (SELECT COUNT(*) FROM stg_mutuelle_clean) = 500
+ 10           AND (SELECT COUNT(*) FROM members) = 500
+ 11          THEN 'PASS'
+ 12          ELSE 'CHECK'
+ 13      END AS result
+ 14  FROM dual;
+
+  RAW_ROWS CLEANED_ROWS FINAL_MEMBER_ROWS DUPLICATE_ROWS_REMOVED RESUL
+---------- ------------ ----------------- ---------------------- -----
+       501          500               500                      1 PASS
+
+1 row selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10E: Check every foreign-key relationship for orphans
+TASK 10E: Check every foreign-key relationship for orphans
+SQL> PROMPT Every result below must be zero.
+Every result below must be zero.
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT 'FK_HOUSEHOLDS_DISTRICTS' AS relationship_name, COUNT(*) AS orphan_rows
+  2  FROM households h
+  3  WHERE NOT EXISTS (SELECT 1 FROM districts d WHERE d.district_id = h.district_id)
+  4  UNION ALL
+  5  SELECT 'FK_MEMBERS_HOUSEHOLDS', COUNT(*)
+  6  FROM members m
+  7  WHERE NOT EXISTS (SELECT 1 FROM households h WHERE h.household_id = m.household_id)
+  8  UNION ALL
+  9  SELECT 'FK_PROVIDERS_DISTRICTS', COUNT(*)
+ 10  FROM providers p
+ 11  WHERE p.district_id IS NOT NULL
+ 12    AND NOT EXISTS (SELECT 1 FROM districts d WHERE d.district_id = p.district_id)
+ 13  UNION ALL
+ 14  SELECT 'FK_ENROLLMENTS_MEMBERS', COUNT(*)
+ 15  FROM enrollments e
+ 16  WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.member_id = e.member_id)
+ 17  UNION ALL
+ 18  SELECT 'FK_CONTRIBUTIONS_ENROLLMENTS', COUNT(*)
+ 19  FROM contributions c
+ 20  WHERE NOT EXISTS (SELECT 1 FROM enrollments e WHERE e.enrollment_id = c.enrollment_id)
+ 21  UNION ALL
+ 22  SELECT 'FK_CLAIMS_ENROLLMENTS', COUNT(*)
+ 23  FROM claims c
+ 24  WHERE NOT EXISTS (SELECT 1 FROM enrollments e WHERE e.enrollment_id = c.enrollment_id)
+ 25  UNION ALL
+ 26  SELECT 'FK_CLAIMS_PROVIDERS', COUNT(*)
+ 27  FROM claims c
+ 28  WHERE NOT EXISTS (SELECT 1 FROM providers p WHERE p.provider_id = c.provider_id)
+ 29  UNION ALL
+ 30  SELECT 'FK_CLAIM_SERVICES_CLAIMS', COUNT(*)
+ 31  FROM claim_services cs
+ 32  WHERE NOT EXISTS (SELECT 1 FROM claims c WHERE c.claim_id = cs.claim_id)
+ 33  UNION ALL
+ 34  SELECT 'FK_CLAIM_SERVICES_SERVICES', COUNT(*)
+ 35  FROM claim_services cs
+ 36  WHERE NOT EXISTS (SELECT 1 FROM services s WHERE s.service_id = cs.service_id)
+ 37  UNION ALL
+ 38  SELECT 'FK_MEMBER_LANGUAGES_MEMBERS', COUNT(*)
+ 39  FROM member_languages ml
+ 40  WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.member_id = ml.member_id)
+ 41  UNION ALL
+ 42  SELECT 'FK_MEMBER_ACCESSIBILITY_MEMBERS', COUNT(*)
+ 43  FROM member_accessibility_needs ma
+ 44  WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.member_id = ma.member_id)
+ 45  ORDER BY 1;
+
+RELATIONSHIP_NAME               ORPHAN_ROWS
+------------------------------- -----------
+FK_CLAIMS_ENROLLMENTS                     0
+FK_CLAIMS_PROVIDERS                       0
+FK_CLAIM_SERVICES_CLAIMS                  0
+FK_CLAIM_SERVICES_SERVICES                0
+FK_CONTRIBUTIONS_ENROLLMENTS              0
+FK_ENROLLMENTS_MEMBERS                    0
+FK_HOUSEHOLDS_DISTRICTS                   0
+FK_MEMBERS_HOUSEHOLDS                     0
+FK_MEMBER_ACCESSIBILITY_MEMBERS           0
+FK_MEMBER_LANGUAGES_MEMBERS               0
+FK_PROVIDERS_DISTRICTS                    0
+
+11 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10F: Constraint status summary
+TASK 10F: Constraint status summary
+SQL> PROMPT All project constraints must be ENABLED and VALIDATED.
+All project constraints must be ENABLED and VALIDATED.
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT status,
+  2         validated,
+  3         COUNT(*) AS constraint_count
+  4  FROM user_constraints
+  5  GROUP BY status, validated
+  6  ORDER BY status, validated;
+
+STATUS   VALIDATED     CONSTRAINT_COUNT
+-------- ------------- ----------------
+ENABLED  NOT VALIDATED                1
+ENABLED  VALIDATED                   98
+
+2 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10G: Detailed constraint status
+TASK 10G: Detailed constraint status
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT table_name,
+  2         constraint_name,
+  3         constraint_type,
+  4         status,
+  5         validated
+  6  FROM user_constraints
+  7  WHERE table_name IN (
+  8      'DISTRICTS','HOUSEHOLDS','MEMBERS','PROVIDERS','ENROLLMENTS',
+  9      'CONTRIBUTIONS','CLAIMS','SERVICES','CLAIM_SERVICES',
+ 10      'MEMBER_LANGUAGES','MEMBER_ACCESSIBILITY_NEEDS'
+ 11  )
+ 12  ORDER BY table_name, constraint_type, constraint_name;
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+CONSTRAINT_NAME                                                                                                                  C STATUS   VALIDATED
+-------------------------------------------------------------------------------------------------------------------------------- - -------- -------------
+CLAIMS
+CK_CLAIMS_AMOUNT                                                                                                                 C ENABLED  VALIDATED
+
+CLAIMS
+CK_CLAIMS_STATUS                                                                                                                 C ENABLED  VALIDATED
+
+CLAIMS
+NN_CLAIMS_AMOUNT                                                                                                                 C ENABLED  VALIDATED
+
+CLAIMS
+NN_CLAIMS_DATE                                                                                                                   C ENABLED  VALIDATED
+
+CLAIMS
+NN_CLAIMS_ENROLLMENT_ID                                                                                                          C ENABLED  VALIDATED
+
+CLAIMS
+NN_CLAIMS_ID                                                                                                                     C ENABLED  VALIDATED
+
+CLAIMS
+NN_CLAIMS_PROVIDER_ID                                                                                                            C ENABLED  VALIDATED
+
+CLAIMS
+NN_CLAIMS_STATUS                                                                                                                 C ENABLED  VALIDATED
+
+CLAIMS
+PK_CLAIMS                                                                                                                        P ENABLED  VALIDATED
+
+CLAIMS
+FK_CLAIMS_ENROLLMENTS                                                                                                            R ENABLED  VALIDATED
+
+CLAIMS
+FK_CLAIMS_PROVIDERS                                                                                                              R ENABLED  VALIDATED
+
+CLAIM_SERVICES
+CK_CLAIM_SERVICES_QUANTITY                                                                                                       C ENABLED  VALIDATED
+
+CLAIM_SERVICES
+NN_CLAIM_SERVICES_CLAIM_ID                                                                                                       C ENABLED  VALIDATED
+
+CLAIM_SERVICES
+NN_CLAIM_SERVICES_QUANTITY                                                                                                       C ENABLED  VALIDATED
+
+CLAIM_SERVICES
+NN_CLAIM_SERVICES_SERVICE_ID                                                                                                     C ENABLED  VALIDATED
+
+CLAIM_SERVICES
+PK_CLAIM_SERVICES                                                                                                                P ENABLED  VALIDATED
+
+CLAIM_SERVICES
+FK_CLAIM_SERVICES_CLAIMS                                                                                                         R ENABLED  VALIDATED
+
+CLAIM_SERVICES
+FK_CLAIM_SERVICES_SERVICES                                                                                                       R ENABLED  VALIDATED
+
+CONTRIBUTIONS
+CK_CONTRIBUTIONS_AMOUNT                                                                                                          C ENABLED  VALIDATED
+
+CONTRIBUTIONS
+CK_CONTRIBUTIONS_METHOD                                                                                                          C ENABLED  VALIDATED
+
+CONTRIBUTIONS
+NN_CONTRIBUTIONS_AMOUNT                                                                                                          C ENABLED  VALIDATED
+
+CONTRIBUTIONS
+NN_CONTRIBUTIONS_ENROLLMENT_ID                                                                                                   C ENABLED  VALIDATED
+
+CONTRIBUTIONS
+NN_CONTRIBUTIONS_ID                                                                                                              C ENABLED  VALIDATED
+
+CONTRIBUTIONS
+NN_CONTRIBUTIONS_METHOD                                                                                                          C ENABLED  VALIDATED
+
+CONTRIBUTIONS
+NN_CONTRIBUTIONS_PAYMENT_DATE                                                                                                    C ENABLED  VALIDATED
+
+CONTRIBUTIONS
+PK_CONTRIBUTIONS                                                                                                                 P ENABLED  VALIDATED
+
+CONTRIBUTIONS
+FK_CONTRIBUTIONS_ENROLLMENTS                                                                                                     R ENABLED  VALIDATED
+
+DISTRICTS
+CK_DISTRICTS_PROVINCE                                                                                                            C ENABLED  VALIDATED
+
+DISTRICTS
+NN_DISTRICTS_ID                                                                                                                  C ENABLED  VALIDATED
+
+DISTRICTS
+NN_DISTRICTS_NAME                                                                                                                C ENABLED  VALIDATED
+
+DISTRICTS
+NN_DISTRICTS_PROVINCE                                                                                                            C ENABLED  VALIDATED
+
+DISTRICTS
+PK_DISTRICTS                                                                                                                     P ENABLED  VALIDATED
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+CONSTRAINT_NAME                                                                                                                  C STATUS   VALIDATED
+-------------------------------------------------------------------------------------------------------------------------------- - -------- -------------
+
+DISTRICTS
+UQ_DISTRICTS_NAME                                                                                                                U ENABLED  VALIDATED
+
+ENROLLMENTS
+CK_ENROLLMENTS_DATES                                                                                                             C ENABLED  VALIDATED
+
+ENROLLMENTS
+CK_ENROLLMENTS_PERIOD                                                                                                            C ENABLED  VALIDATED
+
+ENROLLMENTS
+CK_ENROLLMENTS_STATUS                                                                                                            C ENABLED  VALIDATED
+
+ENROLLMENTS
+NN_ENROLLMENTS_END_DATE                                                                                                          C ENABLED  VALIDATED
+
+ENROLLMENTS
+NN_ENROLLMENTS_ID                                                                                                                C ENABLED  VALIDATED
+
+ENROLLMENTS
+NN_ENROLLMENTS_MEMBER_ID                                                                                                         C ENABLED  VALIDATED
+
+ENROLLMENTS
+NN_ENROLLMENTS_PERIOD                                                                                                            C ENABLED  VALIDATED
+
+ENROLLMENTS
+NN_ENROLLMENTS_STATUS                                                                                                            C ENABLED  VALIDATED
+
+ENROLLMENTS
+PK_ENROLLMENTS                                                                                                                   P ENABLED  VALIDATED
+
+ENROLLMENTS
+FK_ENROLLMENTS_MEMBERS                                                                                                           R ENABLED  VALIDATED
+
+ENROLLMENTS
+UQ_ENROLLMENTS_MEMBER                                                                                                            U ENABLED  VALIDATED
+
+HOUSEHOLDS
+CK_HOUSEHOLDS_RESIDENCE                                                                                                          C ENABLED  VALIDATED
+
+HOUSEHOLDS
+CK_HOUSEHOLDS_SIZE                                                                                                               C ENABLED  VALIDATED
+
+HOUSEHOLDS
+NN_HOUSEHOLDS_DISTRICT_ID                                                                                                        C ENABLED  VALIDATED
+
+HOUSEHOLDS
+NN_HOUSEHOLDS_ID                                                                                                                 C ENABLED  VALIDATED
+
+HOUSEHOLDS
+NN_HOUSEHOLDS_RESIDENCE                                                                                                          C ENABLED  VALIDATED
+
+HOUSEHOLDS
+NN_HOUSEHOLDS_SIZE                                                                                                               C ENABLED  VALIDATED
+
+HOUSEHOLDS
+PK_HOUSEHOLDS                                                                                                                    P ENABLED  VALIDATED
+
+HOUSEHOLDS
+FK_HOUSEHOLDS_DISTRICTS                                                                                                          R ENABLED  VALIDATED
+
+MEMBERS
+CK_MEMBERS_AGE                                                                                                                   C ENABLED  VALIDATED
+
+MEMBERS
+CK_MEMBERS_RELATION                                                                                                              C ENABLED  VALIDATED
+
+MEMBERS
+CK_MEMBERS_SEX                                                                                                                   C ENABLED  VALIDATED
+
+MEMBERS
+CK_MEMBERS_STATUS                                                                                                                C ENABLED  VALIDATED
+
+MEMBERS
+NN_MEMBERS_AGE                                                                                                                   C ENABLED  VALIDATED
+
+MEMBERS
+NN_MEMBERS_HOUSEHOLD_ID                                                                                                          C ENABLED  VALIDATED
+
+MEMBERS
+NN_MEMBERS_ID                                                                                                                    C ENABLED  VALIDATED
+
+MEMBERS
+NN_MEMBERS_RELATION                                                                                                              C ENABLED  VALIDATED
+
+MEMBERS
+NN_MEMBERS_SEX                                                                                                                   C ENABLED  VALIDATED
+
+MEMBERS
+NN_MEMBERS_STATUS                                                                                                                C ENABLED  VALIDATED
+
+MEMBERS
+PK_MEMBERS                                                                                                                       P ENABLED  VALIDATED
+
+MEMBERS
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+CONSTRAINT_NAME                                                                                                                  C STATUS   VALIDATED
+-------------------------------------------------------------------------------------------------------------------------------- - -------- -------------
+FK_MEMBERS_HOUSEHOLDS                                                                                                            R ENABLED  VALIDATED
+
+MEMBER_ACCESSIBILITY_NEEDS
+CK_MEMBER_ACCESSIBILITY_VALUE                                                                                                    C ENABLED  VALIDATED
+
+MEMBER_ACCESSIBILITY_NEEDS
+NN_MEMBER_ACCESSIBILITY_MEMBER_ID                                                                                                C ENABLED  VALIDATED
+
+MEMBER_ACCESSIBILITY_NEEDS
+NN_MEMBER_ACCESSIBILITY_NEED                                                                                                     C ENABLED  VALIDATED
+
+MEMBER_ACCESSIBILITY_NEEDS
+PK_MEMBER_ACCESSIBILITY                                                                                                          P ENABLED  VALIDATED
+
+MEMBER_ACCESSIBILITY_NEEDS
+FK_MEMBER_ACCESSIBILITY_MEMBERS                                                                                                  R ENABLED  VALIDATED
+
+MEMBER_LANGUAGES
+CK_MEMBER_LANGUAGES_VALUE                                                                                                        C ENABLED  VALIDATED
+
+MEMBER_LANGUAGES
+NN_MEMBER_LANGUAGES_LANGUAGE                                                                                                     C ENABLED  VALIDATED
+
+MEMBER_LANGUAGES
+NN_MEMBER_LANGUAGES_MEMBER_ID                                                                                                    C ENABLED  VALIDATED
+
+MEMBER_LANGUAGES
+PK_MEMBER_LANGUAGES                                                                                                              P ENABLED  VALIDATED
+
+MEMBER_LANGUAGES
+FK_MEMBER_LANGUAGES_MEMBERS                                                                                                      R ENABLED  VALIDATED
+
+PROVIDERS
+CK_PROVIDERS_TYPE                                                                                                                C ENABLED  VALIDATED
+
+PROVIDERS
+NN_PROVIDERS_ID                                                                                                                  C ENABLED  VALIDATED
+
+PROVIDERS
+NN_PROVIDERS_NAME                                                                                                                C ENABLED  VALIDATED
+
+PROVIDERS
+NN_PROVIDERS_TYPE                                                                                                                C ENABLED  VALIDATED
+
+PROVIDERS
+PK_PROVIDERS                                                                                                                     P ENABLED  VALIDATED
+
+PROVIDERS
+FK_PROVIDERS_DISTRICTS                                                                                                           R ENABLED  VALIDATED
+
+PROVIDERS
+UQ_PROVIDERS_NAME                                                                                                                U ENABLED  VALIDATED
+
+SERVICES
+NN_SERVICES_ID                                                                                                                   C ENABLED  VALIDATED
+
+SERVICES
+NN_SERVICES_NAME                                                                                                                 C ENABLED  VALIDATED
+
+SERVICES
+PK_SERVICES                                                                                                                      P ENABLED  VALIDATED
+
+SERVICES
+UQ_SERVICES_NAME                                                                                                                 U ENABLED  VALIDATED
+
+
+85 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10H: Verify Task 9 load audit
+TASK 10H: Verify Task 9 load audit
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT target_table,
+  2         source_file,
+  3         rows_loaded,
+  4         loaded_at,
+  5         lineage_note
+  6  FROM task9_load_audit
+  7  ORDER BY audit_id;
+
+TARGET_TABLE                             SOURCE_FILE                                                                                  ROWS_LOADED
+---------------------------------------- ------------------------------------------------------------------------------------------------------------------------ -----------
+LOADED_AT
+---------------------------------------------------------------------------
+LINEAGE_NOTE
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DISTRICTS                                data/normalized/districts.csv                                                                 12
+14-DEC-26 08.34.20.360000 PM
+Prepared normalized reference file; canonical district IDs, names and provinces.
+
+HOUSEHOLDS                               data/normalized/households.csv                                                               250
+14-DEC-26 08.34.20.410000 PM
+Prepared normalized household file; references district IDs.
+
+MEMBERS                                  data/normalized/members.csv                                                                  500
+14-DEC-26 08.34.20.477000 PM
+Prepared normalized member file; member_status is supplemental and not a raw CSV column.
+
+PROVIDERS                                data/normalized/providers.csv                                                                 15
+14-DEC-26 08.34.20.518000 PM
+Prepared normalized provider file; provider_type is supplemental and not a raw CSV column.
+
+ENROLLMENTS                              data/normalized/enrollments.csv                                                              500
+14-DEC-26 08.34.20.577000 PM
+Prepared normalized enrollment file; keys preserved from the Phase II normalized dataset.
+
+CONTRIBUTIONS                            data/normalized/contributions.csv                                                            800
+14-DEC-26 08.34.20.636000 PM
+Prepared normalized contribution-event file; contribution IDs and payment events are supplemental to the 25-column raw file.
+
+CLAIMS                                   data/normalized/claims.csv                                                                   320
+14-DEC-26 08.34.20.678000 PM
+Prepared normalized claims file; claim/provider IDs are supplied by the prepared normalized teaching dataset.
+
+SERVICES                                 data/normalized/services.csv                                                                   6
+14-DEC-26 08.34.20.725000 PM
+Prepared normalized service reference file; service catalogue is supplemental to the raw semicolon-separated service field.
+
+CLAIM_SERVICES                           data/normalized/claim_services.csv                                                           478
+14-DEC-26 08.34.20.768000 PM
+Prepared normalized junction file; quantity is supplemental and not a raw CSV field.
+
+MEMBER_LANGUAGES                         data/normalized/member_languages.csv                                                         732
+14-DEC-26 08.34.20.798000 PM
+Prepared normalized junction file split from semicolon-separated language values.
+
+MEMBER_ACCESSIBILITY_NEEDS               data/normalized/member_accessibility_needs.csv                                               378
+14-DEC-26 08.34.20.858000 PM
+Prepared normalized junction file split from source accessibility values.
+
+
+11 rows selected.
+
+SQL>
+SQL> SELECT COUNT(*) AS task9_audit_entries
+  2  FROM task9_load_audit;
+
+TASK9_AUDIT_ENTRIES
+-------------------
+                 11
+
+1 row selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10I: Multi-table JOIN test - member coverage report
+TASK 10I: Multi-table JOIN test - member coverage report
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT member_id,
+  2         household_id,
+  3         district_name,
+  4         province,
+  5         coverage_period,
+  6         payment_status
+  7  FROM vw_member_coverage_report
+  8  ORDER BY member_id
+  9  FETCH FIRST 15 ROWS ONLY;
+
+MEMBER_I HOUSEH DISTRICT_NAME                            PROVINCE             COVERAGE_PER PAYMENT_ST
+-------- ------ ---------------------------------------- -------------------- ------------ ----------
+MBR00001 HH0001 Nyagatare                                Eastern              CBHI-2024    Paid
+MBR00002 HH0001 Nyagatare                                Eastern              CBHI-2025    Pending
+MBR00003 HH0002 Bugesera                                 Eastern              CBHI-2024    Paid
+MBR00004 HH0002 Bugesera                                 Eastern              CBHI-2025    Paid
+MBR00005 HH0003 Huye                                     Southern             CBHI-2024    Paid
+MBR00006 HH0003 Huye                                     Southern             CBHI-2025    Waived
+MBR00007 HH0004 Kicukiro                                 Kigali               CBHI-2024    Waived
+MBR00008 HH0004 Kicukiro                                 Kigali               CBHI-2025    Waived
+MBR00009 HH0005 Rusizi                                   Western              CBHI-2025    Paid
+MBR00010 HH0005 Rusizi                                   Western              CBHI-2025    Paid
+MBR00011 HH0006 Kicukiro                                 Kigali               CBHI-2024    Paid
+MBR00012 HH0006 Kicukiro                                 Kigali               CBHI-2024    Waived
+MBR00013 HH0007 Gicumbi                                  Northern             CBHI-2024    Waived
+MBR00014 HH0007 Gicumbi                                  Northern             CBHI-2024    Waived
+MBR00015 HH0008 Huye                                     Southern             CBHI-2025    Paid
+
+15 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10J: Multi-table JOIN test - claims, members and providers
+TASK 10J: Multi-table JOIN test - claims, members and providers
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT c.claim_id,
+  2         m.member_id,
+  3         p.provider_name,
+  4         c.claim_status,
+  5         c.claimed_amount_rwf
+  6  FROM claims c
+  7  JOIN enrollments e ON e.enrollment_id = c.enrollment_id
+  8  JOIN members m ON m.member_id = e.member_id
+  9  JOIN providers p ON p.provider_id = c.provider_id
+ 10  ORDER BY c.claim_id
+ 11  FETCH FIRST 15 ROWS ONLY;
+
+CLAIM_ID MEMBER_I PROVIDER_NAME                                                CLAIM_STATUS CLAIMED_AMOUNT_RWF
+-------- -------- ------------------------------------------------------------ ------------ ------------------
+CLM00001 MBR00074 Health Facility 11                                           Paid                     113011
+CLM00002 MBR00123 Health Facility 03                                           Submitted                161309
+CLM00003 MBR00093 Health Facility 12                                           Submitted                169414
+CLM00004 MBR00424 Health Facility 13                                           Rejected                 114782
+CLM00005 MBR00003 Health Facility 09                                           Approved                  35803
+CLM00006 MBR00272 Health Facility 02                                           Rejected                 231159
+CLM00007 MBR00390 Health Facility 09                                           Approved                 126691
+CLM00008 MBR00395 Health Facility 11                                           Approved                  77463
+CLM00009 MBR00028 Health Facility 04                                           Approved                 184632
+CLM00010 MBR00433 Health Facility 15                                           Paid                      51222
+CLM00011 MBR00082 Health Facility 11                                           Submitted                174046
+CLM00012 MBR00187 Health Facility 05                                           Paid                      70898
+CLM00013 MBR00172 Health Facility 10                                           Submitted                 32373
+CLM00014 MBR00380 Health Facility 01                                           Approved                  46430
+CLM00015 MBR00403 Health Facility 01                                           Submitted                 23575
+
+15 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10K: GROUP BY test - members by district and province
+TASK 10K: GROUP BY test - members by district and province
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT d.province,
+  2         d.district_name,
+  3         COUNT(m.member_id) AS total_members,
+  4         ROUND(AVG(m.age_years), 2) AS average_age
+  5  FROM districts d
+  6  JOIN households h ON h.district_id = d.district_id
+  7  JOIN members m ON m.household_id = h.household_id
+  8  GROUP BY d.province, d.district_name
+  9  ORDER BY d.province, d.district_name;
+
+PROVINCE             DISTRICT_NAME                            TOTAL_MEMBERS AVERAGE_AGE
+-------------------- ---------------------------------------- ------------- -----------
+Eastern              Bugesera                                            46       45.74
+Eastern              Nyagatare                                           54       40.28
+Eastern              Rwamagana                                           42       39.93
+Kigali               Gasabo                                              34       42.24
+Kigali               Kicukiro                                            54       41.15
+Kigali               Nyarugenge                                          32       50.13
+Northern             Gicumbi                                             46       44.59
+Northern             Musanze                                             30       43.23
+Southern             Huye                                                46       37.37
+Southern             Muhanga                                             40       37.13
+Western              Rubavu                                              38       41.37
+Western              Rusizi                                              38       46.71
+
+12 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10L: GROUP BY test - claim totals by status
+TASK 10L: GROUP BY test - claim totals by status
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT claim_status,
+  2         COUNT(*) AS total_claims,
+  3         SUM(claimed_amount_rwf) AS total_claimed_rwf,
+  4         ROUND(AVG(claimed_amount_rwf), 2) AS average_claimed_rwf
+  5  FROM claims
+  6  GROUP BY claim_status
+  7  ORDER BY claim_status;
+
+CLAIM_STATUS TOTAL_CLAIMS TOTAL_CLAIMED_RWF AVERAGE_CLAIMED_RWF
+------------ ------------ ----------------- -------------------
+Approved               81          11036106           136248.22
+Paid                   83          10250105           123495.24
+Rejected               79           9986943              126417
+Submitted              77           8869011           115181.96
+
+4 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10M: Subquery test - members above the average age
+TASK 10M: Subquery test - members above the average age
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT member_id,
+  2         age_years,
+  3         sex,
+  4         household_id
+  5  FROM members
+  6  WHERE age_years > (SELECT AVG(age_years) FROM members)
+  7  ORDER BY age_years DESC, member_id
+  8  FETCH FIRST 15 ROWS ONLY;
+
+MEMBER_I  AGE_YEARS SEX        HOUSEH
+-------- ---------- ---------- ------
+MBR00002         85 Male       HH0001
+MBR00095         85 Female     HH0048
+MBR00318         85 Male       HH0159
+MBR00375         85 Female     HH0188
+MBR00463         85 Male       HH0232
+MBR00467         85 Female     HH0234
+MBR00078         84 Male       HH0039
+MBR00138         84 Female     HH0069
+MBR00197         84 Male       HH0099
+MBR00327         84 Male       HH0164
+MBR00454         84 Male       HH0227
+MBR00014         83 Male       HH0007
+MBR00212         83 Female     HH0106
+MBR00270         83 Male       HH0135
+MBR00320         83 Male       HH0160
+
+15 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10N: Correlated subquery test - enrollments with contributions
+TASK 10N: Correlated subquery test - enrollments with contributions
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT e.enrollment_id,
+  2         e.member_id,
+  3         e.coverage_period,
+  4         e.payment_status
+  5  FROM enrollments e
+  6  WHERE EXISTS (
+  7      SELECT 1
+  8      FROM contributions c
+  9      WHERE c.enrollment_id = e.enrollment_id
+ 10  )
+ 11  ORDER BY e.enrollment_id
+ 12  FETCH FIRST 15 ROWS ONLY;
+
+ENROLLME MEMBER_I COVERAGE_PER PAYMENT_ST
+-------- -------- ------------ ----------
+ENR00001 MBR00001 CBHI-2024    Paid
+ENR00002 MBR00002 CBHI-2025    Pending
+ENR00003 MBR00003 CBHI-2024    Paid
+ENR00004 MBR00004 CBHI-2025    Paid
+ENR00005 MBR00005 CBHI-2024    Paid
+ENR00006 MBR00006 CBHI-2025    Waived
+ENR00008 MBR00008 CBHI-2025    Waived
+ENR00009 MBR00009 CBHI-2025    Paid
+ENR00010 MBR00010 CBHI-2025    Paid
+ENR00011 MBR00011 CBHI-2024    Paid
+ENR00013 MBR00013 CBHI-2024    Waived
+ENR00014 MBR00014 CBHI-2024    Waived
+ENR00015 MBR00015 CBHI-2025    Paid
+ENR00017 MBR00017 CBHI-2024    Pending
+ENR00018 MBR00018 CBHI-2025    Pending
+
+15 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10O: Verify all three Phase IV views exist and are valid
+TASK 10O: Verify all three Phase IV views exist and are valid
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT object_name AS view_name,
+  2         status
+  3  FROM user_objects
+  4  WHERE object_type = 'VIEW'
+  5    AND object_name IN (
+  6        'VW_MEMBER_COVERAGE_REPORT',
+  7        'VW_CLAIMS_BY_PROVIDER_STATUS',
+  8        'VW_ACTIVE_MEMBERS_READONLY'
+  9    )
+ 10  ORDER BY object_name;
+
+VIEW_NAME                                                                                                                        STATUS
+-------------------------------------------------------------------------------------------------------------------------------- -------
+VW_ACTIVE_MEMBERS_READONLY                                                                                                       VALID
+VW_CLAIMS_BY_PROVIDER_STATUS                                                                                                     VALID
+VW_MEMBER_COVERAGE_REPORT                                                                                                        VALID
+
+3 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10P: Query the GROUP BY claims summary view
+TASK 10P: Query the GROUP BY claims summary view
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT provider_name,
+  2         claim_status,
+  3         total_claims,
+  4         total_claimed_rwf,
+  5         average_claimed_rwf
+  6  FROM vw_claims_by_provider_status
+  7  ORDER BY provider_name, claim_status
+  8  FETCH FIRST 15 ROWS ONLY;
+
+PROVIDER_NAME                                                CLAIM_STATUS TOTAL_CLAIMS TOTAL_CLAIMED_RWF AVERAGE_CLAIMED_RWF
+------------------------------------------------------------ ------------ ------------ ----------------- -------------------
+Health Facility 01                                           Approved                7            801440           114491.43
+Health Facility 01                                           Paid                    4            568861           142215.25
+Health Facility 01                                           Rejected                9           1040610           115623.33
+Health Facility 01                                           Submitted               4            276938             69234.5
+Health Facility 02                                           Approved                3            371278           123759.33
+Health Facility 02                                           Paid                    4            574792              143698
+Health Facility 02                                           Rejected                6            836133            139355.5
+Health Facility 02                                           Submitted               6            809595            134932.5
+Health Facility 03                                           Approved                3            401212           133737.33
+Health Facility 03                                           Paid                    3            286955            95651.67
+Health Facility 03                                           Rejected                6            817401            136233.5
+Health Facility 03                                           Submitted               5            506074            101214.8
+Health Facility 04                                           Approved                7           1034611           147801.57
+Health Facility 04                                           Paid                    2            270313            135156.5
+Health Facility 04                                           Rejected                6            742514           123752.33
+
+15 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10Q: Query the protected WITH READ ONLY view
+TASK 10Q: Query the protected WITH READ ONLY view
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT member_id,
+  2         household_id,
+  3         member_status
+  4  FROM vw_active_members_readonly
+  5  ORDER BY member_id
+  6  FETCH FIRST 15 ROWS ONLY;
+
+MEMBER_I HOUSEH MEMBER_STA
+-------- ------ ----------
+MBR00002 HH0001 Active
+MBR00012 HH0006 Active
+MBR00013 HH0007 Active
+MBR00015 HH0008 Active
+MBR00019 HH0010 Active
+MBR00020 HH0010 Active
+MBR00025 HH0013 Active
+MBR00030 HH0015 Active
+MBR00031 HH0016 Active
+MBR00032 HH0016 Active
+MBR00034 HH0017 Active
+MBR00036 HH0018 Active
+MBR00041 HH0021 Active
+MBR00042 HH0021 Active
+MBR00047 HH0024 Active
+
+15 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10R: Validate all indexes are valid
+TASK 10R: Validate all indexes are valid
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT status,
+  2         tablespace_name,
+  3         COUNT(*) AS index_count
+  4  FROM user_indexes
+  5  GROUP BY status, tablespace_name
+  6  ORDER BY tablespace_name, status;
+
+STATUS   TABLESPACE_NAME                INDEX_COUNT
+-------- ------------------------------ -----------
+VALID    MS_DATA                                  2
+VALID    MS_IDX                                  25
+
+2 rows selected.
+
+SQL>
+SQL> PROMPT ================================================================
+================================================================
+SQL> PROMPT TASK 10S: Final validation summary
+TASK 10S: Final validation summary
+SQL> PROMPT ================================================================
+================================================================
+SQL>
+SQL> SELECT
+  2      (SELECT COUNT(*) FROM user_constraints
+  3        WHERE table_name IN (
+  4          'DISTRICTS','HOUSEHOLDS','MEMBERS','PROVIDERS','ENROLLMENTS',
+  5          'CONTRIBUTIONS','CLAIMS','SERVICES','CLAIM_SERVICES',
+  6          'MEMBER_LANGUAGES','MEMBER_ACCESSIBILITY_NEEDS'
+  7        )) AS total_constraints,
+  8      (SELECT COUNT(*) FROM user_constraints
+  9        WHERE table_name IN (
+ 10          'DISTRICTS','HOUSEHOLDS','MEMBERS','PROVIDERS','ENROLLMENTS',
+ 11          'CONTRIBUTIONS','CLAIMS','SERVICES','CLAIM_SERVICES',
+ 12          'MEMBER_LANGUAGES','MEMBER_ACCESSIBILITY_NEEDS'
+ 13        )
+ 14        AND status = 'ENABLED'
+ 15        AND validated = 'VALIDATED') AS enabled_validated_constraints,
+ 16      (SELECT COUNT(*) FROM user_constraints
+ 17        WHERE table_name IN (
+ 18          'DISTRICTS','HOUSEHOLDS','MEMBERS','PROVIDERS','ENROLLMENTS',
+ 19          'CONTRIBUTIONS','CLAIMS','SERVICES','CLAIM_SERVICES',
+ 20          'MEMBER_LANGUAGES','MEMBER_ACCESSIBILITY_NEEDS'
+ 21        )
+ 22        AND (status <> 'ENABLED' OR validated <> 'VALIDATED')) AS constraint_issues,
+ 23      (SELECT COUNT(*) FROM user_objects
+ 24        WHERE object_type = 'VIEW'
+ 25          AND status = 'VALID'
+ 26          AND object_name IN (
+ 27            'VW_MEMBER_COVERAGE_REPORT',
+ 28            'VW_CLAIMS_BY_PROVIDER_STATUS',
+ 29            'VW_ACTIVE_MEMBERS_READONLY'
+ 30          )) AS valid_project_views
+ 31  FROM dual;
+
+TOTAL_CONSTRAINTS ENABLED_VALIDATED_CONSTRAINTS CONSTRAINT_ISSUES VALID_PROJECT_VIEWS
+----------------- ----------------------------- ----------------- -------------------
+               85                            85                 0                   3
+
+1 row selected.
+
+SQL>
+SQL> PROMPT Phase IV Task 10 validation script complete.
+Phase IV Task 10 validation script complete.
+SQL> PROMPT Review every PASS/CHECK result and retain screenshots with PDB name visible.
+Review every PASS/CHECK result and retain screenshots with PDB name visible.
+SQL>
