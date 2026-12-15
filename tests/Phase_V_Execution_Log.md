@@ -151,3 +151,15 @@ Before the final object-status check, `tests/99_verify_compilation.sql` was corr
 
 **Script:** `tests/99_verify_compilation.sql`  
 **Observed:** The `USER_OBJECTS` query returned `11 rows selected.` This matches the expected inventory of one package specification, one package body, four standalone functions and five procedures. The individual `STATUS` column values were not included in the shared output, so the inventory count is confirmed but all-objects-`VALID` status remains pending a status summary.
+
+
+## Final object validity summary
+
+**Script:** `tests/99_verify_compilation.sql`  
+**Observed:** The grouped `USER_OBJECTS` status query returned:
+
+| Status | Object count |
+|---|---:|
+| VALID | 11 |
+
+This confirms all 11 expected stored objects (package specification, package body, four functions and five procedures) are present with `STATUS = VALID`. Combined with the earlier `USER_ERRORS` query returning `no rows selected`, final compilation verification is complete.
