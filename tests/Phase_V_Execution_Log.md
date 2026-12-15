@@ -26,6 +26,29 @@ This log records only execution results supplied and confirmed during the local 
 | 11 | `plsql/procedures/03_pr_review_claim.sql` | `SHOW ERRORS PROCEDURE pr_review_claim;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
 | 12 | `plsql/procedures/04_pr_mark_claim_paid.sql` | `SHOW ERRORS PROCEDURE pr_mark_claim_paid;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
 | 13 | `plsql/procedures/05_pr_deactivate_expired_members.sql` | `SHOW ERRORS PROCEDURE pr_deactivate_expired_members;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
+| 14 | `plsql/analytics/01_district_active_member_ranking.sql` | Executed successfully; Oracle returned 12 district rows. Kicukiro led with 26 active members (rank 1); Bugesera and Nyagatare tied with 23 (rank 2); remaining districts ranked through 9. | Executed; result reviewed |
+
+## Analytics 1 — District active-member ranking
+
+**Script:** `plsql/analytics/01_district_active_member_ranking.sql`  
+**Observed:** 12 rows selected. The result ranked districts by active-member count using the displayed `ACTIVE_MEMBER_RANK` values.
+
+| District | Province | Registered members | Active members | Rank |
+|---|---|---:|---:|---:|
+| Kicukiro | Kigali | 54 | 26 | 1 |
+| Bugesera | Eastern | 46 | 23 | 2 |
+| Nyagatare | Eastern | 54 | 23 | 2 |
+| Rwamagana | Eastern | 42 | 20 | 3 |
+| Gicumbi | Northern | 46 | 19 | 4 |
+| Gasabo | Kigali | 34 | 18 | 5 |
+| Nyarugenge | Kigali | 32 | 17 | 6 |
+| Huye | Southern | 46 | 16 | 7 |
+| Rubavu | Western | 38 | 16 | 7 |
+| Muhanga | Southern | 40 | 14 | 8 |
+| Rusizi | Western | 38 | 14 | 8 |
+| Musanze | Northern | 30 | 12 | 9 |
+
+The tied values in this output share ranks (Bugesera/Nyagatare; Huye/Rubavu; Muhanga/Rusizi), consistent with a ranking that does not assign distinct ordinal positions to tied counts.
 
 ## Exact sequence values captured
 
@@ -41,7 +64,6 @@ Oracle reports `LAST_NUMBER` as the next sequence value for these NOCACHE sequen
 Continue appending results here after each local run. Record the command, relevant SQL*Plus output, expected result, actual result, and whether a screenshot has been captured. Do not mark a procedure, function, package, analytics query or test as passed until its actual Oracle output is reviewed.
 
 Pending next:
-- Five procedures
-- Four window-function analytics scripts
-- Functional, invalid-input, rollback, bulk-processing and compilation tests
+- Analytics scripts 2–4
+- Functional, invalid-input, rollback, bulk-processing and final compilation tests
 - Screenshots showing `B_20251SEN055_CYUSA_MS_DB`
