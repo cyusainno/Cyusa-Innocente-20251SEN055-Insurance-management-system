@@ -150,5 +150,3 @@ WHERE object_type = 'VIEW'
     'VW_ACTIVE_MEMBERS_READONLY'
   )
 ORDER BY object_name;
-
-PROMPT Note: views may return no rows until normalized project data is loaded.
