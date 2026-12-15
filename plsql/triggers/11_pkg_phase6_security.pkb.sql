@@ -10,7 +10,7 @@ SET FEEDBACK ON
 CREATE OR REPLACE PACKAGE BODY pkg_phase6_security AS
 
     FUNCTION fn_member_exists_safe (
-        p_member_id IN members.member_id%TYPE
+        p_member_id IN VARCHAR2
     ) RETURN NUMBER
     IS
         v_match_count PLS_INTEGER;
