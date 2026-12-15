@@ -15,7 +15,7 @@ DECLARE
     v_valid_member NUMBER;
     v_injection    NUMBER;
 BEGIN
-    v_valid_member := pkg_phase6_security.fn_member_exists_safe('MBR00001');
+    v_valid_member := CYUSA_ADMIN.pkg_phase6_security.fn_member_exists_safe('MBR00001');
 
     IF v_valid_member <> 1 THEN
         RAISE_APPLICATION_ERROR(-20650, 'Known member lookup did not return 1.');
@@ -23,7 +23,7 @@ BEGIN
 
     -- The input is the literal text: ' OR '1'='1
     -- Static SQL compares it with MEMBER_ID; it cannot change the SQL statement.
-    v_injection := pkg_phase6_security.fn_member_exists_safe(q'[' OR '1'='1]');
+    v_injection := CYUSA_ADMIN.pkg_phase6_security.fn_member_exists_safe(q'[' OR '1'='1]');
 
     IF v_injection <> 0 THEN
         RAISE_APPLICATION_ERROR(-20651, 'SQL-injection test input unexpectedly matched a member.');
