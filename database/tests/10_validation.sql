@@ -224,6 +224,11 @@ SELECT status,
        validated,
        COUNT(*) AS constraint_count
 FROM user_constraints
+WHERE table_name IN (
+    'DISTRICTS','HOUSEHOLDS','MEMBERS','PROVIDERS','ENROLLMENTS',
+    'CONTRIBUTIONS','CLAIMS','SERVICES','CLAIM_SERVICES',
+    'MEMBER_LANGUAGES','MEMBER_ACCESSIBILITY_NEEDS'
+)
 GROUP BY status, validated
 ORDER BY status, validated;
 
