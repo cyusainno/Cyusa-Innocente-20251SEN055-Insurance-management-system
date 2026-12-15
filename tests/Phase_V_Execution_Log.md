@@ -85,7 +85,7 @@ The tied values in this output share ranks (Bugesera/Nyagatare; Huye/Rubavu; Muh
 ## Function test script 1 — Function and coverage checks
 
 **Script:** `tests/01_test_phase5_functions.sql`  
-**Observed:** SQL*Plus reported `PL/SQL procedure successfully completed.` The script runs four coverage cases, compares each standalone function with an independent SQL aggregate, and checks two invalid inputs (reversed date range and unknown enrollment). The individual query result sets were not included in the shared output, so the actual expected-versus-actual values and the two `PASS` messages still need review before marking every assertion as verified.
+**Observed:** SQL*Plus reported `PL/SQL procedure successfully completed.` The invalid-input checks passed: reversed date range rejected with `-20121`, and unknown enrollment rejected with `-20113`. All four independent SQL-versus-function numeric comparisons also matched: MBR00001 contributions 27,000 RWF; MBR00003 claim count 1; CLM00005 service quantity 5; PRV011 claim total 3,442,462 RWF.
 
 ## Workflow test script 2 — Successful workflow and savepoint rollback
 
@@ -130,10 +130,9 @@ Oracle reports `LAST_NUMBER` as the next sequence value for these NOCACHE sequen
 Continue appending results here after each local run. Record the command, relevant SQL*Plus output, expected result, actual result, and whether a screenshot has been captured. Do not mark a procedure, function, package, analytics query or test as passed until its actual Oracle output is reviewed.
 
 Pending next:
-- Review detailed output for Analytics 2 (`LAG` comparisons), Analytics 3 (running totals) and Analytics 4 (provider ranking/`LEAD`)
-- Review individual expected-versus-actual outputs from function tests
-- Final evidence screenshots and review of detailed function/analytics outputs
-- Screenshots showing `B_20251SEN055_CYUSA_MS_DB`
+- Complete the provider-level summary and interpretation for Analytics 4 (`RANK` / `LEAD`)
+- Capture genuine screenshots in `screenshots/Phase_V_Screenshot_Evidence_Cyusa_Innocente/`, showing `B_20251SEN055_CYUSA_MS_DB`
+- Final consistency review of the execution log and test-results register
 
 
 ## Final compilation script correction
