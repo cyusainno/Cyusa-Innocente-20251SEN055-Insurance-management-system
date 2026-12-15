@@ -20,11 +20,6 @@ SAVEPOINT sp_phase6_rule_test;
 BEGIN
     DBMS_SESSION.SET_IDENTIFIER('PHASE6_RULE_TEST');
 
-    -- This is a temporary test-calendar entry for the upcoming month.
-    -- It is removed by the rollback below; it is not represented as an official Rwanda holiday.
-    INSERT INTO holidays (holiday_date, holiday_name, is_public_holiday)
-    VALUES (DATE '2027-01-02', 'PHASE VI TEST HOLIDAY - NOT AN OFFICIAL HOLIDAY', 'Y');
-
     pkg_phase6_policy.set_test_date(DATE '2027-01-03');
 
     IF pkg_phase6_policy.fn_is_dml_prohibited_day(DATE '2027-01-03') <> 0 THEN
@@ -114,7 +109,7 @@ BEGIN
             END IF;
     END;
 
-    -- The holiday is in the next calendar month and falls on a weekend.
+    -- 2 January 2027 is listed in the Rwanda public-holiday calendar and falls on Saturday.
     pkg_phase6_policy.set_test_date(DATE '2027-01-02');
 
     BEGIN
@@ -146,7 +141,8 @@ BEGIN
 END;
 /
 
--- Roll back all business/test data. Autonomous audit rows are intentionally retained.
+-- Roll back all business/test data. The seeded public-holiday calendar remains intact;
+-- autonomous audit rows are intentionally retained.
 ROLLBACK TO sp_phase6_rule_test;
 
 BEGIN
