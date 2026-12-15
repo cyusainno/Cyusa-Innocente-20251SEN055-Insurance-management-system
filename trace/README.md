@@ -33,6 +33,6 @@ tkprof "FULL_PATH_TO_TRANSACTION_B.trc" "FULL_REPOSITORY_PATH\trace\phase6_trans
 
 Replace the placeholders with the actual paths. Do not invent trace paths. Commit both generated `.prf` files to this folder after reviewing them.
 
-## Comparison report
+## Completed comparison
 
-Compare the SQL statements in both TKPROF reports using parse, execute and fetch counts and CPU/elapsed times. Also compare disk reads and buffer gets where reported. Explain which workload is more expensive and identify an evidence-based optimization. Do not fill the comparison with estimated numbers; use the measured TKPROF output.
+The measured comparison is recorded in [phase6_tkprof_comparison.md](phase6_tkprof_comparison.md). It includes parse, execute and fetch counts, CPU/elapsed time, disk reads, query/current buffer gets, rows processed, interpretation and limitations. The local `.prf` outputs still need to be committed after generation.
