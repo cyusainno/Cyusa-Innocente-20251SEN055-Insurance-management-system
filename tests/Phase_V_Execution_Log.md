@@ -89,7 +89,7 @@ The tied values in this output share ranks (Bugesera/Nyagatare; Huye/Rubavu; Muh
 **Script:** `tests/02_test_phase5_workflows.sql`  
 **Observed:** SQL*Plus reported `PL/SQL procedure successfully completed.` followed by `Successful-workflow test data rolled back by the calling session.` Because each workflow check raises an unhandled application error on failure, successful block completion confirms the contribution insert, claim and service-line insertion, review transition, payment transition, and bulk-expiry assertion all completed. The script then rolled back to its test savepoint.
 
-Expected `PASS:` messages from this script:
+Workflow assertions confirmed by successful completion:
 - Contribution inserted with generated contribution ID.
 - Claim and service line inserted with generated claim ID.
 - Claim reviewed from Submitted to Approved.
