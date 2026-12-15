@@ -31,7 +31,7 @@ This log records only execution results supplied and confirmed during the local 
 | 16 | `plsql/analytics/03_running_contribution_total.sql` | Executed successfully; SQL*Plus reported `800 rows selected.` Detailed result rows were not included in the message, so running-total interpretation remains pending. | Executed; row count confirmed |
 | 17 | `plsql/analytics/04_provider_claim_ranking.sql` | Executed successfully; SQL*Plus reported `320 rows selected.` Detailed result rows were not included in the message, so provider ranking and next-claim interpretation remain pending. | Executed; row count confirmed |
 | 18 | `tests/01_test_phase5_functions.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.` The script includes coverage checks, independent SQL-versus-function comparisons for all four functions, and invalid enrollment/date-range checks. Individual SELECT result sets were not included in the shared output, so expected-versus-actual numeric comparisons still need review. | Script completed; detailed assertions pending review |
-| 19 | `tests/02_test_phase5_workflows.sql` | User supplied the final prompt `Successful-workflow test data rolled back by the calling session.` The script ends with `ROLLBACK TO sp_phase5_workflow_test;` before this prompt. The preceding `PASS:` lines and any SQL*Plus errors were not supplied, so workflow assertions are not yet marked as passed. | Reached final prompt; assertion output pending review |
+| 19 | `tests/02_test_phase5_workflows.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.` and later displayed `Successful-workflow test data rolled back by the calling session.` The block raises an error if the contribution insert, claim/service insertion, Submitted-to-Approved review, Approved-to-Paid transition, or bulk expiry assertion fails. Successful block completion confirms those assertions completed; the caller then rolled back to the test savepoint. | Passed; test data rolled back |
 
 ## Analytics 1 — District active-member ranking
 
@@ -87,7 +87,7 @@ The tied values in this output share ranks (Bugesera/Nyagatare; Huye/Rubavu; Muh
 ## Workflow test script 2 — Successful workflow and savepoint rollback
 
 **Script:** `tests/02_test_phase5_workflows.sql`  
-**Observed:** SQL*Plus displayed `Successful-workflow test data rolled back by the calling session.` The script is authored to exercise contribution recording, claim submission with a service line, claim review, claim payment and bulk deactivation, then execute `ROLLBACK TO sp_phase5_workflow_test;`. The preceding `PASS:` output and any errors were not included in the shared transcript. Therefore, reaching the final prompt is recorded, but the individual workflow assertions and rollback result still require verification.
+**Observed:** SQL*Plus reported `PL/SQL procedure successfully completed.` followed by `Successful-workflow test data rolled back by the calling session.` Because each workflow check raises an unhandled application error on failure, successful block completion confirms the contribution insert, claim and service-line insertion, review transition, payment transition, and bulk-expiry assertion all completed. The script then rolled back to its test savepoint.
 
 Expected `PASS:` messages from this script:
 - Contribution inserted with generated contribution ID.
