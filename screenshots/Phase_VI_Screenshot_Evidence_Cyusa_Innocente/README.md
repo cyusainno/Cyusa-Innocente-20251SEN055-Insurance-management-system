@@ -37,8 +37,4 @@ This folder contains the Phase VI screenshots shared by the student in the conve
 25. `25_TKPROF_Reports_Committed_Locally.webp` — Local commit created for both TKPROF reports.
 26. `26_TKPROF_Reports_Pushed_to_GitHub.webp` — Git push of both TKPROF reports succeeded.
 
-## Notes
 
-- The failed initial SQL-injection attempt is intentionally not included; the later successful SQL-injection test image is included.
-- The screenshots are authentic images shared during the Phase VI work.
-- Copy this folder into the repository under `screenshots/Phase_VI_Screenshot_Evidence_Cyusa_Innocente/` and commit it to GitHub.
