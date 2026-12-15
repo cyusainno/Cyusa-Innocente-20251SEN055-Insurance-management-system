@@ -72,8 +72,6 @@ A read-only check of the committed CSV files confirmed:
 - No missing parent references across the 11 normalized datasets.
 - Values fit the final table CHECK domains and data types.
 
-The actual Oracle inserts still need successful execution and database-side validation.
-
 ## Supporting scripts
 
 - `database/dml/07_create_import_tables.sql`
