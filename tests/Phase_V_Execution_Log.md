@@ -208,3 +208,19 @@ This confirms all 11 expected stored objects (package specification, package bod
 | `FN_MEMBER_CLAIM_COUNT` | MBR00003 | 1 | 1 | Match |
 | `FN_CLAIM_SERVICE_QUANTITY_TOTAL` | CLM00005 | 5 | 5 | Match |
 | `FN_PROVIDER_CLAIM_TOTAL` | PRV011 | 3,442,462 RWF | 3,442,462 RWF | Match |
+
+
+## Analytics 2 — Monthly contribution comparison by payment method
+
+**Script:** `plsql/analytics/02_monthly_contribution_comparison.sql`  
+**Original execution:** 91 rows selected.  
+**Summary query output:**
+
+| Payment method | Months reported | Total collected (RWF) | Highest monthly total (RWF) | Months increased | Months decreased |
+|---|---:|---:|---:|---:|---:|
+| Bank | 31 | 2,040,000 | 130,000 | 13 | 16 |
+| Cash | 29 | 1,812,000 | 141,000 | 13 | 13 |
+| Mobile Money | 31 | 2,020,000 | 207,000 | 16 | 14 |
+| **Total** | **91** | **5,872,000** | — | **42** | **43** |
+
+**Business interpretation:** Bank has the highest total contribution collection at 2,040,000 RWF, narrowly ahead of Mobile Money at 2,020,000 RWF. Mobile Money has the highest monthly peak (207,000 RWF) and the greatest number of month-to-month increases (16). Cash has the lowest total (1,812,000 RWF). These figures describe this project's stored dataset and do not establish a general trend outside it.

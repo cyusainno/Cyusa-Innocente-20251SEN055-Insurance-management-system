@@ -25,7 +25,7 @@ This register reflects the local Oracle outputs shared and reviewed so far. Scre
 | Script | SQL*Plus result | Review status |
 |---|---:|---|
 | `01_district_active_member_ranking.sql` | 12 rows selected | Detailed output reviewed and recorded. Kicukiro ranked first with 26 active members; Bugesera and Nyagatare tied at rank 2 with 23 each. |
-| `02_monthly_contribution_comparison.sql` | 91 rows selected | Executed; detailed month-by-month output still needs interpretation. |
+| `02_monthly_contribution_comparison.sql` | 91 rows selected | Reviewed by payment method: Bank 2,040,000 RWF (31 months); Cash 1,812,000 RWF (29); Mobile Money 2,020,000 RWF (31). Mobile Money had the largest monthly peak (207,000 RWF) and most increases (16). Total across methods: 5,872,000 RWF. |
 | `03_running_contribution_total.sql` | 800 rows selected | Executed; detailed running-total output still needs interpretation. |
 | `04_provider_claim_ranking.sql` | 320 rows selected | Executed; provider ranking and next-claim-date output still needs interpretation. |
 
