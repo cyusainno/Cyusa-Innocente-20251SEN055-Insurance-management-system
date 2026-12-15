@@ -35,7 +35,7 @@ The function test script completed successfully. Before final sign-off, review t
 - Member contribution total.
 - Member claim count.
 - Claim service quantity total.
-- Provider claim total.
+- Provider claim total — **verified** for provider `PRV011`: expected 3,442,462 RWF; actual 3,442,462 RWF.
 
 Also retain the coverage test output and the two invalid-input PASS messages (reversed date range and unknown enrollment) in the screenshot evidence.
 

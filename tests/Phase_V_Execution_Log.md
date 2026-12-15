@@ -163,3 +163,12 @@ Before the final object-status check, `tests/99_verify_compilation.sql` was corr
 | VALID | 11 |
 
 This confirms all 11 expected stored objects (package specification, package body, four functions and five procedures) are present with `STATUS = VALID`. Combined with the earlier `USER_ERRORS` query returning `no rows selected`, final compilation verification is complete.
+
+
+## Function numerical comparison — Provider claim total
+
+**Test:** `FN_PROVIDER_CLAIM_TOTAL('PRV011')`  
+**Independent SQL expected value:** 3,442,462 RWF  
+**Function actual value:** 3,442,462 RWF  
+**Observed:** Expected and actual values match exactly.  
+**Status:** Verified.
