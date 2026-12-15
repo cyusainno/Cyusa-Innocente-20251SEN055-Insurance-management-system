@@ -145,3 +145,9 @@ Before the final object-status check, `tests/99_verify_compilation.sql` was corr
 
 **Script:** `tests/99_verify_compilation.sql`  
 **Observed:** The `USER_ERRORS` query for `PKG_CBHI_RULES`, all four standalone functions, and all five procedures returned `no rows selected`. This confirms Oracle currently reports no stored compilation errors for the listed objects. The separate `USER_OBJECTS` result still needs to be reviewed to confirm each expected object is present and has `STATUS = VALID`.
+
+
+## Final USER_OBJECTS inventory
+
+**Script:** `tests/99_verify_compilation.sql`  
+**Observed:** The `USER_OBJECTS` query returned `11 rows selected.` This matches the expected inventory of one package specification, one package body, four standalone functions and five procedures. The individual `STATUS` column values were not included in the shared output, so the inventory count is confirmed but all-objects-`VALID` status remains pending a status summary.
