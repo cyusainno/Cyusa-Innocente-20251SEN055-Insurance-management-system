@@ -18,6 +18,7 @@ This log records only execution results supplied and confirmed during the local 
 | 3 | `plsql/packages/01_pkg_cbhi_rules.pks.sql` | `SHOW ERRORS PACKAGE pkg_cbhi_rules;` returned `No errors.` | No compile errors reported |
 | 4 | `plsql/packages/02_pkg_cbhi_rules.pkb.sql` | `SHOW ERRORS PACKAGE BODY pkg_cbhi_rules;` returned `No errors.` (The same check was run twice.) | No compile errors reported |
 | 5 | `plsql/functions/01_fn_member_contribution_total.sql` | `Function created.`; `SHOW ERRORS FUNCTION fn_member_contribution_total;` returned `No errors.` (The check was run twice.) | Confirmed |
+| 6 | `plsql/functions/02_fn_member_claim_count.sql` | `Function created.`; `SHOW ERRORS FUNCTION fn_member_claim_count;` returned `No errors.` (The check was run twice.) | Confirmed |
 
 ## Exact sequence values captured
 
@@ -33,7 +34,6 @@ Oracle reports `LAST_NUMBER` as the next sequence value for these NOCACHE sequen
 Continue appending results here after each local run. Record the command, relevant SQL*Plus output, expected result, actual result, and whether a screenshot has been captured. Do not mark a procedure, function, package, analytics query or test as passed until its actual Oracle output is reviewed.
 
 Pending next:
-- `plsql/functions/02_fn_member_claim_count.sql`
 - `plsql/functions/03_fn_claim_service_quantity_total.sql`
 - `plsql/functions/04_fn_provider_claim_total.sql`
 - Five procedures
