@@ -224,3 +224,19 @@ This confirms all 11 expected stored objects (package specification, package bod
 | **Total** | **91** | **5,872,000** | — | **42** | **43** |
 
 **Business interpretation:** Bank has the highest total contribution collection at 2,040,000 RWF, narrowly ahead of Mobile Money at 2,020,000 RWF. Mobile Money has the highest monthly peak (207,000 RWF) and the greatest number of month-to-month increases (16). Cash has the lowest total (1,812,000 RWF). These figures describe this project's stored dataset and do not establish a general trend outside it.
+
+
+## Analytics 3 — Running contribution totals by payment method
+
+**Script:** `plsql/analytics/03_running_contribution_total.sql`  
+**Original execution:** 800 contribution rows selected.  
+**Summary query output:**
+
+| Payment method | Contribution count | Total collected (RWF) | Final running total (RWF) | First payment | Last payment |
+|---|---:|---:|---:|---|---|
+| Bank | 280 | 2,040,000 | 2,040,000 | 31-Jan-2024 | 30-Jul-2026 |
+| Cash | 254 | 1,812,000 | 1,812,000 | 08-Feb-2024 | 23-Aug-2026 |
+| Mobile Money | 266 | 2,020,000 | 2,020,000 | 22-Feb-2024 | 04-Sep-2026 |
+| **Total** | **800** | **5,872,000** | — | — | — |
+
+**Business interpretation:** Bank has the most contribution events (280) and the highest cumulative collections (2,040,000 RWF), narrowly above Mobile Money (2,020,000 RWF from 266 events). Cash has 254 events and 1,812,000 RWF. The final running total in each payment-method partition equals that method's total collected, which is the expected behaviour of the cumulative `SUM OVER` calculation. Records span January 2024 through September 2026.
