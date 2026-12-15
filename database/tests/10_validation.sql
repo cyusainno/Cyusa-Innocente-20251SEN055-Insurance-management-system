@@ -437,4 +437,3 @@ SELECT
 FROM dual;
 
 PROMPT Phase IV Task 10 validation script complete.
-PROMPT Review every PASS/CHECK result and retain screenshots with PDB name visible.
