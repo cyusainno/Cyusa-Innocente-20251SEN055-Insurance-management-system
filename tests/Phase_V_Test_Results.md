@@ -33,7 +33,7 @@ This register reflects the local Oracle outputs shared and reviewed so far. Scre
 
 The function test script completed successfully. Before final sign-off, review the four SQL result sets and confirm that each `EXPECTED_VALUE` equals its corresponding `ACTUAL_VALUE`:
 - Member contribution total — **verified** for member `MBR00001`: expected 27,000 RWF; actual 27,000 RWF.
-- Member claim count.
+- Member claim count — **verified** for member `MBR00003`: expected 1; actual 1.
 - Claim service quantity total.
 - Provider claim total — **verified** for provider `PRV011`: expected 3,442,462 RWF; actual 3,442,462 RWF.
 

@@ -181,3 +181,12 @@ This confirms all 11 expected stored objects (package specification, package bod
 **Function actual value:** 27,000 RWF  
 **Observed:** Expected and actual values match exactly.  
 **Status:** Verified.
+
+
+## Function numerical comparison — Member claim count
+
+**Test:** `FN_MEMBER_CLAIM_COUNT('MBR00003')`  
+**Independent SQL expected value:** 1 claim  
+**Function actual value:** 1 claim  
+**Observed:** Expected and actual values match exactly.  
+**Status:** Verified.
