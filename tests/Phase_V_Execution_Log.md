@@ -30,6 +30,7 @@ This log records only execution results supplied and confirmed during the local 
 | 15 | `plsql/analytics/02_monthly_contribution_comparison.sql` | Executed successfully; SQL*Plus reported `91 rows selected.` Detailed result rows were not included in the message, so trend interpretation remains pending. | Executed; row count confirmed |
 | 16 | `plsql/analytics/03_running_contribution_total.sql` | Executed successfully; SQL*Plus reported `800 rows selected.` Detailed result rows were not included in the message, so running-total interpretation remains pending. | Executed; row count confirmed |
 | 17 | `plsql/analytics/04_provider_claim_ranking.sql` | Executed successfully; SQL*Plus reported `320 rows selected.` Detailed result rows were not included in the message, so provider ranking and next-claim interpretation remain pending. | Executed; row count confirmed |
+| 18 | `tests/01_test_phase5_functions.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.` The script includes coverage checks, independent SQL-versus-function comparisons for all four functions, and invalid enrollment/date-range checks. Individual SELECT result sets were not included in the shared output, so expected-versus-actual numeric comparisons still need review. | Script completed; detailed assertions pending review |
 
 ## Analytics 1 — District active-member ranking
 
@@ -77,6 +78,11 @@ The tied values in this output share ranks (Bugesera/Nyagatare; Huye/Rubavu; Muh
 | Running contribution total | 800 |
 | Provider claim ranking | 320 |
 
+## Function test script 1 — Function and coverage checks
+
+**Script:** `tests/01_test_phase5_functions.sql`  
+**Observed:** SQL*Plus reported `PL/SQL procedure successfully completed.` The script runs four coverage cases, compares each standalone function with an independent SQL aggregate, and checks two invalid inputs (reversed date range and unknown enrollment). The individual query result sets were not included in the shared output, so the actual expected-versus-actual values and the two `PASS` messages still need review before marking every assertion as verified.
+
 ## Exact sequence values captured
 
 | Sequence | Increment | LAST_NUMBER reported by Oracle | Next generated identifier |
@@ -92,6 +98,6 @@ Continue appending results here after each local run. Record the command, releva
 
 Pending next:
 - Review detailed output for Analytics 2 (`LAG` comparisons), Analytics 3 (running totals) and Analytics 4 (provider ranking/`LEAD`)
-- Functional, invalid-input, rollback, bulk-processing and final compilation tests
-- Functional, invalid-input, rollback, bulk-processing and final compilation tests
+- Review individual expected-versus-actual outputs from function tests
+- Workflow, invalid-input/rollback, bulk-processing and final compilation tests
 - Screenshots showing `B_20251SEN055_CYUSA_MS_DB`
