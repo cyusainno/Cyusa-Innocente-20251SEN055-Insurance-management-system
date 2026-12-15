@@ -172,3 +172,12 @@ This confirms all 11 expected stored objects (package specification, package bod
 **Function actual value:** 3,442,462 RWF  
 **Observed:** Expected and actual values match exactly.  
 **Status:** Verified.
+
+
+## Function numerical comparison — Member contribution total
+
+**Test:** `FN_MEMBER_CONTRIBUTION_TOTAL('MBR00001')`  
+**Independent SQL expected value:** 27,000 RWF  
+**Function actual value:** 27,000 RWF  
+**Observed:** Expected and actual values match exactly.  
+**Status:** Verified.
