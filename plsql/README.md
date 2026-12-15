@@ -38,6 +38,7 @@ The selected subprograms solve concrete operations on the existing CBHI tables.
 | `FN_MEMBER_CONTRIBUTION_TOTAL` | How much contribution has been recorded for a member in a selected date range? | Returns the sum in RWF; returns zero when no contribution exists. |
 | `FN_MEMBER_CLAIM_COUNT` | How many claims are associated with a member's enrollment? | Returns the claim count. |
 | `FN_CLAIM_SERVICE_QUANTITY_TOTAL` | What total service quantity is recorded across a claim's service lines? | Returns the sum of quantities; returns zero when the claim has no service lines. |
+| `FN_PROVIDER_CLAIM_TOTAL` | What value of claims has been submitted to a provider during a selected date range? | Returns the sum of claim amounts in RWF; returns zero when no claims exist. |
 
 ### 2.3 Package and visibility
 
@@ -131,14 +132,14 @@ The tests will use controlled dates and existing IDs confirmed in the Phase IV d
 
 ## 6. Execution order
 
-1. `plsql/setup/01_create_sequences.sql`
-2. `plsql/packages/01_pkg_cbhi_rules.pks.sql`
-3. `plsql/packages/02_pkg_cbhi_rules.pkb.sql`
-4. Numbered standalone function scripts in `plsql/functions/`
-5. Numbered procedure scripts in `plsql/procedures/`
-6. Window queries in `plsql/analytics/`
-7. Test scripts in `tests/`
-8. `plsql/tests/99_verify_compilation.sql`
+1. `plsql/setup/00_verify_environment.sql`
+2. `plsql/setup/01_create_sequences.sql`
+3. `plsql/packages/01_pkg_cbhi_rules.pks.sql`
+4. `plsql/packages/02_pkg_cbhi_rules.pkb.sql`
+5. Numbered standalone function scripts in `plsql/functions/`
+6. Numbered procedure scripts in `plsql/procedures/`
+7. Window queries in `plsql/analytics/`
+8. Test scripts in `tests/`, followed by `tests/99_verify_compilation.sql`
 
 Every SQL/PLSQL script will begin with the identity header required by the Phase V brief: student name, student ID, group and project name. Code comments will explain non-obvious business rules, transaction boundaries and bulk-processing steps.
 
