@@ -12,13 +12,14 @@
 Run these scripts as `CYUSA_ADMIN` while connected to the assigned PDB:
 
 1. `01_create_holidays_and_audit_tables.sql`
-2. `02_pkg_phase6_audit.pks.sql`
-3. `03_pkg_phase6_audit.pkb.sql`
-4. `04_pkg_phase6_policy.pks.sql`
-5. `05_pkg_phase6_policy.pkb.sql`
-6. `06_create_phase6_context.sql`
-7. `07_create_simple_guard_triggers.sql`
-8. `08_create_claims_compound_trigger.sql`
+2. `09_seed_rwanda_january_2027_holidays.sql` (initial calendar load for the current upcoming month)
+3. `02_pkg_phase6_audit.pks.sql`
+4. `03_pkg_phase6_audit.pkb.sql`
+5. `04_pkg_phase6_policy.pks.sql`
+6. `05_pkg_phase6_policy.pkb.sql`
+7. `06_create_phase6_context.sql`
+8. `07_create_simple_guard_triggers.sql`
+9. `08_create_claims_compound_trigger.sql`
 
 The Phase IV tables are not recreated or modified. The triggers protect the 11 existing operational tables. `HOLIDAYS` is maintained by an authorized calendar administrator, while `PHASE6_AUDIT_LOG` is written only through the autonomous audit package.
 
@@ -33,3 +34,5 @@ Audit rows are written in autonomous transactions. Therefore, a denied DML state
 ## Upcoming-month holiday window
 
 The upcoming month begins at `ADD_MONTHS(TRUNC(SYSDATE,'MM'),1)` and ends before `ADD_MONTHS(TRUNC(SYSDATE,'MM'),2)`. This half-open date range correctly handles December-to-January and leap-year transitions. See `queries/phase6_audit_log_queries.sql` for the upcoming holiday calendar query.
+
+The initial January 2027 calendar seed records New Year's Day (1 January), the Day after New Year's Day (2 January), and the observed holiday on 4 January. Presidential Order No. 062/01 of 19/10/2022 lists 1 and 2 January in Article 27 and provides the following-working-day rule in Article 28. The dates should be maintained by an authorized calendar administrator when future official dates are announced.
