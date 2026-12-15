@@ -24,9 +24,7 @@ SET LINESIZE 220
 SET PAGESIZE 100
 WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
 
-PROMPT ================================================================
 PROMPT IDENTITY AND CONNECTION
-PROMPT ================================================================
 SHOW USER
 SHOW CON_NAME
 
@@ -143,7 +141,4 @@ SELECT dest_id, status, destination, error
  WHERE dest_id = 1;
 
 PROMPT ================================================================
-PROMPT EXPECTED EM EXPRESS URL (if supported): https://localhost:5555/em
-PROMPT Capture screenshots showing the PDB name, CYUSA_ADMIN and tablespaces.
-PROMPT If EM Express is unavailable, use SQL Developer DBA panel.
 PROMPT ================================================================
