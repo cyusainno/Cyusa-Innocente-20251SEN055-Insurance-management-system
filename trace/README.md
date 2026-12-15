@@ -35,4 +35,4 @@ Replace the placeholders with the actual paths. Do not invent trace paths. Commi
 
 ## Completed comparison
 
-The measured comparison is recorded in [phase6_tkprof_comparison.md](phase6_tkprof_comparison.md). It includes parse, execute and fetch counts, CPU/elapsed time, disk reads, query/current buffer gets, rows processed, interpretation and limitations. The local `.prf` outputs still need to be committed after generation.
+The measured comparison is recorded in [phase6_tkprof_comparison.md](phase6_tkprof_comparison.md). It includes parse, execute and fetch counts, CPU/elapsed time, disk reads, query/current buffer gets, rows processed, interpretation and limitations. Both formatted TKPROF reports, `phase6_transaction_a.prf` and `phase6_transaction_b.prf`, have been committed to this folder on the `main` branch.
