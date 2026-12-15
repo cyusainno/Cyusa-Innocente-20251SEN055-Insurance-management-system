@@ -83,4 +83,3 @@ FROM user_tab_columns
 WHERE table_name = 'STG_MUTUELLE_RAW'
 ORDER BY column_id;
 
-PROMPT Next: load the CSV with SQL*Loader using database/dml/05_staging_load.ctl.
