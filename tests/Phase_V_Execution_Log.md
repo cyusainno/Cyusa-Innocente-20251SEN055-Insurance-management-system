@@ -31,6 +31,7 @@ This log records only execution results supplied and confirmed during the local 
 | 16 | `plsql/analytics/03_running_contribution_total.sql` | Executed successfully; SQL*Plus reported `800 rows selected.` Detailed result rows were not included in the message, so running-total interpretation remains pending. | Executed; row count confirmed |
 | 17 | `plsql/analytics/04_provider_claim_ranking.sql` | Executed successfully; SQL*Plus reported `320 rows selected.` Detailed result rows were not included in the message, so provider ranking and next-claim interpretation remain pending. | Executed; row count confirmed |
 | 18 | `tests/01_test_phase5_functions.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.` The script includes coverage checks, independent SQL-versus-function comparisons for all four functions, and invalid enrollment/date-range checks. Individual SELECT result sets were not included in the shared output, so expected-versus-actual numeric comparisons still need review. | Script completed; detailed assertions pending review |
+| 19 | `tests/02_test_phase5_workflows.sql` | User supplied the final prompt `Successful-workflow test data rolled back by the calling session.` The script ends with `ROLLBACK TO sp_phase5_workflow_test;` before this prompt. The preceding `PASS:` lines and any SQL*Plus errors were not supplied, so workflow assertions are not yet marked as passed. | Reached final prompt; assertion output pending review |
 
 ## Analytics 1 — District active-member ranking
 
@@ -82,6 +83,18 @@ The tied values in this output share ranks (Bugesera/Nyagatare; Huye/Rubavu; Muh
 
 **Script:** `tests/01_test_phase5_functions.sql`  
 **Observed:** SQL*Plus reported `PL/SQL procedure successfully completed.` The script runs four coverage cases, compares each standalone function with an independent SQL aggregate, and checks two invalid inputs (reversed date range and unknown enrollment). The individual query result sets were not included in the shared output, so the actual expected-versus-actual values and the two `PASS` messages still need review before marking every assertion as verified.
+
+## Workflow test script 2 — Successful workflow and savepoint rollback
+
+**Script:** `tests/02_test_phase5_workflows.sql`  
+**Observed:** SQL*Plus displayed `Successful-workflow test data rolled back by the calling session.` The script is authored to exercise contribution recording, claim submission with a service line, claim review, claim payment and bulk deactivation, then execute `ROLLBACK TO sp_phase5_workflow_test;`. The preceding `PASS:` output and any errors were not included in the shared transcript. Therefore, reaching the final prompt is recorded, but the individual workflow assertions and rollback result still require verification.
+
+Expected `PASS:` messages from this script:
+- Contribution inserted with generated contribution ID.
+- Claim and service line inserted with generated claim ID.
+- Claim reviewed from Submitted to Approved.
+- Payment confirmed from Approved to Paid.
+- Bulk procedure updated one or more expired members.
 
 ## Exact sequence values captured
 
