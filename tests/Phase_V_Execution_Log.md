@@ -25,6 +25,7 @@ This log records only execution results supplied and confirmed during the local 
 | 10 | `plsql/procedures/02_pr_submit_claim.sql` | `SHOW ERRORS PROCEDURE pr_submit_claim;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
 | 11 | `plsql/procedures/03_pr_review_claim.sql` | `SHOW ERRORS PROCEDURE pr_review_claim;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
 | 12 | `plsql/procedures/04_pr_mark_claim_paid.sql` | `SHOW ERRORS PROCEDURE pr_mark_claim_paid;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
+| 13 | `plsql/procedures/05_pr_deactivate_expired_members.sql` | `SHOW ERRORS PROCEDURE pr_deactivate_expired_members;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
 
 ## Exact sequence values captured
 
