@@ -68,6 +68,20 @@ The validation script checks all 11 foreign-key relationships:
 
 Expected orphan count for every relationship: **0**.
 
+## 3A. Location consistency exception
+
+A comparison between `STG_MUTUELLE_CLEAN` and the final normalized household/member records identified one location inconsistency.
+
+| Member ID | Household | Cleaned staging location | Final location |
+|---|---|---|---|
+| MBR00028 | HH0014 | Gasabo, Kigali | Rusizi, Western |
+
+Review of the raw staging records showed that MBR00027 and MBR00028 share household HH0014 but have different district entries. The final household location is Rusizi, Western.
+
+The correct residence could not be independently established. No member or household records were modified.
+
+The issue was recorded in `DATA_CLEANING_AUDIT` under audit ID 21, with `ROWS_AFFECTED = 0`. It remains pending verification.
+
 ## 4. Constraint validation
 
 The script queries Oracle `USER_CONSTRAINTS` for all 11 final tables. Required status:
@@ -96,14 +110,19 @@ The validation script and companion query file demonstrate:
 
 The main population tables contain 250 households, 500 members, 500 enrollments, 800 contributions and 320 claims.
 
-## 6. Execution evidence still required
+## 6. Execution evidence and final validation status
 
-The expected counts above are design/load targets. They become verified Task 10 results only after the user executes `database/tests/10_validation.sql` in the local Oracle PDB and captures:
-- all 11 import-to-final count comparisons showing PASS / difference 0;
-- 11 orphan checks showing 0;
-- constraint summary and detailed status showing ENABLED / VALIDATED;
-- join, GROUP BY and subquery results;
-- three valid project views;
-- final validation summary.
+The local Oracle execution of `database/tests/10_validation.sql` was completed and reviewed in PDB `B_20251SEN055_CYUSA_MS_DB`.
 
-Do not state Task 10 is complete until the live Oracle output has been reviewed.
+Verified results:
+- Raw staging: 501 rows.
+- Clean staging: 500 rows.
+- Final members: 500 rows.
+- All 11 normalized import-to-final table counts matched.
+- All 11 foreign-key orphan checks returned zero.
+- 85 project-table constraints were ENABLED and VALIDATED.
+- All 3 project views were VALID.
+- JOIN, GROUP BY and subquery tests executed successfully.
+- One geographical consistency exception was documented in `DATA_CLEANING_AUDIT`, audit ID 21.
+
+Task 10 validation checks passed. One location consistency exception remains documented and pending independent verification.
