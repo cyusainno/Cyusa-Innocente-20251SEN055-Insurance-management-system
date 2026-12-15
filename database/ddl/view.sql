@@ -151,5 +151,4 @@ WHERE object_type = 'VIEW'
   )
 ORDER BY object_name;
 
-PROMPT Phase IV Task 6 view creation and query script complete.
 PROMPT Note: views may return no rows until normalized project data is loaded.
