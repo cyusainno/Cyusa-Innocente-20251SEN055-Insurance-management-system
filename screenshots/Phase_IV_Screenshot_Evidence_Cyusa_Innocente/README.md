@@ -28,6 +28,4 @@ Task 4 CASCADE and SET NULL tests were reported completed, but screenshots of th
 
 Task 5 also requires the before-index execution plan. The after-index plan is available; add the baseline plan screenshot if retained.
 
-## Naming
 
-Use descriptive filenames such as `Task_3_06_Unique_Constraint_Test.webp` and `Task_4_03_Cascade_Test.webp`. Do not include database passwords or other secrets in screenshots.
