@@ -13,7 +13,7 @@ This register reflects the local Oracle outputs shared and reviewed so far. Scre
 
 | Test script | Coverage | Actual result | Status |
 |---|---|---|---|
-| `01_test_phase5_functions.sql` | Coverage boundary checks; independent SQL aggregate comparisons for all four standalone functions; invalid member/enrollment and reversed date-range inputs | SQL*Plus confirmed `PASS: reversed date range rejected with -20121.` and `PASS: unknown enrollment rejected with -20113.`, followed by `PL/SQL procedure successfully completed.` Four numeric expected-versus-actual result sets still need review. | Invalid-input checks passed; numeric review pending |
+| `01_test_phase5_functions.sql` | Coverage boundary checks; independent SQL aggregate comparisons for all four standalone functions; invalid member/enrollment and reversed date-range inputs | SQL*Plus confirmed `PASS: reversed date range rejected with -20121.` and `PASS: unknown enrollment rejected with -20113.`, followed by `PL/SQL procedure successfully completed.` All four numeric expected-versus-actual comparisons were reviewed and matched: member contribution 27,000 RWF; member claim count 1; claim service quantity 5; provider claim total 3,442,462 RWF. | Invalid-input checks passed; numeric review pending |
 | `02_test_phase5_workflows.sql` | Contribution insert; claim submission and service line; claim review; claim payment; bulk expiry workflow; caller savepoint rollback | PL/SQL block completed successfully; workflow assertions are guarded by application errors; caller savepoint rollback and final cleanup prompt were observed. | Passed |
 | `03_test_phase5_invalid_and_rollback.sql` | Zero contribution; invalid claim transitions; pending enrollment; duplicate service line; atomic row-count rollback | PL/SQL block completed successfully; invalid-input and unchanged-row-count assertions are guarded by application errors; `ROLLBACK TO` completed. | Passed |
 | `04_test_phase5_bulk_processing.sql` | 1900 boundary case; bulk expiry processing using explicit cursor, `BULK COLLECT` and `FORALL` | PASS: zero updates for 1900; PASS: 218 members updated for 2099; PL/SQL block completed; savepoint rollback completed. | Passed |
@@ -34,7 +34,7 @@ This register reflects the local Oracle outputs shared and reviewed so far. Scre
 The function test script completed successfully. Before final sign-off, review the four SQL result sets and confirm that each `EXPECTED_VALUE` equals its corresponding `ACTUAL_VALUE`:
 - Member contribution total — **verified** for member `MBR00001`: expected 27,000 RWF; actual 27,000 RWF.
 - Member claim count — **verified** for member `MBR00003`: expected 1; actual 1.
-- Claim service quantity total.
+- Claim service quantity total — **verified** for claim `CLM00005`: expected 5; actual 5.
 - Provider claim total — **verified** for provider `PRV011`: expected 3,442,462 RWF; actual 3,442,462 RWF.
 
 Also retain the coverage test output and the two invalid-input PASS messages (reversed date range and unknown enrollment) in the screenshot evidence.

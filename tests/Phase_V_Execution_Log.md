@@ -190,3 +190,21 @@ This confirms all 11 expected stored objects (package specification, package bod
 **Function actual value:** 1 claim  
 **Observed:** Expected and actual values match exactly.  
 **Status:** Verified.
+
+
+## Function numerical comparison — Claim service quantity total
+
+**Test:** `FN_CLAIM_SERVICE_QUANTITY_TOTAL('CLM00005')`  
+**Independent SQL expected value:** 5 units  
+**Function actual value:** 5 units  
+**Observed:** Expected and actual values match exactly.  
+**Status:** Verified.
+
+## Function comparison summary
+
+| Function | Test record | Expected | Actual | Result |
+|---|---|---:|---:|---|
+| `FN_MEMBER_CONTRIBUTION_TOTAL` | MBR00001 | 27,000 RWF | 27,000 RWF | Match |
+| `FN_MEMBER_CLAIM_COUNT` | MBR00003 | 1 | 1 | Match |
+| `FN_CLAIM_SERVICE_QUANTITY_TOTAL` | CLM00005 | 5 | 5 | Match |
+| `FN_PROVIDER_CLAIM_TOTAL` | PRV011 | 3,442,462 RWF | 3,442,462 RWF | Match |
