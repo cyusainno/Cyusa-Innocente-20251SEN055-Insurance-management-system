@@ -124,5 +124,3 @@ Verified results:
 - All 3 project views were VALID.
 - JOIN, GROUP BY and subquery tests executed successfully.
 - One geographical consistency exception was documented in `DATA_CLEANING_AUDIT`, audit ID 21.
-
-Task 10 validation checks passed. One location consistency exception remains documented and pending independent verification.
