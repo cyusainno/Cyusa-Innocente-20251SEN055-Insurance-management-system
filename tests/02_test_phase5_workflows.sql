@@ -21,6 +21,8 @@ DECLARE
     v_previous_status claims.claim_status%TYPE;
     v_decision claims.claim_status%TYPE := 'approved';
     v_updated_count PLS_INTEGER;
+    v_count PLS_INTEGER;
+    v_actual_status claims.claim_status%TYPE;
     v_line pkg_cbhi_rules.t_service_line;
     v_lines pkg_cbhi_rules.t_service_lines;
 BEGIN
@@ -31,6 +33,14 @@ BEGIN
         p_payment_date    => DATE '2025-02-01',
         p_contribution_id => v_contribution_id
     );
+
+    SELECT COUNT(*) INTO v_count
+    FROM contributions
+    WHERE contribution_id = v_contribution_id;
+
+    IF v_count <> 1 THEN
+        RAISE_APPLICATION_ERROR(-20311, 'Contribution insert could not be verified.');
+    END IF;
 
     DBMS_OUTPUT.PUT_LINE('PASS: contribution inserted as ' || v_contribution_id);
 
@@ -47,6 +57,14 @@ BEGIN
         p_claim_id           => v_claim_id
     );
 
+    SELECT claim_status INTO v_actual_status
+    FROM claims
+    WHERE claim_id = v_claim_id;
+
+    IF v_actual_status <> 'Submitted' THEN
+        RAISE_APPLICATION_ERROR(-20312, 'New claim was not saved with Submitted status.');
+    END IF;
+
     DBMS_OUTPUT.PUT_LINE('PASS: claim and service line inserted as ' || v_claim_id);
 
     pr_review_claim(
@@ -59,6 +77,14 @@ BEGIN
         RAISE_APPLICATION_ERROR(-20292, 'Claim review returned an unexpected status.');
     END IF;
 
+    SELECT claim_status INTO v_actual_status
+    FROM claims
+    WHERE claim_id = v_claim_id;
+
+    IF v_actual_status <> 'Approved' THEN
+        RAISE_APPLICATION_ERROR(-20313, 'Reviewed claim status was not updated in the table.');
+    END IF;
+
     DBMS_OUTPUT.PUT_LINE('PASS: claim reviewed from ' || v_previous_status || ' to ' || v_decision);
 
     pr_mark_claim_paid(
@@ -68,6 +94,14 @@ BEGIN
 
     IF v_previous_status <> 'Approved' THEN
         RAISE_APPLICATION_ERROR(-20293, 'Claim payment transition returned an unexpected previous status.');
+    END IF;
+
+    SELECT claim_status INTO v_actual_status
+    FROM claims
+    WHERE claim_id = v_claim_id;
+
+    IF v_actual_status <> 'Paid' THEN
+        RAISE_APPLICATION_ERROR(-20314, 'Paid status was not stored in CLAIMS.');
     END IF;
 
     DBMS_OUTPUT.PUT_LINE('PASS: payment confirmation transitioned Approved to Paid.');

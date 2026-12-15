@@ -105,6 +105,9 @@ BEGIN
         v_index := p_service_lines.NEXT(v_index);
     END LOOP;
 EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        ROLLBACK TO sp_submit_claim;
+        RAISE_APPLICATION_ERROR(-20169, 'Provider ' || p_provider_id || ' does not exist. No claim data was saved.');
     WHEN DUP_VAL_ON_INDEX THEN
         ROLLBACK TO sp_submit_claim;
         RAISE_APPLICATION_ERROR(
@@ -120,8 +123,8 @@ EXCEPTION
             RAISE;
         ELSIF v_error_code = -2291 THEN
             RAISE_APPLICATION_ERROR(
-                -20169,
-                'The provider or one of the service IDs does not exist. No claim data was saved.'
+                -20175,
+                'One of the service IDs does not exist. No claim data was saved.'
             );
         ELSE
             RAISE_APPLICATION_ERROR(

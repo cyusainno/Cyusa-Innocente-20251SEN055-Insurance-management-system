@@ -14,13 +14,13 @@ IS
     v_total NUMBER(14,2);
 BEGIN
     IF p_provider_id IS NULL THEN
-        RAISE_APPLICATION_ERROR(-20170, 'Provider ID is required.');
+        RAISE_APPLICATION_ERROR(-20220, 'Provider ID is required.');
     END IF;
 
     IF p_from_date IS NOT NULL
        AND p_to_date IS NOT NULL
        AND TRUNC(p_from_date) > TRUNC(p_to_date) THEN
-        RAISE_APPLICATION_ERROR(-20171, 'From date cannot be later than to date.');
+        RAISE_APPLICATION_ERROR(-20221, 'From date cannot be later than to date.');
     END IF;
 
     SELECT 1
@@ -39,17 +39,17 @@ BEGIN
 EXCEPTION
     WHEN NO_DATA_FOUND THEN
         RAISE_APPLICATION_ERROR(
-            -20172,
+            -20222,
             'Provider ' || p_provider_id || ' does not exist.'
         );
     WHEN VALUE_ERROR THEN
-        RAISE_APPLICATION_ERROR(-20173, 'Invalid value supplied to provider claim total.');
+        RAISE_APPLICATION_ERROR(-20223, 'Invalid value supplied to provider claim total.');
     WHEN OTHERS THEN
         IF SQLCODE BETWEEN -20999 AND -20000 THEN
             RAISE;
         END IF;
         RAISE_APPLICATION_ERROR(
-            -20174,
+            -20224,
             'Provider claim total could not be calculated: ' || SQLERRM
         );
 END fn_provider_claim_total;
