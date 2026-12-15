@@ -65,3 +65,17 @@ WHERE object_name IN (
     'TRG_P6_CLAIMS_COMPOUND_GUARD'
 )
 ORDER BY object_type, object_name;
+
+PROMPT Weekday-denial audit event from the employee test account.
+SELECT audit_id,
+       attempted_at,
+       effective_date,
+       db_user,
+       table_name,
+       operation,
+       result,
+       reason,
+       client_identifier
+FROM phase6_audit_log
+WHERE client_identifier = 'PHASE6_EMPLOYEE_WEEKDAY_TEST'
+ORDER BY audit_id DESC;
