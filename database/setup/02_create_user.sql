@@ -62,6 +62,5 @@ SELECT grantee,
  WHERE grantee = UPPER('&&admin_user')
    AND granted_role = 'DBA';
 
-PROMPT Next: connect directly to the PDB as &&admin_user and capture the required screenshot.
 UNDEFINE pdb_name
 UNDEFINE admin_user
