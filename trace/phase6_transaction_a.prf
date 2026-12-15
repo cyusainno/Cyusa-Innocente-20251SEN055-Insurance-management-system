@@ -1,0 +1,165 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Tue Dec 15 19:17:41 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\CYUSA\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_1840_CBHI_P6_TX_A.trc
+Sort options: exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SELECT m.member_id,
+       m.sex,
+       m.age_years,
+       m.relationship_to_head,
+       m.member_status,
+       h.household_id,
+       h.residence_type,
+       d.district_name,
+       d.province,
+       e.enrollment_id,
+       e.coverage_period,
+       e.start_date,
+       e.end_date,
+       e.payment_status
+FROM members m
+JOIN households h
+  ON h.household_id = m.household_id
+JOIN districts d
+  ON d.district_id = h.district_id
+LEFT JOIN enrollments e
+  ON e.member_id = m.member_id
+WHERE m.member_id = 'MBR00001'
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.02       0.01          0         18          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0         10          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.02       0.01          0         28          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  NESTED LOOPS  (cr=10 pr=0 pw=0 time=862 us starts=1 cost=5 size=127 card=1)
+         1          1          1   NESTED LOOPS  (cr=8 pr=0 pw=0 time=806 us starts=1 cost=4 size=107 card=1)
+         1          1          1    NESTED LOOPS OUTER (cr=6 pr=0 pw=0 time=240 us starts=1 cost=3 size=90 card=1)
+         1          1          1     TABLE ACCESS BY INDEX ROWID MEMBERS (cr=3 pr=0 pw=0 time=156 us starts=1 cost=2 size=39 card=1)
+         1          1          1      INDEX UNIQUE SCAN PK_MEMBERS (cr=2 pr=0 pw=0 time=96 us starts=1 cost=1 size=0 card=1)(object id 75812)
+         1          1          1     TABLE ACCESS BY INDEX ROWID ENROLLMENTS (cr=3 pr=0 pw=0 time=82 us starts=1 cost=1 size=51 card=1)
+         1          1          1      INDEX UNIQUE SCAN UQ_ENROLLMENTS_MEMBER (cr=2 pr=0 pw=0 time=65 us starts=1 cost=0 size=0 card=1)(object id 75823)
+         1          1          1    TABLE ACCESS BY INDEX ROWID HOUSEHOLDS (cr=2 pr=0 pw=0 time=564 us starts=1 cost=1 size=17 card=1)
+         1          1          1     INDEX UNIQUE SCAN PK_HOUSEHOLDS (cr=1 pr=0 pw=0 time=526 us starts=1 cost=0 size=0 card=1)(object id 75811)
+         1          1          1   TABLE ACCESS BY INDEX ROWID DISTRICTS (cr=2 pr=0 pw=0 time=53 us starts=1 cost=1 size=20 card=1)
+         1          1          1    INDEX UNIQUE SCAN PK_DISTRICTS (cr=1 pr=0 pw=0 time=31 us starts=1 cost=0 size=0 card=1)(object id 75810)
+
+********************************************************************************
+
+SELECT c.contribution_id,
+       c.payment_date,
+       c.amount_rwf,
+       c.payment_method
+FROM contributions c
+JOIN enrollments e
+  ON e.enrollment_id = c.enrollment_id
+WHERE e.member_id = 'MBR00001'
+ORDER BY c.payment_date, c.contribution_id
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          4          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0          6          0           3
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0         10          0           3
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         3          3          3  SORT ORDER BY (cr=6 pr=0 pw=0 time=588 us starts=1 cost=6 size=110 card=2)
+         3          3          3   NESTED LOOPS  (cr=6 pr=0 pw=0 time=563 us starts=1 cost=5 size=110 card=2)
+         1          1          1    TABLE ACCESS BY INDEX ROWID ENROLLMENTS (cr=3 pr=0 pw=0 time=28 us starts=1 cost=2 size=18 card=1)
+         1          1          1     INDEX UNIQUE SCAN UQ_ENROLLMENTS_MEMBER (cr=2 pr=0 pw=0 time=22 us starts=1 cost=1 size=0 card=1)(object id 75823)
+         3          3          3    TABLE ACCESS BY INDEX ROWID BATCHED CONTRIBUTIONS (cr=3 pr=0 pw=0 time=533 us starts=1 cost=3 size=74 card=2)
+         3          3          3     INDEX RANGE SCAN IDX_CONT_ENROLL_ID (cr=2 pr=0 pw=0 time=475 us starts=1 cost=1 size=0 card=2)(object id 75847)
+
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.02       0.01          0         22          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        4      0.00       0.00          0         16          0           4
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       10      0.02       0.01          0         38          0           4
+
+Misses in library cache during parse: 2
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       11      0.00       0.00          0          0          0           0
+Execute     11      0.00       0.00          0          0          0           0
+Fetch       11      0.00       0.00          0         22          0          11
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       33      0.00       0.00          0         22          0          11
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+
+    3  user  SQL statements in session.
+    3  internal SQL statements in session.
+    6  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\CYUSA\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_1840_CBHI_P6_TX_A.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  fchela  
+       1  session in tracefile.
+       3  user  SQL statements in trace file.
+       3  internal SQL statements in trace file.
+       6  SQL statements in trace file.
+       4  unique SQL statements in trace file.
+     160  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

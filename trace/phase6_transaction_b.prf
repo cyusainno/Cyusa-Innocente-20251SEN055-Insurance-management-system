@@ -1,0 +1,178 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Tue Dec 15 19:17:52 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\CYUSA\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_14604_CBHI_P6_TX_B.trc
+Sort options: exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SELECT p.provider_id,
+       p.provider_name,
+       c.claim_status,
+       COUNT(c.claim_id) AS total_claims,
+       SUM(c.claimed_amount_rwf) AS total_claimed_rwf,
+       ROUND(AVG(c.claimed_amount_rwf), 2) AS average_claimed_rwf
+FROM providers p
+JOIN claims c
+  ON c.provider_id = p.provider_id
+GROUP BY p.provider_id, p.provider_name, c.claim_status
+ORDER BY total_claimed_rwf DESC, p.provider_id, c.claim_status
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.01       0.01          0          0          2           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        5      0.00       0.00          0         14          0          60
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        7      0.02       0.02          0         14          2          60
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        60         60         60  SORT ORDER BY (cr=14 pr=0 pw=0 time=4984 us starts=1 cost=7 size=15040 card=320)
+        60         60         60   HASH GROUP BY (cr=14 pr=0 pw=0 time=3404 us starts=1 cost=7 size=15040 card=320)
+       320        320        320    HASH JOIN  (cr=14 pr=0 pw=0 time=2059 us starts=1 cost=5 size=15040 card=320)
+        15         15         15     NESTED LOOPS  (cr=8 pr=0 pw=0 time=1185 us starts=1 cost=5 size=15040 card=320)
+        15         15         15      NESTED LOOPS  (cr=8 pr=0 pw=0 time=1168 us starts=1)
+        15         15         15       STATISTICS COLLECTOR  (cr=8 pr=0 pw=0 time=1163 us starts=1)
+        15         15         15        VIEW  index$_join$_001 (cr=8 pr=0 pw=0 time=1050 us starts=1 cost=2 size=390 card=15)
+        15         15         15         HASH JOIN  (cr=8 pr=0 pw=0 time=1047 us starts=1)
+        15         15         15          INDEX FAST FULL SCAN PK_PROVIDERS (cr=4 pr=0 pw=0 time=588 us starts=1 cost=1 size=390 card=15)(object id 75813)
+        15         15         15          INDEX FAST FULL SCAN UQ_PROVIDERS_NAME (cr=4 pr=0 pw=0 time=84 us starts=1 cost=1 size=390 card=15)(object id 75822)
+         0          0          0       INDEX RANGE SCAN IDX_CLAIM_PROVIDER_ID (cr=0 pr=0 pw=0 time=0 us starts=0)(object id 75849)
+         0          0          0      TABLE ACCESS BY INDEX ROWID CLAIMS (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=441 card=21)
+       320        320        320     TABLE ACCESS FULL CLAIMS (cr=6 pr=0 pw=0 time=133 us starts=1 cost=3 size=6720 card=320)
+
+********************************************************************************
+
+SELECT p.provider_id,
+       p.provider_name,
+       s.service_id,
+       s.service_name,
+       SUM(cs.quantity) AS total_service_quantity
+FROM providers p
+JOIN claims c
+  ON c.provider_id = p.provider_id
+JOIN claim_services cs
+  ON cs.claim_id = c.claim_id
+JOIN services s
+  ON s.service_id = cs.service_id
+GROUP BY p.provider_id, p.provider_name, s.service_id, s.service_name
+ORDER BY p.provider_id, total_service_quantity DESC
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.03       0.02          0          0          3           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        7      0.00       0.00          0         30          0          90
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.03       0.03          0         30          3          90
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        90         90         90  SORT ORDER BY (cr=30 pr=0 pw=0 time=4184 us starts=1 cost=11 size=35850 card=478)
+        90         90         90   HASH GROUP BY (cr=30 pr=0 pw=0 time=4145 us starts=1 cost=11 size=35850 card=478)
+       478        478        478    HASH JOIN  (cr=30 pr=0 pw=0 time=4485 us starts=1 cost=9 size=35850 card=478)
+        15         15         15     VIEW  index$_join$_001 (cr=8 pr=0 pw=0 time=219 us starts=1 cost=2 size=390 card=15)
+        15         15         15      HASH JOIN  (cr=8 pr=0 pw=0 time=203 us starts=1)
+        15         15         15       INDEX FAST FULL SCAN PK_PROVIDERS (cr=4 pr=0 pw=0 time=23 us starts=1 cost=1 size=390 card=15)(object id 75813)
+        15         15         15       INDEX FAST FULL SCAN UQ_PROVIDERS_NAME (cr=4 pr=0 pw=0 time=7 us starts=1 cost=1 size=390 card=15)(object id 75822)
+       478        478        478     HASH JOIN  (cr=22 pr=0 pw=0 time=3327 us starts=1 cost=7 size=23422 card=478)
+       320        320        320      VIEW  index$_join$_002 (cr=8 pr=0 pw=0 time=1149 us starts=1 cost=2 size=5120 card=320)
+       320        320        320       HASH JOIN  (cr=8 pr=0 pw=0 time=1148 us starts=1)
+       320        320        320        INDEX FAST FULL SCAN IDX_CLAIM_PROVIDER_ID (cr=4 pr=0 pw=0 time=94 us starts=1 cost=1 size=5120 card=320)(object id 75849)
+       320        320        320        INDEX FAST FULL SCAN PK_CLAIMS (cr=4 pr=0 pw=0 time=451 us starts=1 cost=1 size=5120 card=320)(object id 75816)
+       478        478        478      HASH JOIN  (cr=14 pr=0 pw=0 time=2141 us starts=1 cost=5 size=15774 card=478)
+         6          6          6       NESTED LOOPS  (cr=8 pr=0 pw=0 time=232 us starts=1 cost=5 size=15774 card=478)
+         6          6          6        NESTED LOOPS  (cr=8 pr=0 pw=0 time=225 us starts=1)
+         6          6          6         STATISTICS COLLECTOR  (cr=8 pr=0 pw=0 time=224 us starts=1)
+         6          6          6          VIEW  index$_join$_006 (cr=8 pr=0 pw=0 time=189 us starts=1 cost=2 size=96 card=6)
+         6          6          6           HASH JOIN  (cr=8 pr=0 pw=0 time=188 us starts=1)
+         6          6          6            INDEX FAST FULL SCAN PK_SERVICES (cr=4 pr=0 pw=0 time=62 us starts=1 cost=1 size=96 card=6)(object id 75817)
+         6          6          6            INDEX FAST FULL SCAN UQ_SERVICES_NAME (cr=4 pr=0 pw=0 time=48 us starts=1 cost=1 size=96 card=6)(object id 75824)
+         0          0          0         INDEX RANGE SCAN IDX_CS_SERVICE_ID (cr=0 pr=0 pw=0 time=0 us starts=0)(object id 75850)
+         0          0          0        TABLE ACCESS BY INDEX ROWID CLAIM_SERVICES (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=1360 card=80)
+       478        478        478       TABLE ACCESS FULL CLAIM_SERVICES (cr=6 pr=0 pw=0 time=1642 us starts=1 cost=3 size=8126 card=478)
+
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.04       0.04          0          0          5           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch       12      0.00       0.00          0         44          0         150
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       18      0.05       0.05          0         44          5         150
+
+Misses in library cache during parse: 2
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       24      0.01       0.01          0          0          0           0
+Execute     33      0.01       0.02          0          8         18           5
+Fetch       28      0.00       0.00          0         51          0          26
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       85      0.03       0.03          0         59         18          31
+
+Misses in library cache during parse: 5
+Misses in library cache during execute: 5
+
+    3  user  SQL statements in session.
+    6  internal SQL statements in session.
+    9  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\CYUSA\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_14604_CBHI_P6_TX_B.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  fchela  
+       1  session in tracefile.
+       3  user  SQL statements in trace file.
+       6  internal SQL statements in trace file.
+       9  SQL statements in trace file.
+       9  unique SQL statements in trace file.
+     295  lines in trace file.
+       0  elapsed seconds in trace file.
+
+
