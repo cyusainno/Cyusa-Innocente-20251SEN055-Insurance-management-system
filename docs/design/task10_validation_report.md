@@ -76,6 +76,12 @@ The script queries Oracle `USER_CONSTRAINTS` for all 11 final tables. Required s
 
 It returns both a grouped summary and the full named constraint list.
 
+## 4A. Read-only view constraint note
+
+Oracle lists the `WITH READ ONLY` protection on `VW_ACTIVE_MEMBERS_READONLY` in `USER_CONSTRAINTS` as a view constraint of type `O`. Oracle's data dictionary defines type `O` as a read-only view constraint. This is not one of the relational table constraints on the 11 project tables. It is expected to appear as ENABLED / NOT VALIDATED in the schema-wide constraint query because view constraints are not enforced in the same manner as base-table constraints.
+
+For Task 10 table-integrity validation, the constraint checks are therefore scoped to the 11 project tables. The verified output reports 85 project-table constraints, all ENABLED and VALIDATED, with zero project-table constraint issues. The read-only view remains protected by its `WITH READ ONLY` clause.
+
 ## 5. SQL test coverage
 
 The validation script and companion query file demonstrate:
