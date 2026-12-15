@@ -7,8 +7,8 @@ Project: Rwanda Mutuelle de Santé / Community-Based Health Insurance Management
 Oracle PDB: B_20251SEN055_CYUSA_MS_DB  
 Schema: CYUSA_ADMIN
 
-This folder contains supplementary SVG visual summaries generated from Oracle SQL*Plus output values shared by the student during Phase V verification.
+This folder contains 11 SVG visual summaries based on Oracle SQL*Plus execution results shared during Phase V verification. They summarize object validation, function comparisons, workflow tests, invalid-input and rollback checks, bulk processing, caller-controlled commit and the four analytics queries.
 
-**Evidence integrity note:** These SVGs are designed summaries, not original screenshots captured from SQL*Plus or SQL Developer. They must not be represented as raw terminal screenshots. If the instructor requires screenshots of the actual Oracle interface, capture those separately on the student's computer with Win+Shift+S and keep them alongside these visual summaries.
+**Evidence integrity note:** These SVGs are designed visual summaries, not original screenshots captured from SQL*Plus or SQL Developer. The student has confirmed that the lecturer accepts these visual summaries as evidence for this submission. Their source results and interpretations are recorded in `tests/Phase_V_Test_Results.md` and `tests/Phase_V_Execution_Log.md`.
 
-Values shown are transcribed from the reported results. No live Oracle connection was made to create the visual summaries.
+Values shown were transcribed from the reported Oracle results. No live Oracle connection was made to generate these visual summaries.
