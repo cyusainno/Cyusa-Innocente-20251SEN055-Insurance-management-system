@@ -33,7 +33,7 @@ This log records only execution results supplied and confirmed during the local 
 | 18 | `tests/01_test_phase5_functions.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.` The script includes coverage checks, independent SQL-versus-function comparisons for all four functions, and invalid enrollment/date-range checks. Individual SELECT result sets were not included in the shared output, so expected-versus-actual numeric comparisons still need review. | Script completed; detailed assertions pending review |
 | 19 | `tests/02_test_phase5_workflows.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.` and later displayed `Successful-workflow test data rolled back by the calling session.` The block raises an error if the contribution insert, claim/service insertion, Submitted-to-Approved review, Approved-to-Paid transition, or bulk expiry assertion fails. Successful block completion confirms those assertions completed; the caller then rolled back to the test savepoint. | Passed; test data rolled back |
 | 20 | `tests/03_test_phase5_invalid_and_rollback.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.`, then `ROLLBACK TO sp_phase5_invalid_test;` returned `Rollback complete.` and the cleanup prompt was displayed. The PL/SQL block raises an unhandled application error if any invalid-input or atomic row-count assertion fails; its successful completion confirms those assertions passed. | Passed; savepoint rollback confirmed |
-| 21 | `tests/04_test_phase5_bulk_processing.sql` | SQL*Plus confirmed `ROLLBACK TO sp_phase5_bulk_test;` with `Rollback complete.` and displayed `Bulk-processing test changes rolled back.` The anonymous-block completion line and its two `PASS:` messages were not included in the shared output, so the bulk assertions remain pending confirmation. | Savepoint rollback confirmed; assertions pending |
+| 21 | `tests/04_test_phase5_bulk_processing.sql` | SQL*Plus displayed `PASS: no-expired-member boundary returned zero updates.` and `PASS: bulk expiry updated 218 member(s).`, followed by `PL/SQL procedure successfully completed.` The subsequent `ROLLBACK TO sp_phase5_bulk_test;` returned `Rollback complete.` and the cleanup prompt confirmed rollback. | Passed; 218 updates demonstrated and test changes rolled back |
 | 22 | `tests/05_test_caller_commit.sql` | SQL*Plus displayed `PASS: temporary test contribution was removed and cleanup committed.` followed by `PL/SQL procedure successfully completed.` The script raises an application error if the committed contribution cannot be found, and only prints the cleanup PASS after deletion and COMMIT. | Passed; caller COMMIT and cleanup confirmed |
 
 ## Analytics 1 — District active-member ranking
@@ -109,7 +109,7 @@ Expected assertions include rejecting a zero contribution, rejecting invalid cla
 ## Bulk-processing test script 4
 
 **Script:** `tests/04_test_phase5_bulk_processing.sql`  
-**Observed:** SQL*Plus reported `Rollback complete.` for `ROLLBACK TO sp_phase5_bulk_test;` and displayed `Bulk-processing test changes rolled back.` This confirms cleanup to the test savepoint. The shared output did not include the anonymous PL/SQL block completion line or its two `PASS:` messages, so successful boundary handling (zero updates for the 1900 date) and bulk expiry processing (one or more updates for the 2099 date) remain to be confirmed.
+**Observed:** SQL*Plus displayed `PASS: no-expired-member boundary returned zero updates.` and `PASS: bulk expiry updated 218 member(s).`, followed by `PL/SQL procedure successfully completed.` The subsequent `ROLLBACK TO sp_phase5_bulk_test;` returned `Rollback complete.` and the final prompt confirmed that the bulk-processing test changes were rolled back. Thus the boundary case, bulk expiry process and test cleanup all passed.
 
 ## Caller-controlled commit test script 5
 
@@ -132,7 +132,7 @@ Continue appending results here after each local run. Record the command, releva
 Pending next:
 - Review detailed output for Analytics 2 (`LAG` comparisons), Analytics 3 (running totals) and Analytics 4 (provider ranking/`LEAD`)
 - Review individual expected-versus-actual outputs from function tests
-- Workflow, invalid-input/rollback, bulk-processing and final compilation tests
+- Final evidence screenshots and review of detailed function/analytics outputs
 - Screenshots showing `B_20251SEN055_CYUSA_MS_DB`
 
 
