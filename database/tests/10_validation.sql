@@ -213,7 +213,7 @@ UNION ALL
 SELECT 'FK_MEMBER_ACCESSIBILITY_MEMBERS', COUNT(*)
 FROM member_accessibility_needs ma
 WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.member_id = ma.member_id)
-ORDER BY relationship_name;
+ORDER BY 1;
 
 PROMPT ================================================================
 PROMPT TASK 10F: Constraint status summary
