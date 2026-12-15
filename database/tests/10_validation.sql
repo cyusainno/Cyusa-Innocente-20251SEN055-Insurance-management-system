@@ -436,4 +436,3 @@ SELECT
         )) AS valid_project_views
 FROM dual;
 
-PROMPT Phase IV Task 10 validation script complete.
