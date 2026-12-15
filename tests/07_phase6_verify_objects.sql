@@ -21,6 +21,7 @@ WHERE object_name IN (
     'PHASE6_AUDIT_LOG',
     'PKG_PHASE6_AUDIT',
     'PKG_PHASE6_POLICY',
+    'PKG_PHASE6_SECURITY',
     'TRG_P6_DISTRICTS_GUARD',
     'TRG_P6_HOUSEHOLDS_GUARD',
     'TRG_P6_MEMBERS_GUARD',
@@ -40,6 +41,7 @@ FROM user_errors
 WHERE name IN (
     'PKG_PHASE6_AUDIT',
     'PKG_PHASE6_POLICY',
+    'PKG_PHASE6_SECURITY',
     'TRG_P6_DISTRICTS_GUARD',
     'TRG_P6_HOUSEHOLDS_GUARD',
     'TRG_P6_MEMBERS_GUARD',
@@ -53,3 +55,18 @@ WHERE name IN (
     'TRG_P6_CLAIMS_COMPOUND_GUARD'
 )
 ORDER BY name, sequence;
+
+SELECT role
+FROM dba_roles
+WHERE role IN (
+    'CBHI_P6_EMP_ROLE',
+    'CBHI_P6_AUDIT_ROLE',
+    'CBHI_P6_HOLIDAY_ROLE',
+    'CBHI_P6_READ_ROLE'
+)
+ORDER BY role;
+
+SELECT grantee, granted_role
+FROM dba_role_privs
+WHERE grantee IN ('CBHI_P6_EMP', 'CBHI_P6_READ')
+ORDER BY grantee, granted_role;
