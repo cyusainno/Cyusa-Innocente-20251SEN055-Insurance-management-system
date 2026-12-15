@@ -239,3 +239,16 @@ This confirms all 11 expected stored objects (package specification, package bod
 | **Total** | **800** | **5,872,000** | — | — | — |
 
 **Business interpretation:** Bank has the most contribution events (280) and the highest cumulative collections (2,040,000 RWF), narrowly above Mobile Money (2,020,000 RWF from 266 events). Cash has 254 events and 1,812,000 RWF. The final running total in each payment-method partition equals that method's total collected, which is the expected behaviour of the cumulative `SUM OVER` calculation. Records span January 2024 through September 2026.
+
+
+## Analytics 4 — Provider claim ranking and next-claim timing
+
+**Script:** `plsql/analytics/04_provider_claim_ranking.sql`  
+**Original execution:** 320 claim rows selected.  
+**Provider summary execution:** 15 rows selected. The user-shared output included the first visible provider record only:
+
+| Provider ID | Provider name | Claim count | Total claimed (RWF) | Highest claim (RWF) | Highest-ranked claims | Average days between claims |
+|---|---|---:|---:|---:|---:|---:|
+| PRV015 | Health Facility 15 | 18 | 1,825,038 | 225,587 | 1 | 45 |
+
+The remaining 14 provider rows were not included in the shared transcript. Full provider comparison and business interpretation remain pending until the compact 15-row output is reviewed.
