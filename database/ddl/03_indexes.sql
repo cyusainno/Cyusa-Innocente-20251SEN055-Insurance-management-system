@@ -145,4 +145,3 @@ SELECT index_name,
  ORDER BY tablespace_name, table_name, index_name;
 
 PROMPT Phase IV Task 5 index creation complete.
-PROMPT Capture the execution plan comparison for a representative query.
