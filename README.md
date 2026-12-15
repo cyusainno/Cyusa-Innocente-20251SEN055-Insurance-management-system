@@ -42,4 +42,5 @@ Implementation scripts for Phase IV will be maintained in `database/ddl/`, `data
 - [01 — Create 11 project tables](database/ddl/01_create_tables.sql)
 - [02 — Add named PK, UQ, CK and FK constraints](database/ddl/02_constraints.sql)
 
-Run the DDL only in the local PDB `B_20251SEN055_CYUSA_MS_DB` as `CYUSA_ADMIN`, following the guide. Do not run the later constraint script unless table creation has completed successfully.
+
+
