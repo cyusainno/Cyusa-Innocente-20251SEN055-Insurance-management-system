@@ -33,6 +33,7 @@ This log records only execution results supplied and confirmed during the local 
 | 18 | `tests/01_test_phase5_functions.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.` The script includes coverage checks, independent SQL-versus-function comparisons for all four functions, and invalid enrollment/date-range checks. Individual SELECT result sets were not included in the shared output, so expected-versus-actual numeric comparisons still need review. | Script completed; detailed assertions pending review |
 | 19 | `tests/02_test_phase5_workflows.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.` and later displayed `Successful-workflow test data rolled back by the calling session.` The block raises an error if the contribution insert, claim/service insertion, Submitted-to-Approved review, Approved-to-Paid transition, or bulk expiry assertion fails. Successful block completion confirms those assertions completed; the caller then rolled back to the test savepoint. | Passed; test data rolled back |
 | 20 | `tests/03_test_phase5_invalid_and_rollback.sql` | SQL*Plus reported `PL/SQL procedure successfully completed.`, then `ROLLBACK TO sp_phase5_invalid_test;` returned `Rollback complete.` and the cleanup prompt was displayed. The PL/SQL block raises an unhandled application error if any invalid-input or atomic row-count assertion fails; its successful completion confirms those assertions passed. | Passed; savepoint rollback confirmed |
+| 21 | `tests/04_test_phase5_bulk_processing.sql` | SQL*Plus confirmed `ROLLBACK TO sp_phase5_bulk_test;` with `Rollback complete.` and displayed `Bulk-processing test changes rolled back.` The anonymous-block completion line and its two `PASS:` messages were not included in the shared output, so the bulk assertions remain pending confirmation. | Savepoint rollback confirmed; assertions pending |
 
 ## Analytics 1 — District active-member ranking
 
@@ -103,6 +104,11 @@ Workflow assertions confirmed by successful completion:
 **Observed:** SQL*Plus reported `PL/SQL procedure successfully completed.` for the anonymous PL/SQL test block. It then reported `Rollback complete.` for `ROLLBACK TO sp_phase5_invalid_test;` and displayed `Invalid-input and rollback tests left no persistent test data.` The block raises an unhandled application error if a required invalid-input check is not rejected as expected or if the failed claim submission changes the `CLAIMS` or `CLAIM_SERVICES` row counts. Successful completion therefore confirms the scripted assertions passed, and the savepoint rollback completed.
 
 Expected assertions include rejecting a zero contribution, rejecting invalid claim-state transitions, rejecting claims for a pending enrollment, rejecting a duplicate claim-service line, and proving that failed claim submission leaves `CLAIMS` and `CLAIM_SERVICES` row counts unchanged.
+
+## Bulk-processing test script 4
+
+**Script:** `tests/04_test_phase5_bulk_processing.sql`  
+**Observed:** SQL*Plus reported `Rollback complete.` for `ROLLBACK TO sp_phase5_bulk_test;` and displayed `Bulk-processing test changes rolled back.` This confirms cleanup to the test savepoint. The shared output did not include the anonymous PL/SQL block completion line or its two `PASS:` messages, so successful boundary handling (zero updates for the 1900 date) and bulk expiry processing (one or more updates for the 2099 date) remain to be confirmed.
 
 ## Exact sequence values captured
 
