@@ -4,27 +4,50 @@
 **Student ID:** 20251SEN055  
 **Group:** B  
 **Project:** Rwanda Mutuelle de Santé / Community-Based Health Insurance Management System  
-**PDB:** `B_20251SEN055_CYUSA_MS_DB`
+**PDB:** `B_20251SEN055_CYUSA_MS_DB`  
+**Schema:** `CYUSA_ADMIN`
 
-This register is prepared for the required Phase V evidence. The scripts have been authored, but their execution results must be captured from the student's local Oracle PDB. No test is marked PASS until the SQL*Plus or SQL Developer output has been reviewed.
+This register reflects the local Oracle outputs shared and reviewed so far. Screenshots still need to be captured and added to the evidence folder.
 
-| Test script | Coverage | Expected result | Actual result / evidence |
+## Test execution summary
+
+| Test script | Coverage | Actual result | Status |
 |---|---|---|---|
-| `01_test_phase5_functions.sql` | Four functions; coverage date boundaries; independent aggregate comparisons; invalid IDs and date range | Function values match the comparison queries; invalid inputs raise documented errors | Pending local Oracle execution |
-| `02_test_phase5_workflows.sql` | Contribution insert; claim submission; review; payment transition; bulk expiry process | Each procedure returns expected IDs/status/count; outer rollback leaves existing rows unchanged | Pending local Oracle execution |
-| `03_test_phase5_invalid_and_rollback.sql` | Zero contribution; invalid state transitions; pending coverage; duplicate service line | Invalid input is rejected; failed claim leaves CLAIMS and CLAIM_SERVICES counts unchanged | Pending local Oracle execution |
-| `04_test_phase5_bulk_processing.sql` | No-expired-member boundary and large expiry batch | 1900 date updates zero rows; 2099 test updates at least one eligible member; changes rolled back | Pending local Oracle execution |
-| `05_test_caller_commit.sql` | Caller-controlled COMMIT and compensating cleanup | Contribution is committed, verified, removed, and cleanup committed | Pending local Oracle execution |
-| `99_verify_compilation.sql` | Package, functions and procedures | All expected objects are VALID; USER_ERRORS returns no rows for Phase V objects | Pending local Oracle execution |
+| `01_test_phase5_functions.sql` | Coverage boundary checks; independent SQL aggregate comparisons for all four standalone functions; invalid member/enrollment and reversed date-range inputs | SQL*Plus reported `PL/SQL procedure successfully completed.` The four expected-versus-actual SELECT result sets were not included in the shared transcript, so their numeric equality still needs visual review. | Executed; value review pending |
+| `02_test_phase5_workflows.sql` | Contribution insert; claim submission and service line; claim review; claim payment; bulk expiry workflow; caller savepoint rollback | PL/SQL block completed successfully; workflow assertions are guarded by application errors; caller savepoint rollback and final cleanup prompt were observed. | Passed |
+| `03_test_phase5_invalid_and_rollback.sql` | Zero contribution; invalid claim transitions; pending enrollment; duplicate service line; atomic row-count rollback | PL/SQL block completed successfully; invalid-input and unchanged-row-count assertions are guarded by application errors; `ROLLBACK TO` completed. | Passed |
+| `04_test_phase5_bulk_processing.sql` | 1900 boundary case; bulk expiry processing using explicit cursor, `BULK COLLECT` and `FORALL` | PASS: zero updates for 1900; PASS: 218 members updated for 2099; PL/SQL block completed; savepoint rollback completed. | Passed |
+| `05_test_caller_commit.sql` | Caller-controlled COMMIT and removal of temporary contribution | PASS message confirmed temporary contribution removal and cleanup COMMIT; PL/SQL block completed successfully. | Passed |
+| `99_verify_compilation.sql` | Package, four functions and five procedures | `USER_OBJECTS` summary: 11 VALID; `USER_ERRORS`: no rows selected. | Passed |
 
-## Evidence required
+## Analytics execution summary
 
-For each run, retain SQL*Plus or SQL Developer output showing:
+| Script | SQL*Plus result | Review status |
+|---|---:|---|
+| `01_district_active_member_ranking.sql` | 12 rows selected | Detailed output reviewed and recorded. Kicukiro ranked first with 26 active members; Bugesera and Nyagatare tied at rank 2 with 23 each. |
+| `02_monthly_contribution_comparison.sql` | 91 rows selected | Executed; detailed month-by-month output still needs interpretation. |
+| `03_running_contribution_total.sql` | 800 rows selected | Executed; detailed running-total output still needs interpretation. |
+| `04_provider_claim_ranking.sql` | 320 rows selected | Executed; provider ranking and next-claim-date output still needs interpretation. |
 
-- Connected user `CYUSA_ADMIN`.
-- Connected PDB `B_20251SEN055_CYUSA_MS_DB`.
-- The test script name.
-- Expected and actual values or clear PASS messages.
-- No unreviewed compilation errors.
+## Function result review still required
 
-Store screenshots in `screenshots/Phase_V_Screenshot_Evidence_Cyusa_Innocente/`. Replace the pending entries in this register only after reviewing the actual output. Keep any failure output alongside the correction and successful rerun so the testing history remains auditable.
+The function test script completed successfully. Before final sign-off, review the four SQL result sets and confirm that each `EXPECTED_VALUE` equals its corresponding `ACTUAL_VALUE`:
+- Member contribution total.
+- Member claim count.
+- Claim service quantity total.
+- Provider claim total.
+
+Also retain the coverage test output and the two invalid-input PASS messages (reversed date range and unknown enrollment) in the screenshot evidence.
+
+## Screenshot evidence still required
+
+Capture genuine SQL*Plus or SQL Developer screenshots in `screenshots/Phase_V_Screenshot_Evidence_Cyusa_Innocente/`. Each screenshot should show the relevant script/output and the connected user/PDB where practical:
+- Environment and object validity (11 VALID, no USER_ERRORS).
+- Four function test outputs, including expected-versus-actual values.
+- Successful workflow and rollback.
+- Invalid-input and atomic rollback checks.
+- Bulk boundary and 218-member update followed by rollback.
+- Caller-controlled COMMIT and cleanup.
+- Four analytics result sets (the detailed outputs, not only row counts).
+
+Do not mark screenshots complete until the image files are actually captured and committed to the repository.
