@@ -134,3 +134,8 @@ Pending next:
 - Review individual expected-versus-actual outputs from function tests
 - Workflow, invalid-input/rollback, bulk-processing and final compilation tests
 - Screenshots showing `B_20251SEN055_CYUSA_MS_DB`
+
+
+## Final compilation script correction
+
+Before the final object-status check, `tests/99_verify_compilation.sql` was corrected to include `FN_PROVIDER_CLAIM_TOTAL` in the `USER_ERRORS` query as well as the `USER_OBJECTS` status query. Pull the latest `main` branch before executing this final verification so the local script includes the correction.
