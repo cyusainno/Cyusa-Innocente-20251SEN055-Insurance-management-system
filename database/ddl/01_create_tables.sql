@@ -117,4 +117,3 @@ CREATE TABLE member_accessibility_needs (
 ) TABLESPACE ms_data;
 
 PROMPT Phase IV table creation complete.
-PROMPT Next: run database/ddl/02_constraints.sql to add named PK, UQ, CK and FK constraints.
