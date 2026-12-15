@@ -178,4 +178,3 @@ PROMPT ================================================================
 SELECT COUNT(*) AS raw_rows_preserved
 FROM stg_mutuelle_raw;
 
-PROMPT Diagnostics complete. No source rows were changed.
