@@ -144,4 +144,3 @@ SELECT index_name,
   FROM user_indexes
  ORDER BY tablespace_name, table_name, index_name;
 
-PROMPT Phase IV Task 5 index creation complete.
