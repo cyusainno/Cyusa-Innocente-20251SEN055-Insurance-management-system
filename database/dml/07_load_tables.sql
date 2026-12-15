@@ -339,4 +339,3 @@ UNION ALL SELECT 'MEMBER_ACCESSIBILITY_NEEDS', COUNT(*) FROM member_accessibilit
 ORDER BY 1;
 
 PROMPT Task 9 normalized table loading complete.
-PROMPT Review TASK9_LOAD_AUDIT for row counts and lineage.
