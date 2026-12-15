@@ -139,3 +139,9 @@ Pending next:
 ## Final compilation script correction
 
 Before the final object-status check, `tests/99_verify_compilation.sql` was corrected to include `FN_PROVIDER_CLAIM_TOTAL` in the `USER_ERRORS` query as well as the `USER_OBJECTS` status query. Pull the latest `main` branch before executing this final verification so the local script includes the correction.
+
+
+## Final USER_ERRORS verification
+
+**Script:** `tests/99_verify_compilation.sql`  
+**Observed:** The `USER_ERRORS` query for `PKG_CBHI_RULES`, all four standalone functions, and all five procedures returned `no rows selected`. This confirms Oracle currently reports no stored compilation errors for the listed objects. The separate `USER_OBJECTS` result still needs to be reviewed to confirm each expected object is present and has `STATUS = VALID`.
