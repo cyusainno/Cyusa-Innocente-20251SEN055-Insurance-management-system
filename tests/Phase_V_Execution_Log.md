@@ -68,10 +68,32 @@ The tied values in this output share ranks (Bugesera/Nyagatare; Huye/Rubavu; Muh
 **Script:** `plsql/analytics/03_running_contribution_total.sql`  
 **Observed:** SQL*Plus reported `800 rows selected.` Individual rows have not yet been reviewed, so the numerical running-total interpretation is not recorded.
 
-## Analytics 4 — Provider claim ranking
+## Analytics 4 — Provider claim ranking and next-claim timing
 
 **Script:** `plsql/analytics/04_provider_claim_ranking.sql`  
-**Observed:** SQL*Plus reported `320 rows selected.` Individual output rows have not yet been reviewed, so no provider-rank or next-claim-date interpretation is recorded.
+**Original execution:** 320 claim rows selected.  
+**Provider summary:** 15 providers returned.
+
+| Provider ID | Claim count | Total claimed (RWF) | Highest claim (RWF) | Highest-ranked claims | Average days between claims |
+|---|---:|---:|---:|---:|---:|
+| PRV007 | 24 | 3,449,150 | 248,240 | 1 | 32.4 |
+| PRV011 | 29 | 3,442,462 | 238,891 | 1 | 32.9 |
+| PRV005 | 25 | 3,145,021 | 243,653 | 1 | 37.6 |
+| PRV014 | 23 | 3,097,422 | 247,807 | 1 | 31.5 |
+| PRV009 | 23 | 2,854,782 | 235,135 | 1 | 34.1 |
+| PRV012 | 22 | 2,734,323 | 227,025 | 1 | 34.2 |
+| PRV001 | 24 | 2,687,849 | 242,723 | 1 | 27.5 |
+| PRV006 | 20 | 2,634,275 | 238,807 | 1 | 38.2 |
+| PRV013 | 21 | 2,603,702 | 248,220 | 1 | 40.8 |
+| PRV002 | 19 | 2,591,798 | 249,074 | 1 | 48.9 |
+| PRV004 | 19 | 2,534,821 | 230,290 | 1 | 37.6 |
+| PRV008 | 18 | 2,348,289 | 241,908 | 1 | 44.8 |
+| PRV010 | 18 | 2,181,591 | 244,535 | 1 | 41.6 |
+| PRV003 | 17 | 2,011,642 | 235,547 | 1 | 55.3 |
+| PRV015 | 18 | 1,825,038 | 225,587 | 1 | 45.0 |
+| **Total** | **320** | **40,142,165** | — | **15** | — |
+
+**Business interpretation:** PRV007 has the highest aggregate claimed value (3,449,150 RWF) from 24 claims, narrowly ahead of PRV011 (3,442,462 RWF from 29 claims). PRV011 has the largest claim count (29). PRV002 has the highest single claim amount (249,074 RWF). PRV003 has the longest average interval between successive claims (55.3 days), while PRV001 has the shortest (27.5 days). Every provider has one highest-ranked claim in this dataset. The 320 claim rows total 40,142,165 RWF. These results describe this capstone dataset only.
 
 ## Analytics execution summary
 
@@ -130,7 +152,6 @@ Oracle reports `LAST_NUMBER` as the next sequence value for these NOCACHE sequen
 Continue appending results here after each local run. Record the command, relevant SQL*Plus output, expected result, actual result, and whether a screenshot has been captured. Do not mark a procedure, function, package, analytics query or test as passed until its actual Oracle output is reviewed.
 
 Pending next:
-- Complete the provider-level summary and interpretation for Analytics 4 (`RANK` / `LEAD`)
 - Capture genuine screenshots in `screenshots/Phase_V_Screenshot_Evidence_Cyusa_Innocente/`, showing `B_20251SEN055_CYUSA_MS_DB`
 - Final consistency review of the execution log and test-results register
 
