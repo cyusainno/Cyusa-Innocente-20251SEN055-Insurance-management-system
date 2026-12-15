@@ -116,4 +116,3 @@ CREATE TABLE member_accessibility_needs (
     accessibility_need VARCHAR2(40) CONSTRAINT nn_member_accessibility_need NOT NULL
 ) TABLESPACE ms_data;
 
-PROMPT Phase IV table creation complete.
