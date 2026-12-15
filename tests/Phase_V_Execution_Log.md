@@ -27,6 +27,7 @@ This log records only execution results supplied and confirmed during the local 
 | 12 | `plsql/procedures/04_pr_mark_claim_paid.sql` | `SHOW ERRORS PROCEDURE pr_mark_claim_paid;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
 | 13 | `plsql/procedures/05_pr_deactivate_expired_members.sql` | `SHOW ERRORS PROCEDURE pr_deactivate_expired_members;` returned `No errors.` (The check was run twice.) | No compilation errors reported |
 | 14 | `plsql/analytics/01_district_active_member_ranking.sql` | Executed successfully; Oracle returned 12 district rows. Kicukiro led with 26 active members (rank 1); Bugesera and Nyagatare tied with 23 (rank 2); remaining districts ranked through 9. | Executed; result reviewed |
+| 15 | `plsql/analytics/02_monthly_contribution_comparison.sql` | Executed successfully; SQL*Plus reported `91 rows selected.` Detailed result rows were not included in the message, so trend interpretation remains pending. | Executed; row count confirmed |
 
 ## Analytics 1 — District active-member ranking
 
@@ -50,6 +51,11 @@ This log records only execution results supplied and confirmed during the local 
 
 The tied values in this output share ranks (Bugesera/Nyagatare; Huye/Rubavu; Muhanga/Rusizi), consistent with a ranking that does not assign distinct ordinal positions to tied counts.
 
+## Analytics 2 — Monthly contribution comparison
+
+**Script:** `plsql/analytics/02_monthly_contribution_comparison.sql`  
+**Observed:** SQL*Plus reported `91 rows selected.` The individual output rows have not yet been reviewed, so no month-to-month trend or `LAG` interpretation is recorded at this stage.
+
 ## Exact sequence values captured
 
 | Sequence | Increment | LAST_NUMBER reported by Oracle | Next generated identifier |
@@ -64,6 +70,7 @@ Oracle reports `LAST_NUMBER` as the next sequence value for these NOCACHE sequen
 Continue appending results here after each local run. Record the command, relevant SQL*Plus output, expected result, actual result, and whether a screenshot has been captured. Do not mark a procedure, function, package, analytics query or test as passed until its actual Oracle output is reviewed.
 
 Pending next:
-- Analytics scripts 2–4
+- Review detailed output for Analytics 2 (`LAG` comparisons)
+- Analytics scripts 3–4
 - Functional, invalid-input, rollback, bulk-processing and final compilation tests
 - Screenshots showing `B_20251SEN055_CYUSA_MS_DB`
