@@ -1,10 +1,14 @@
-# Phase 0 Project Proposal — Original Submission Required
+# Phase 0 Project Proposal
 
 **Student:** Cyusa Innocente  
 **Student ID:** 20251SEN055  
 **Group:** B  
 **Project:** Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
 
-The original Phase 0 proposal was not present in the repository during the Phase VII structure review. This folder is reserved for the original proposal document and any instructor-approved revision.
+## Proposal file
 
-Please add the proposal that you actually prepared or submitted, including the original problem statement, rationale, objectives, scope, expected outcomes and references. Do not treat this note as the proposal itself and do not invent stakeholder consultations or research findings.
+- [Reconstructed project proposal draft](project_proposal_reconstructed.md)
+
+The linked document is a retrospective reconstruction from the project's documented scope and implemented database. It is not represented as the original Phase 0 proposal or as a document submitted at project initiation. The student must review it against the original project intention and correct any mismatches.
+
+If the original Phase 0 proposal or approved revision is available, add it to this folder and identify it clearly. Do not replace an original submission with this reconstructed draft without instructor approval.
