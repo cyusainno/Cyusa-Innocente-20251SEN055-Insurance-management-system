@@ -653,7 +653,7 @@ try:
             f"""
             SELECT h.household_id AS HOUSEHOLD_ID, d.district_name AS DISTRICT,
                    d.province AS PROVINCE, h.residence_type AS RESIDENCE,
-                   h.household_size AS SIZE,
+                   h.household_size AS HOUSEHOLD_SIZE,
                    COUNT(m.member_id) AS REGISTERED_MEMBERS
             FROM {OWNER}.households h
             JOIN {OWNER}.districts d ON d.district_id = h.district_id
