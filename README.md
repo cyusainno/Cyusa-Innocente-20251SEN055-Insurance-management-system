@@ -60,11 +60,11 @@ The NISR Rwanda DHS 2019–20 and EICV7 catalogues are contextual references onl
 
 ### Business process
 
-The Phase I business-process artifacts are published here:
-- [Business-process swimlane diagram (PDF)](Docs/Business_process/business_process_diagram.pdf)
-- [Business-process explanation (PDF)](Docs/Business_process/business_process_explanation.pdf)
+The Phase I business-process artifacts are published under [docs/business_process/](docs/business_process/):
+- [Business-process swimlane diagram (PDF)](docs/business_process/business_process_diagram.pdf)
+- [Business-process explanation (PDF)](docs/business_process/business_process_explanation.pdf)
 
-The current repository includes the published diagrams and explanation, but does not identify the authoring/modeling tool in a text source. The exact tool used in Phase I should be named in the final defence rather than guessed.
+The exact Phase I authoring/modeling tool is not identified in the available repository artifacts. Confirm the tool you actually used and add its name to docs/business_process/README.md before final submission; it should not be guessed.
 
 ### Data modelling and normalization
 
@@ -202,6 +202,9 @@ queries/
 tests/
 trace/
 docs/
+  research/
+  proposal/
+  business_process/
   logical/
   design/
   pipeline/
