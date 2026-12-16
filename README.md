@@ -157,6 +157,18 @@ The five genuine dashboard captures are in [`innovation/screenshots/`](innovatio
 
 Setup and local run instructions are in [`innovation/README.md`](innovation/README.md). Never commit a password, `.streamlit/secrets.toml` or any other connection secret.
 
+### Full CBHI management portal
+
+A second Streamlit entry point, [`innovation/portal.py`](innovation/portal.py), provides live operational screens for member search and registration, household registration, coverage enrolments, contribution recording, claim submission and review, providers, reports and Phase VI audit history.
+
+- `CBHI_P7_DASH` remains the read-only auditor account.
+- `CBHI_P7_APP` is the staff portal account. Its setup script grants the Phase VI employee and auditor roles and EXECUTE access to the existing contribution and claims procedures.
+- Contribution and claim workflows call the Phase V PL/SQL procedures. Household, member, enrolment and provider registration use bound INSERT statements against the existing schema.
+- The portal checks the connected PDB and database account. Its write forms are available only to `CBHI_P7_APP` and only when the database date is permitted by the Phase VI calendar policy.
+- Existing Phase VI triggers remain authoritative and block weekday/public-holiday DML. The portal does not bypass them or expose delete or arbitrary SQL controls.
+
+See [the portal setup and operating guide](innovation/README.md#11-full-management-portal). The existing read-only monitoring dashboard remains available at `innovation/app.py`.
+
 ## 8. Data pipeline, challenges and future work
 
 The eight-stage pipeline is available as an [image](docs/pipeline/data_pipeline.png), [editable diagrams.net file](docs/pipeline/data_pipeline.drawio) and [SVG](docs/pipeline/data_pipeline.svg). It follows the data from the local synthetic CSV, through cleaning, normalization and Oracle loading, to PL/SQL, security/auditing, the dashboard and its outputs.
@@ -174,7 +186,7 @@ The eight-stage pipeline is available as an [image](docs/pipeline/data_pipeline.
 - Confirm the unresolved household-location inconsistency with an authoritative source before making any data correction.
 - Replace synthetic teaching records with an approved, properly licensed dataset if a real-world deployment or public research use is intended.
 - Add managed role/user administration, password rotation and deployment secrets management.
-- Add dashboard filters for district, provider and claim status, plus exportable reports and documented refresh/availability monitoring.
+- Add further dashboard filters and documented refresh/availability monitoring.
 - Extend the audit dashboard with alert thresholds and trend views while keeping all business rules in PL/SQL.
 - Add the original Phase 0 proposal/research log and confirm the exact Phase I modelling tool in the repository if those artifacts were submitted separately.
 
