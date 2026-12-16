@@ -320,6 +320,8 @@ Run the two trace scripts in separate SQL*Plus sessions and format their raw tra
 
 Full details and screenshots are in [innovation/README.md](innovation/README.md). Never commit passwords or local secret files.
 
+- Phase VII completion and handover: [docs/phase7_completion_checklist.md](docs/phase7_completion_checklist.md).
+
 ## 11. Tests, evidence and reports
 
 - Phase IV data validation: [database/tests/10_validation.sql](database/tests/10_validation.sql) and [Task 10 report](docs/design/task10_validation_report.md).
