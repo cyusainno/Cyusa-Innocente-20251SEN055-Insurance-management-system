@@ -15,7 +15,7 @@ The Phase VII implementation and repository documentation package are assembled.
 ### Completed project artifacts
 
 - [Project README](../README.md) documents the project, data provenance, schema, PL/SQL, security, innovation, pipeline, setup and test instructions.
-- [Security Monitoring Dashboard](../innovation/app.py) and [dashboard setup guide](../innovation/README.md) are in the repository.
+- [Security Monitoring Dashboard](../innovation/app.py) and [multi-page CBHI management portal](../innovation/portal.py) are in the repository, with a shared [setup and operating guide](../innovation/README.md).
 - [Five dashboard screenshots](../innovation/screenshots/) document the live PDB connection, dashboard KPIs, contributions, claims, district membership and audit activity.
 - [Data pipeline diagram](pipeline/data_pipeline.png), [editable diagrams.net source](pipeline/data_pipeline.drawio) and [SVG export](pipeline/data_pipeline.svg) are included.
 - [Phase VI report](phase6_report.pdf) and the [final ten-slide presentation](presentation/B_20251SEN055_Cyusa_MutuelleSystem_presentation.pptx) are included.
