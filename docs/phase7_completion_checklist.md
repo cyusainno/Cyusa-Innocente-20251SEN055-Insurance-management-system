@@ -35,6 +35,3 @@ These are student-side presentation and submission checks, not additional Phase 
 3. The original Phase 0 proposal was not found in the available project files. A [reconstructed proposal draft](proposal/project_proposal_reconstructed.md) has been added and clearly labelled as reconstructed. Add the original proposal if it is available; do not represent the reconstruction as the original submission.
 4. Email the final presentation and repository link to the instructor before the exam, as required by the assignment.
 
-## Closure statement
-
-The Phase VII build, innovation evidence, documentation structure, pipeline files and presentation package are recorded as complete for development handover. The final hand-in checks above remain the student's responsibility. This closure note does not claim that an email has been sent, that the original Phase 0 file has been recovered, or that the student has completed the personal review of the pipeline diagram.
