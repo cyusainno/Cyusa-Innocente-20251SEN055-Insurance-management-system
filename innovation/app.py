@@ -65,8 +65,13 @@ st.caption(
 with st.sidebar:
     st.subheader("Dashboard filters")
     today = date.today()
-    start_date = st.date_input("Start date", value=today - timedelta(days=30))
-    end_date = st.date_input("End date", value=today)
+    data_start = date(2024, 1, 1)
+    start_date = st.date_input(
+        "Start date", value=data_start, min_value=data_start, max_value=today
+    )
+    end_date = st.date_input(
+        "End date", value=today, min_value=data_start, max_value=today
+    )
     st.button("Refresh live data", type="primary", use_container_width=True)
     st.divider()
     st.caption("Account: CBHI_P7_DASH (read-only auditor role)")
