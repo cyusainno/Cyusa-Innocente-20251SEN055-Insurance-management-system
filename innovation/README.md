@@ -159,26 +159,27 @@ As `CYUSA_ADMIN` in the assigned PDB, run:
 
 The script prompts locally for a password. It creates `CBHI_P7_APP`, grants the Phase VI employee and auditor roles, and grants EXECUTE on the project contribution and claims procedures. This account can perform staff operations, subject to all existing database privileges, constraints, PL/SQL validations and Phase VI triggers. It is not a DBA account.
 
-### Run the full portal
+### Run the full portal and sign in
 
-Set the new account details in the same PowerShell window. Enter the password locally; never commit it to GitHub.
+The management portal now displays its own login page. It verifies the submitted username and password by connecting directly to the assigned Oracle PDB. No `CBHI_DB_USER` or `CBHI_DB_PASSWORD` environment variables are needed for `portal.py`.
+
+Optionally set the Oracle service name in PowerShell if the default is different:
 
 ```powershell
-$env:CBHI_DB_USER = "CBHI_P7_APP"
-$env:CBHI_DB_PASSWORD = "<your_local_password>"
 $env:CBHI_DB_DSN = "localhost:1521/B_20251SEN055_CYUSA_MS_DB"
 .\.venv\Scripts\python.exe -m streamlit run innovation\portal.py
 ```
 
-Open `http://localhost:8501`.
+Open `http://localhost:8501` and sign in with one of these database accounts:
 
-Use `CBHI_P7_DASH` to run the original read-only Phase VII security dashboard:
+| Username | Access |
+|---|---|
+| `CBHI_P7_DASH` | Read-only access to member, contribution, claim, provider, report and audit screens. |
+| `CBHI_P7_APP` | Staff operations, including registration and claim workflows, subject to assigned database roles and the Phase VI calendar policy. |
 
-```powershell
-$env:CBHI_DB_USER = "CBHI_P7_DASH"
-$env:CBHI_DB_PASSWORD = "<your_dashboard_password>"
-.\.venv\Scripts\python.exe -m streamlit run innovation\app.py
-```
+The `CBHI_P7_APP` account must first be created using `innovation/02_create_application_user.sql` as `CYUSA_ADMIN`. Passwords are entered in the login form and held in the Streamlit session while the user is signed in. They are not written to project files. Use **Sign out** to clear the session credentials.
+
+Use the original `CBHI_P7_DASH` environment-variable setup only when running the separate read-only dashboard at `innovation/app.py`.
 
 ### Operating restrictions
 
