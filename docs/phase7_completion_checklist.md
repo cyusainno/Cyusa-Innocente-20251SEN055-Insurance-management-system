@@ -8,7 +8,7 @@
 
 ## Phase VII implementation status
 
-<badge>Development work closed</badge>
+**Status: Development work closed**
 
 The Phase VII implementation and repository documentation package are assembled. The innovation is a Streamlit Security and Operations Dashboard connected to the assigned Oracle PDB using the dedicated read-only account `CBHI_P7_DASH`.
 
