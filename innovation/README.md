@@ -132,3 +132,56 @@ Oracle. (2026). *python-oracledb 26.2.0 release notes*. https://python-oracledb.
 Streamlit. (2026). *Install Streamlit using the command line*. https://docs.streamlit.io/get-started/installation/command-line
 
 Streamlit. (2026). *Release notes: Version 1.68.0*. https://docs.streamlit.io/develop/quick-reference/release-notes
+
+
+## 11. Full management portal
+
+The repository also includes a multi-page staff management interface in `portal.py`. It extends the security dashboard with live Oracle screens for:
+
+- Member search and registration.
+- Household listing and registration.
+- Coverage enrolment listing and creation.
+- Contribution history and contribution recording through `PR_RECORD_CONTRIBUTION`.
+- Claims listing, service-line details, submission through `PR_SUBMIT_CLAIM`, review through `PR_REVIEW_CLAIM`, and payout confirmation through `PR_MARK_CLAIM_PAID`.
+- Provider directory and provider registration.
+- Membership, contribution, enrolment and claims reports, including CSV export.
+- Phase VI security audit history.
+
+The database schema does not store member names; the interface therefore identifies members using the existing member and household IDs. It does not invent demographic fields that are absent from the database.
+
+### Create the staff portal account
+
+As `CYUSA_ADMIN` in the assigned PDB, run:
+
+```sql
+@innovation/02_create_application_user.sql
+```
+
+The script prompts locally for a password. It creates `CBHI_P7_APP`, grants the Phase VI employee and auditor roles, and grants EXECUTE on the project contribution and claims procedures. This account can perform staff operations, subject to all existing database privileges, constraints, PL/SQL validations and Phase VI triggers. It is not a DBA account.
+
+### Run the full portal
+
+Set the new account details in the same PowerShell window. Enter the password locally; never commit it to GitHub.
+
+```powershell
+$env:CBHI_DB_USER = "CBHI_P7_APP"
+$env:CBHI_DB_PASSWORD = "<your_local_password>"
+$env:CBHI_DB_DSN = "localhost:1521/B_20251SEN055_CYUSA_MS_DB"
+.\.venv\Scripts\python.exe -m streamlit run innovation\portal.py
+```
+
+Open `http://localhost:8501`.
+
+Use `CBHI_P7_DASH` to run the original read-only Phase VII security dashboard:
+
+```powershell
+$env:CBHI_DB_USER = "CBHI_P7_DASH"
+$env:CBHI_DB_PASSWORD = "<your_dashboard_password>"
+.\.venv\Scripts\python.exe -m streamlit run innovation\app.py
+```
+
+### Operating restrictions
+
+The portal checks the actual connected PDB and database username. Write screens are enabled only for `CBHI_P7_APP` and only on dates permitted by the Phase VI calendar rule. The database triggers remain authoritative: INSERT, UPDATE and DELETE operations are blocked on weekdays and configured public holidays. A read-only dashboard login can browse records and reports but cannot register or process records.
+
+The portal currently provides safe registration and workflow actions; it does not expose destructive delete operations or arbitrary SQL execution.
