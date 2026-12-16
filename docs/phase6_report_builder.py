@@ -1,3 +1,8 @@
+# Student: Cyusa Innocente
+# Student ID: 20251SEN055
+# Group: B
+# Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
+
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4

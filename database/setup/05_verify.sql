@@ -1,3 +1,8 @@
+-- Student: Cyusa Innocente
+-- Student ID: 20251SEN055
+-- Group: B
+-- Project: Rwanda Mutuelle de Sante / Community-Based Health Insurance Management System
+
 SET ECHO ON
 SET FEEDBACK ON
 SET SERVEROUTPUT ON
