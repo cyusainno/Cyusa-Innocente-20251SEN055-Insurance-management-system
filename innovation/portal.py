@@ -232,11 +232,92 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .block-container {padding-top: 1.5rem; padding-bottom: 2.5rem; max-width: 1500px;}
-    [data-testid="stSidebar"] {border-right: 1px solid rgba(100,116,139,.2);}
-    .portal-brand {font-size: 1.55rem; font-weight: 750; letter-spacing: -.03em;}
-    .portal-sub {color: #64748b; font-size: .9rem; margin-top: -.35rem;}
-    div[data-testid="stMetric"] {background: rgba(148,163,184,.08); padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(148,163,184,.18);}
+    :root { color-scheme: light; }
+    .stApp {
+        background: #F3F7FC;
+        color: #17324D;
+    }
+    .block-container {
+        padding-top: 1.6rem;
+        padding-bottom: 2.5rem;
+        max-width: 1500px;
+    }
+    [data-testid="stHeader"] {
+        background: rgba(255,255,255,.96);
+        border-bottom: 1px solid #DCE7F2;
+    }
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #064B87 0%, #075DA4 58%, #073D70 100%);
+        border-right: 1px solid #0A477C;
+    }
+    [data-testid="stSidebar"] * {
+        color: #F7FBFF !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+        color: #DFEDFA !important;
+    }
+    [data-testid="stSidebar"] hr {
+        border-color: rgba(255,255,255,.24);
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {
+        border-radius: 9px;
+        padding: .25rem .4rem;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+        background: rgba(255,255,255,.12);
+    }
+    .portal-brand {
+        color: #0A477C;
+        font-size: 1.75rem;
+        font-weight: 780;
+        letter-spacing: -.035em;
+    }
+    .portal-sub {
+        color: #55718C;
+        font-size: .94rem;
+        margin-top: -.3rem;
+    }
+    h1, h2, h3, h4, h5, h6 {
+        color: #123D66;
+        letter-spacing: -.02em;
+    }
+    div[data-testid="stMetric"] {
+        background: #FFFFFF;
+        padding: 15px 17px;
+        border-radius: 12px;
+        border: 1px solid #DCE7F2;
+        box-shadow: 0 2px 8px rgba(16, 56, 92, .045);
+    }
+    div[data-testid="stMetricLabel"] {
+        color: #58718A;
+    }
+    div[data-testid="stMetricValue"] {
+        color: #0A477C;
+    }
+    .stButton > button, .stFormSubmitButton > button {
+        background: #0875C9;
+        color: #FFFFFF;
+        border: 1px solid #0875C9;
+        border-radius: 8px;
+        font-weight: 650;
+    }
+    .stButton > button:hover, .stFormSubmitButton > button:hover {
+        background: #075DA4;
+        border-color: #075DA4;
+        color: #FFFFFF;
+    }
+    [data-testid="stDataFrame"], [data-testid="stTable"] {
+        border: 1px solid #DCE7F2;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="select"] > div,
+    textarea {
+        border-color: #C8D8E8;
+        border-radius: 8px;
+    }
+    a { color: #0875C9; }
     </style>
     """,
     unsafe_allow_html=True,
