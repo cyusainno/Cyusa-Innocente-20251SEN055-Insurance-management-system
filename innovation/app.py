@@ -129,7 +129,7 @@ try:
         SELECT COUNT(*) AS TOTAL_MEMBERS,
                SUM(CASE WHEN member_status = 'Active' THEN 1 ELSE 0 END) AS ACTIVE_MEMBERS,
                SUM(CASE WHEN member_status = 'Inactive' THEN 1 ELSE 0 END) AS INACTIVE_MEMBERS
-        FROM members
+        FROM CYUSA_ADMIN.members
         """,
     )
     contributions = query_df(
@@ -137,7 +137,7 @@ try:
         """
         SELECT COUNT(*) AS CONTRIBUTION_COUNT,
                NVL(SUM(amount_rwf), 0) AS TOTAL_CONTRIBUTIONS_RWF
-        FROM contributions
+        FROM CYUSA_ADMIN.contributions
         WHERE payment_date >= :start_ts AND payment_date < :end_ts
         """,
         binds,
@@ -150,7 +150,7 @@ try:
                SUM(CASE WHEN claim_status = 'Approved' THEN 1 ELSE 0 END) AS APPROVED_CLAIMS,
                SUM(CASE WHEN claim_status = 'Rejected' THEN 1 ELSE 0 END) AS REJECTED_CLAIMS,
                NVL(SUM(claimed_amount_rwf), 0) AS CLAIMED_AMOUNT_RWF
-        FROM claims
+        FROM CYUSA_ADMIN.claims
         WHERE claim_date >= :start_ts AND claim_date < :end_ts
         """,
         binds,
@@ -161,7 +161,7 @@ try:
         SELECT COUNT(*) AS TOTAL_ATTEMPTS,
                SUM(CASE WHEN result = 'ALLOWED' THEN 1 ELSE 0 END) AS ALLOWED_ATTEMPTS,
                SUM(CASE WHEN result = 'DENIED' THEN 1 ELSE 0 END) AS DENIED_ATTEMPTS
-        FROM phase6_audit_log
+        FROM CYUSA_ADMIN.phase6_audit_log
         WHERE attempted_at >= :start_ts AND attempted_at < :end_ts
         """,
         binds,
@@ -171,7 +171,7 @@ try:
         """
         SELECT TRUNC(payment_date, 'MM') AS CONTRIBUTION_MONTH,
                SUM(amount_rwf) AS TOTAL_RWF
-        FROM contributions
+        FROM CYUSA_ADMIN.contributions
         WHERE payment_date >= :start_ts AND payment_date < :end_ts
         GROUP BY TRUNC(payment_date, 'MM')
         ORDER BY CONTRIBUTION_MONTH
@@ -182,7 +182,7 @@ try:
         connection,
         """
         SELECT result AS AUDIT_RESULT, COUNT(*) AS ATTEMPTS
-        FROM phase6_audit_log
+        FROM CYUSA_ADMIN.phase6_audit_log
         WHERE attempted_at >= :start_ts AND attempted_at < :end_ts
         GROUP BY result
         ORDER BY result
@@ -194,7 +194,7 @@ try:
         """
         SELECT db_user AS DB_USER, table_name AS TABLE_NAME,
                operation AS OPERATION, COUNT(*) AS DENIED_ATTEMPTS
-        FROM phase6_audit_log
+        FROM CYUSA_ADMIN.phase6_audit_log
         WHERE result = 'DENIED'
           AND attempted_at >= :start_ts AND attempted_at < :end_ts
         GROUP BY db_user, table_name, operation
@@ -207,7 +207,7 @@ try:
         connection,
         """
         SELECT claim_status AS CLAIM_STATUS, COUNT(*) AS CLAIM_COUNT
-        FROM claims
+        FROM CYUSA_ADMIN.claims
         WHERE claim_date >= :start_ts AND claim_date < :end_ts
         GROUP BY claim_status
         ORDER BY claim_status
@@ -219,9 +219,9 @@ try:
         """
         SELECT d.district_name AS DISTRICT,
                COUNT(CASE WHEN m.member_status = 'Active' THEN m.member_id END) AS ACTIVE_MEMBERS
-        FROM districts d
-        LEFT JOIN households h ON h.district_id = d.district_id
-        LEFT JOIN members m ON m.household_id = h.household_id
+        FROM CYUSA_ADMIN.districts d
+        LEFT JOIN CYUSA_ADMIN.households h ON h.district_id = d.district_id
+        LEFT JOIN CYUSA_ADMIN.members m ON m.household_id = h.household_id
         GROUP BY d.district_name
         ORDER BY ACTIVE_MEMBERS DESC, d.district_name
         """,
@@ -233,7 +233,7 @@ try:
                db_user AS DB_USER, table_name AS TABLE_NAME,
                operation AS OPERATION, result AS RESULT,
                reason AS REASON, affected_rows AS AFFECTED_ROWS
-        FROM phase6_audit_log
+        FROM CYUSA_ADMIN.phase6_audit_log
         WHERE attempted_at >= :start_ts AND attempted_at < :end_ts
         ORDER BY attempted_at DESC
         FETCH FIRST 50 ROWS ONLY
