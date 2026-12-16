@@ -26,16 +26,11 @@ def setting(name: str, default: str = "") -> str:
 
 
 def connect():
-    user = setting("CBHI_DB_USER")
-    password = setting("CBHI_DB_PASSWORD")
+    user = st.session_state.get("portal_db_user")
+    password = st.session_state.get("portal_db_password")
     dsn = setting("CBHI_DB_DSN", "localhost:1521/B_20251SEN055_CYUSA_MS_DB")
-    missing = [key for key, value in (
-        ("CBHI_DB_USER", user),
-        ("CBHI_DB_PASSWORD", password),
-        ("CBHI_DB_DSN", dsn),
-    ) if not value]
-    if missing:
-        raise RuntimeError("Missing local connection settings: " + ", ".join(missing))
+    if not user or not password:
+        raise RuntimeError("Please sign in with your Oracle application account.")
     return oracledb.connect(user=user, password=password, dsn=dsn)
 
 
@@ -238,7 +233,7 @@ st.markdown(
         color: #17324D;
     }
     .block-container {
-        padding-top: 1.6rem;
+        padding-top: 3rem;
         padding-bottom: 2.5rem;
         max-width: 1500px;
     }
@@ -323,6 +318,99 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+ALLOWED_PORTAL_USERS = {"CBHI_P7_APP", "CBHI_P7_DASH"}
+
+if not st.session_state.get("portal_authenticated", False):
+    st.markdown("<div style='height: 34px'></div>", unsafe_allow_html=True)
+    login_left, login_center, login_right = st.columns([1, 1.15, 1])
+    with login_center:
+        st.markdown(
+            "<div style='text-align:center; color:#0A477C; font-size:2.05rem; "
+            "font-weight:800; letter-spacing:-.04em;'>Rwanda Mutuelle de Sante</div>",
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            "<div style='text-align:center; color:#55718C; font-size:1rem; "
+            "margin-top:.2rem; margin-bottom:1.6rem;'>Community-Based Health Insurance Management System</div>",
+            unsafe_allow_html=True,
+        )
+        with st.container(border=True):
+            st.markdown("<div style='text-align:center; color:#0A477C; font-size:1.35rem; font-weight:700;'>Welcome back</div>", unsafe_allow_html=True)
+            st.markdown("<div style='text-align:center; color:#667F96; margin-bottom:1rem;'>Sign in to access the management portal</div>", unsafe_allow_html=True)
+            with st.form("cbhi_login_form", clear_on_submit=False):
+                login_username = st.text_input(
+                    "Username",
+                    placeholder="Enter your Oracle application username",
+                    autocomplete="username",
+                ).strip().upper()
+                login_password = st.text_input(
+                    "Password",
+                    type="password",
+                    placeholder="Enter your password",
+                    autocomplete="current-password",
+                )
+                login_submitted = st.form_submit_button(
+                    "Sign in",
+                    type="primary",
+                    use_container_width=True,
+                )
+
+            if login_submitted:
+                if not login_username or not login_password:
+                    st.error("Enter both your username and password.")
+                elif login_username not in ALLOWED_PORTAL_USERS:
+                    st.error("This portal accepts only authorized CBHI application accounts.")
+                else:
+                    login_connection = None
+                    try:
+                        login_dsn = setting(
+                            "CBHI_DB_DSN",
+                            "localhost:1521/B_20251SEN055_CYUSA_MS_DB",
+                        )
+                        login_connection = oracledb.connect(
+                            user=login_username,
+                            password=login_password,
+                            dsn=login_dsn,
+                        )
+                        with login_connection.cursor() as login_cursor:
+                            login_cursor.execute(
+                                """
+                                SELECT SYS_CONTEXT('USERENV', 'CON_NAME'),
+                                       SYS_CONTEXT('USERENV', 'SESSION_USER')
+                                FROM dual
+                                """
+                            )
+                            login_pdb, login_user = login_cursor.fetchone()
+
+                        if str(login_pdb).upper() != EXPECTED_PDB:
+                            raise RuntimeError(
+                                "The account connected to an unexpected database service."
+                            )
+                        if str(login_user).upper() != login_username:
+                            raise RuntimeError("The database returned an unexpected account.")
+
+                        st.session_state["portal_db_user"] = login_username
+                        st.session_state["portal_db_password"] = login_password
+                        st.session_state["portal_authenticated"] = True
+                        st.rerun()
+                    except oracledb.Error:
+                        st.error(
+                            "Sign-in failed. Check your Oracle username and password, "
+                            "and confirm that the assigned PDB is open."
+                        )
+                    except RuntimeError as exc:
+                        st.error(str(exc))
+                    finally:
+                        if login_connection is not None:
+                            login_connection.close()
+
+        st.markdown(
+            "<div style='text-align:center; color:#6B8197; font-size:.82rem; "
+            "margin-top:1rem;'>Secure Oracle sign-in · AUCA INSY 8311</div>",
+            unsafe_allow_html=True,
+        )
+    st.stop()
+
 with st.sidebar:
     st.markdown("## 🏥 MUTUELLE")
     st.caption("Community-Based Health Insurance")
@@ -344,7 +432,13 @@ with st.sidebar:
     st.divider()
     st.caption("INSY 8311 | AUCA")
     st.caption("Cyusa Innocente · 20251SEN055")
+    st.caption("Signed in: " + str(st.session_state.get("portal_db_user", "")))
+    if st.button("Sign out", use_container_width=True):
+        for key in ("portal_db_user", "portal_db_password", "portal_authenticated"):
+            st.session_state.pop(key, None)
+        st.rerun()
 
+st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
 st.markdown('<div class="portal-brand">Rwanda Mutuelle de Sante</div>', unsafe_allow_html=True)
 st.markdown(
     '<div class="portal-sub">Community-Based Health Insurance Management System</div>',
