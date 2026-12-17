@@ -7,6 +7,3 @@ Files:
 - `data_pipeline.png` — high-resolution PNG export.
 - `data_pipeline.svg` — scalable vector export.
 
-The pipeline's source is synthetic teaching data. The NISR DHS and EICV7 links are contextual references only, not source records.
-
-This is a ChatGPT-assisted draft based on the project files and verified dashboard results. Open it in diagrams.net, review the wording and flow, and make your own final edits before presenting or submitting it. Be ready to explain every stage.
