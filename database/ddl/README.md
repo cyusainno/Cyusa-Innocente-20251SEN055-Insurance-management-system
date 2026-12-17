@@ -65,4 +65,3 @@ Only after confirming all 11 tables, run:
 - The raw contribution text `five thousand` will be normalized to 5000 RWF in the cleaning step and documented.
 - `CLAIM_SERVICES.quantity` is not in the raw CSV; its value must be transparently derived or sourced from the normalized teaching file with lineage documented.
 
-The next scripts (indexes, views, staging, cleaning, target loading and tests) will be added in the remaining Phase IV tasks.
