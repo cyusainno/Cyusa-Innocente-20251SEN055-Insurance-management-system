@@ -355,4 +355,3 @@ Screenshots and reports are supporting evidence. The final defence must still ru
 
 ---
 
-**Before final submission:** Review the [reconstructed Phase 0 proposal draft](docs/proposal/project_proposal_reconstructed.md) against the original project intention; add the original Phase 0 submission if it is available; confirm the Phase I modeling tool name; personalize and validate the pipeline diagram; and email the presentation and repository link to the lecturer before the exam. The reconstructed proposal is not represented as the original submission.
